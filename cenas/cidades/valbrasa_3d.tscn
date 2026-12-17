@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://treasurehuntvalbrasa3d"]
+[node name="Valbrasa3D" type="Node3D"]
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 12, 0)
+shadow_enabled = true
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+[node name="Chao" type="MeshInstance3D" parent="."]
+[node name="Blocos" type="GridMap" parent="."]
+cell_size = Vector3(1, 1, 1)
+[node name="Predios" type="Node3D" parent="."]
+[node name="ArvoresEProps" type="Node3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, 0, 14, 14)
+projection = 1
+size = 18.0

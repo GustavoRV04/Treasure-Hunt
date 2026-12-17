@@ -1,0 +1,865 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=960, initial-scale=1.0">
+  <title>Lar do Amanhecer — Mapa Interativo (Valbrasa)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 960px;
+      height: 640px;
+      overflow: hidden;
+      background: #0d110e;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #e6e2d6;
+      user-select: none;
+    }
+    #app {
+      position: relative;
+      width: 960px;
+      height: 640px;
+      overflow: hidden;
+      background: #101611;
+    }
+    canvas {
+      display: block;
+      width: 960px;
+      height: 640px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      cursor: crosshair;
+    }
+    /* Tilt-shift & vignette overlay for HD-2D mode */
+    #hd2d-overlay {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 52%, transparent 52%, rgba(8, 12, 9, 0.58) 100%),
+        linear-gradient(180deg, rgba(12, 16, 11, 0.36) 0%, transparent 18%, transparent 82%, rgba(10, 14, 10, 0.45) 100%);
+      transition: opacity 0.35s ease;
+    }
+    #hd2d-overlay.off {
+      opacity: 0;
+    }
+    /* Top HUD */
+    .hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 12px;
+    }
+    .title-pill {
+      pointer-events: auto;
+      background: rgba(15, 20, 16, 0.86);
+      border: 1px solid rgba(196, 168, 106, 0.35);
+      backdrop-filter: blur(6px);
+      padding: 7px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+    .title-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c8a252;
+      box-shadow: 0 0 8px #c8a252;
+    }
+    .title-pill h1 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #f0ead8;
+    }
+    .title-pill span {
+      font-size: 11px;
+      color: #9ba898;
+    }
+    .controls-bar {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+      background: rgba(15, 20, 16, 0.86);
+      border: 1px solid rgba(130, 150, 125, 0.25);
+      backdrop-filter: blur(6px);
+      padding: 5px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #b7c2b3;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #f0ead8;
+    }
+    .btn.active {
+      background: rgba(196, 168, 106, 0.18);
+      border-color: rgba(196, 168, 106, 0.45);
+      color: #f4d993;
+    }
+    /* Bottom HUD & Dialogue Box */
+    .hud-bottom {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      gap: 12px;
+    }
+    .hint-pill {
+      background: rgba(15, 20, 16, 0.82);
+      border: 1px solid rgba(130, 150, 125, 0.25);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #b8c2b4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 10px;
+      color: #efe7d4;
+      font-family: monospace;
+    }
+    .dialogue-box {
+      pointer-events: auto;
+      width: 520px;
+      background: rgba(14, 18, 15, 0.94);
+      border: 1px solid rgba(200, 162, 82, 0.55);
+      border-radius: 8px;
+      padding: 11px 14px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dialogue-box.visible {
+      display: flex;
+    }
+    .dialogue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dialogue-speaker {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e6c16c;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .dialogue-tag {
+      font-size: 10px;
+      color: #8fa18c;
+      background: rgba(130, 160, 125, 0.12);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .dialogue-text {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #e9e4d7;
+    }
+    .dialogue-close {
+      align-self: flex-end;
+      font-size: 10px;
+      color: #9ba898;
+      cursor: pointer;
+      margin-top: 2px;
+    }
+    .dialogue-close:hover { color: #f4d993; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" width="960" height="640"></canvas>
+    <div id="hd2d-overlay"></div>
+
+    <div class="hud-top">
+      <div class="title-pill">
+        <div class="dot"></div>
+        <div>
+          <h1>Lar do Amanhecer — Valbrasa</h1>
+          <span>Escala 32×32 (tiles 16px ×2) • Protótipo de Cenário</span>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="btn-hd2d" class="btn active" title="Simular iluminação, sombras longas e profundidade estilo Octopath">HD-2D: ON</button>
+        <button id="btn-time" class="btn" title="Alternar entre Tarde Dourada e Crepúsculo do Cap. 1">Clima: Tarde</button>
+        <button id="btn-grid" class="btn" title="Exibir grade 32×32 e colisões para referência no Godot">Grade Godot</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="hint-pill">
+        <span><span class="kbd">WASD</span> / <span class="kbd">Setas</span> ou clique para mover</span>
+        <span>•</span>
+        <span><span class="kbd">E</span> ou clique nos pontos [!] para inspecionar</span>
+      </div>
+
+      <div id="dialogue" class="dialogue-box">
+        <div class="dialogue-header">
+          <span id="dlg-speaker" class="dialogue-speaker">Gaspar</span>
+          <span id="dlg-tag" class="dialogue-tag">Cap. 1 • Orfanato</span>
+        </div>
+        <div id="dlg-text" class="dialogue-text"></div>
+        <div id="dlg-close" class="dialogue-close">[Fechar / ESC]</div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="4026a31d9526adeb===../images/valbrasa/tileset/tiles/grass_a.png|||7b71e96b336c7cc2===../images/valbrasa/tileset/tiles/grass_b.png|||8d359a1252949252===../images/valbrasa/tileset/tiles/grass_c.png|||03146fa5fa65788e===../images/valbrasa/tileset/tiles/grass_flowers.png|||30049ca37ff0823b===../images/valbrasa/tileset/tiles/cobblestone.png|||b743c4991979137d===../images/valbrasa/tileset/tiles/dirt.png|||3eb1f9bfa5345e13===../images/valbrasa/tileset/tiles/path.png|||113167f06aba8276===../images/valbrasa/tileset/tiles/stone.png|||b81f632af9cc962e===../images/valbrasa/tileset/tiles/hedge.png|||7a227f8234ab8d7f===../images/valbrasa/tileset/tiles/water_0.png|||862954f9789ff39c===../images/valbrasa/tileset/tiles/water_1.png|||a8b9e886eecdec43===../images/valbrasa/tileset/tiles/bridge_h.png|||55117d2eb513ba01===../images/valbrasa/tileset/tiles/farmland.png|||8c869bcb7c2c1ba7===../images/valbrasa/tileset/tiles/crop_wheat.png|||f6b2fd6e389c26d3===../images/valbrasa/tileset/tiles/crop_cabbage.png|||a7cbd09205caf834===../images/valbrasa/tileset/tiles/crop_pumpkin.png|||8308a3f6537e4c14===../images/valbrasa/tileset/tiles/fence_h.png|||ff177341e7ed3842===../images/valbrasa/tileset/tiles/fence_v.png|||750ac607a546af46===../images/valbrasa/tileset/tiles/fence_tl.png|||c0ad194ee4b73b62===../images/valbrasa/tileset/tiles/fence_tr.png|||6af92b134fa125d7===../images/valbrasa/tileset/tiles/fence_bl.png|||155feac743378d40===../images/valbrasa/tileset/tiles/fence_br.png|||24c078534eb08186===../images/valbrasa/tileset/tiles/fence_gate.png|||3bc37c83e31e3b73===../images/valbrasa/buildings/tavern.png|||972d5541405256c3===../images/valbrasa/buildings/house_red.png|||49fab5382775fae6===../images/valbrasa/props/well.png|||893da3070c6cd121===../images/valbrasa/props/bench.png|||b77b0fb7ccb458d5===../images/valbrasa/props/crate.png|||11469297e5058b3c===../images/valbrasa/props/barrel.png|||9d60819164a14719===../images/valbrasa/props/woodpile.png|||ee4e795659076513===../images/valbrasa/props/notice_board.png|||22626ed1da3ae630===../images/valbrasa/props/signpost.png|||9902d14e365be961===../images/valbrasa/props/flower_pot.png|||7261f682ab366c44===../images/valbrasa/props/cart.png|||6a5b36b7e0933639===../images/valbrasa/props/nature/pine_tree.png|||f5eeb1bcc69b8b86===../images/valbrasa/props/nature/oak_tree.png|||5794c194c72ef0c5===../images/valbrasa/props/nature/bush.png|||df626e72941dee84===../images/valbrasa/props/nature/berry_bush.png|||6a02549c419e815a===../images/valbrasa/props/nature/rock.png|||0767e8002b649bb8===../images/valbrasa/props/nature/stump.png">
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+
+    const TILE = 32; // 16px base * 2x (as recommended in LEIA-ME.txt)
+    const COLS = 30; // 960 / 32
+    const ROWS = 20; // 640 / 32
+
+    // State
+    let hd2dEnabled = true;
+    let showGrid = false;
+    let timeMode = 'afternoon'; // 'afternoon' | 'dusk'
+    let animTime = 0;
+
+    // UI Controls
+    const btnHd2d = document.getElementById('btn-hd2d');
+    const btnTime = document.getElementById('btn-time');
+    const btnGrid = document.getElementById('btn-grid');
+    const hd2dOverlay = document.getElementById('hd2d-overlay');
+    const dlgBox = document.getElementById('dialogue');
+    const dlgSpeaker = document.getElementById('dlg-speaker');
+    const dlgTag = document.getElementById('dlg-tag');
+    const dlgText = document.getElementById('dlg-text');
+    const dlgClose = document.getElementById('dlg-close');
+
+    btnHd2d.onclick = () => {
+      hd2dEnabled = !hd2dEnabled;
+      btnHd2d.classList.toggle('active', hd2dEnabled);
+      btnHd2d.textContent = `HD-2D: ${hd2dEnabled ? 'ON' : 'OFF'}`;
+      hd2dOverlay.classList.toggle('off', !hd2dEnabled);
+    };
+    btnGrid.onclick = () => {
+      showGrid = !showGrid;
+      btnGrid.classList.toggle('active', showGrid);
+    };
+    btnTime.onclick = () => {
+      timeMode = timeMode === 'afternoon' ? 'dusk' : 'afternoon';
+      btnTime.classList.toggle('active', timeMode === 'dusk');
+      btnTime.textContent = timeMode === 'afternoon' ? 'Clima: Tarde' : 'Clima: Crepúsculo';
+    };
+    dlgClose.onclick = () => dlgBox.classList.remove('visible');
+
+    function showDialogue(speaker, tag, text) {
+      dlgSpeaker.textContent = speaker;
+      dlgTag.textContent = tag;
+      dlgText.textContent = text;
+      dlgBox.classList.add('visible');
+    }
+
+    // Load Valbrasa assets from ../images/valbrasa/
+    const assetPaths = {
+      grass_a: 'https://lh3.googleusercontent.com/aida/ALJJyrBIQGTTy9yT2sSRbD18YlcMjchj2Rel5txz0X7bchnn6Xq7YJNkloXCBHQTjZDvYsFQjaQ6k3_u08vmAC7S9fipmmsSqdPA2dS4kmhAsl6eSQiF7xq1iWtZrxAuoeBqqj07-AnR-V9rGxo2-GUPT8BlOW9Hv8R3tj4yZfeU78N9tBXlZ8l8RVmqYJSrVISyoWUQgq7-PvGh4JGWKxi7cQryfhWhPUQqNRuXj9H5whvmBQ',
+      grass_b: 'https://lh3.googleusercontent.com/aida/ALJJyrD-DrGKWiY1TG2gSSI-W_lBf_341VuphySkNlaYZMMu8FhiWW6xNU0V8S-Qf3Y20mi3O054Ugw_cKgevxvusf649iBoRy36-GCgvWDpGaNp8hTZG_14h9RR5MQpWF5g7LzzOmg-dvdbp43M5iALtkhEEe8mVPyhrEoiDqYlId-YtDOo50Ywv9zDKD6RWWRa-iUL42LBJFn41PB2i-4yl5-VDuCRqNAfvuoptYN-VxhMIg',
+      grass_c: 'https://lh3.googleusercontent.com/aida/ALJJyrAEJJyO1bgr4frHg4a4fAknJ2o2IWZnsNpyLM_wSLfitW8LWQy3fLJr-ScJbr5ICTAVRU5SXcT9daRFQ5tW567zO6G46HG1czRrBHSIyX1_ygAlhQa1nt3pU3Imxr6Amrj55ny3JiU_5NCJYn80KcXHSs4lbmzWHSC-Uf9YnRjowJTx7TJqrMDT5k1m76GJjleBfxRp6AMNyw18eyfV1779Pz2NESyeGH2FXQoRuS0Eig',
+      grass_flowers: 'https://lh3.googleusercontent.com/aida/ALJJyrBTLMKAB5i9IflO9r-ahUqz8758zjHnk16QWAnQGMdXNzPaB2Tf19xAEdiZbXKoy8TWuzH79LQTO_Fl_0dkLdsIwY-ki7Z_oXIO3ITlxqMqpGGQ-X5jP4XnkUoyVAhH6C_qqGi7r0EA4dcvmLVmBBTN8_4LtptOSnt93R7Tg80M345vIIJZIAGZhOytN-gKFUa_VcJf6xYV48ldAVw3-GnZBbcz5KslNVOaSZKDMydYgEXfQ1F9GQ',
+      cobblestone: 'https://lh3.googleusercontent.com/aida/ALJJyrAcgyVfepbXyVb_mfOoEgLyMSzt31q2IojhctANbRx9-fBjNcJnNDhi_BYW4omPj9ZbAor_3JELJlh2hFLGruI82n8-0_riOd7ondJrMQTpWc91H3SMxYPuSjV3Pgkxg8KxsHRJg-gqm449blh6ngIU6h99KSY3zvSG7482lndj1XVRvSgQN-FZwAxw4yBubng_vf46-_Swnkm0tA9ZlA9PPSmh72kT6lKd6vwB4HjrMmZq6jM',
+      dirt: 'https://lh3.googleusercontent.com/aida/ALJJyrDnafcMZ7BwWcH-GBPJ-sS8Ruk7uZ8VM6c3m7QLJ9QSB4Iw6gp8w5HBKSC9L_zG3hP1f2Ni-I65lCkKWU2D2K9z-DIHkWYo0f1qO67QTDwEBbAbkWVIDGqEh9AgtCgTShBjaLsUPMpcif3wJPGfkiqyHQ-RI-ePs3BvJxsX4au8pP1rcVVieENXuxMwQMQY781xZ6ya94JfKjRVMtpJqr1Ex5-mRXvWVzFN2bq3',
+      path: 'https://lh3.googleusercontent.com/aida/ALJJyrAnWYXl0flm_zDm6Gc__ar0LqlV5D7MMr-TBiaaH_Dq3cadMhFcVknoT0-7Bm11jVaBYy6mwimvB97f6AYyY25PVr-XhWmDtGFNWThATMEupsoIOzCNlGM38g8i9ernnDlNUKaPuPtos_HAV7sdLmAnRrHH_Mi-xiFxeIaZ7Frf-1dduHecc5bjkdmLPJdNNz7keeS3ZXmBN37fUlBJrct4_4IzPdtcbgRd8Qeb',
+      stone: 'https://lh3.googleusercontent.com/aida/ALJJyrCyu6mgvL_V6vZTvH6Yo2ax358uB3vDfSbYaoebKnoTtk6B4MHLWaKebTKoLFE__ENtvJgk9esUWhMJb97S20LOvwdWlLC8Wx166g2Z8g_02uPhEU5igGzpjngYPGwQy8aXKIVAYIvwZb5MFrsHOg-T0CJlYPksX8Ty7t50ZRoCB93GrUjszDfon-blR5YdSNnssMoYNYEIH_7z594iBcF8WOlMFXlVQgQsxGYAauI',
+      hedge: 'https://lh3.googleusercontent.com/aida/ALJJyrAtitRqXy-rdd0hvv4ARBHq5dZyXjVKIiGhARO6897BEySpNT09evbudcOH9rKJYV1QzDBd-6I_jPuxERM4v2R27lMQppy15-eayCrkCIosZC-aGky9gQ91MEdO4V6oR12qU4pA2QVSP_w9PWxzf84Ztg3iGWkRNdrtWD9QxGLVkXJKnyK6itmg6n38V_HanovFy1bgvXLM4SdG8ycBKr-0l4ul5QxiGoU5MQoW5yQ',
+      water_0: 'https://lh3.googleusercontent.com/aida/ALJJyrABSUi8XsURlmfGXVtFEoJhzoWiupmGQDFeUgi10bG5F1CIg7A1K-J4GJRI1_seVSrjGUQtRg44-8SESl47lBQwPNNE2dHDq07SMfODy5evVUeH9GU0RyLPCG-CR8F5LI6Cv-iBjpsDeXRR8GvlgDX6m1Q8jWoAVKnnjoQFarxtVYpL2_hDaFkQOpCmkUc_HwHHSsU7AGwQ8OtfZUPs3-_W4C5Fmterv4ioFhv6AOCJ',
+      water_1: 'https://lh3.googleusercontent.com/aida/ALJJyrAdglAniXf74tGYus90smZjLKYJYyf86XpuB2vIAtP1X9W4OyRtG-21lV25sBq6qVrurfri6zBbrLwubxvUiPcDMqpdpLpTbQpO8EkygSkhdrPP7duPUlcQ5CGHGUTo3bUVgvyYSzCkJyhLYxwPwAjPQEDKcFj8OANlzE4ZUvNvsgPhBq9xsXIAvASDUpmrX5me7c0xL5vRSjEqCqSdKryO3ZZqwKXzIkUEKxc8veAr1g',
+      bridge_h: 'https://lh3.googleusercontent.com/aida/ALJJyrAmNu3aQmlp7f5VeSJPAYuGoKZI2qmWVEozFRkusznHq5APSfGjNdwpsdT-taPDQv7OamT13e7t5uGsdggJ-y-F83dIOXdPzk01AalJIpmfnrPWL2wB2e9Z1-Q4bB7oMQgg-K8rEUxdYoHvJ4b6bvou0wrs02qr4IZARYpZGbJXi-EFmaa_vbwsfvlrnlAryyOEIlJFtChmGyEhwKmOAIiJsDSirY33XGWpqkX7V9l-ayg',
+      farmland: 'https://lh3.googleusercontent.com/aida/ALJJyrCgo-jFBtPV382rwLufQUO0imls-noOQINh6xRVwT0SOB7Ck9qyCgIPhAVCiXe3GT0_-VjspuglZF3R4oM3Lx5Uwvo7SgvqqNzNqoPbbGeahpaCOJVXxYH-fX5Gwqbv044hfxaZ4Xt5ns8go23l1uQRYPIp2YDEKX4IU31d2l2sEJnXhIu9x78PwN9aOFViK-0iLyxBG8ZTpJUtSuDy0mehPHvSgUm5SSR8A7g78MUfWS8',
+      crop_wheat: 'https://lh3.googleusercontent.com/aida/ALJJyrDR35ZRnNU5mchf7kWFqh2hGQSiq5Iy1Vy4UkUkL_Va76zYim-A7Ro2cNJ5TyMP-sbOnK8_hxRJeIJ70YmUjrvLUGGeY_KMDr7pjLyBPmxgMIh3o__DAXzIrPPE7zpv2xmsOAJmGy5bGjeVlQk55MjH56Ox76WdfaVEd_sjtMwzfQkUsqFmDM6YkyB02LF9QPJ-qIAWHkOaux1miZzvAhqYF_deMUI02lk6GO6WfhGHmPjzmA',
+      crop_cabbage: 'https://lh3.googleusercontent.com/aida/ALJJyrCnVZ3u6daPAT3BWYgi4Jh3Nftfi78DQeamgQWG9vlznvWRvFX83PEdBbCuma50hC5TlRhGdWN_un7bqK7P-QU4bGA4bHXy8zPOQeDdvIiiLZYmlFZgYtBUyqY_3ZFfdbdAv1fLoP13h8OfxHn623uHjMz0yP2rn8DgZmK7sVU2n9HMSJuDGBZj9yYbGIOvGS-uZHp0oDBA2TXDhuq_61M-NSXULKDB5diY159HTZqZZ0Y2T07B',
+      crop_pumpkin: 'https://lh3.googleusercontent.com/aida/ALJJyrCqu3XyEuQDhWiTVTO-gyVifvLwFbGB14B-N0zJsObHvzaupu1YWmkgzbVAnhWykJI0rm2OoTZG4IfpXvgN8Y213HV5MiohaFKRH_4HYFqOr3EQ4rRFRvGZkd0HH6GZXx88JsnW_-65f2Hr4QdYIGL_BiFV8kVnTwVu4uLgQPKco60DKuLmMl1vcWtzNuZRV0tqcrWOt6nBbiPbo6Kq3AMK_XLeXX1dna_ZofwRqPNbF7mkb35P',
+      fence_h: 'https://lh3.googleusercontent.com/aida/ALJJyrB03ISqJCh-dF2RUHPEFvLiPoN8jbO4WNn3Hn74CUiDrbPejDH8nVMZ7-BuHUQIOMh8bONksmZCBIp6FpzxeL6BuXa8TtwmsI7BWd4S-rOwLREYvsPKMBvsZfbGGotsupsfZdsF--5nBPzBvjbZGVoQk0dLrUVQUhY8VVepoL9OtUyX840xRd3ZTZjvx6syTrtpSy4mJ_St8gwkxUFm2WT3yDqHG8OG3AD1RJLVD2W_',
+      fence_v: 'https://lh3.googleusercontent.com/aida/ALJJyrB15fAJjrUEkZgmEwBcXDVYxNuWSbb8BeE8Xps2E69C79bNjcn5FTp1caBN-v04LqyRRo_AsMt7x4IVrznkf5vIUS36GXLyBWWkra_tcHrpmbafenKczw8nMVbvvDJMHfsboYsHBBo-K_yZ92Fgz5XssRmRwzm3utiH5Dy4QEEb_V9qSVnBUkdP_IhZg87zWm8pkC1gxX9Fjd5nOhUXT6WHq2h3khVFZ5IxHj-XsIDRJQ',
+      fence_tl: 'https://lh3.googleusercontent.com/aida/ALJJyrCtQMR9lY52ASHL4650Du1mrErS-OK7oo0g0hsy7RViy4ZcOzZ1atp3Q0kEea3LuBCmb6-rpPgU-a8PGaiZe4o2qir_IdNdz097c4slHQndcviFzlQWqxaJEjB1E9g8uMZbnY-Od9WtSoh87tq1IoWfi4fB5baYJnbJaVsB_8hGogy4nRoBFtaopxMLL3xlGC1fVhNSHVoPVVsGSCjUyI7-DanUREcK0VEmf4ISJeBp2g',
+      fence_tr: 'https://lh3.googleusercontent.com/aida/ALJJyrBLLp6frhK-rjBwKH9EIqJOkZuaFvSrmZ08EkI7rVqgemfpFkj7sZmGWrcgRKH0ZJCD5TQCnF-moFphqcOKS_eW56pMlc78Q4QDx8ZsU3vZdA3idD5CgGZBxdqu2b2_JKDJ-AT2fXpVTurVkuRExZjv9Fjk7YlNFjfz6P9It3cE0sjM2Fp1AenqaQ_6NBr6pw4QpLTMMbf4GFFdy2ZqxRD_vPueY0le1T3r2nRbze11iA',
+      fence_bl: 'https://lh3.googleusercontent.com/aida/ALJJyrDPKOssI5pPVn3I34-BhECsMi_1JDMD8kjxXtaqKuUQNHZlpxVXMvDvrx_y_DYoz33wN8_PJIJUE_XvpC8-RPVBsmCg063XrXTqZmvsXzj3YelgiXcuMVxTNwdAfcI7JQsxN2PhrY5h_dL3KtJ-v3hXPmgDW3KaPts3Nzy7s0nFtzz__lR5E4wvqAFxTgO4WZ60u4kFv0zwdMh7hzznKa4iTOA5ND4_QXsn0V3jgGJ6Pg',
+      fence_br: 'https://lh3.googleusercontent.com/aida/ALJJyrA1Zku9OckneKfuPY1BXpz_nbIBLXCfPyJvT8RAAH8T4gMO7LTPVH99CR6tzQ-cZVmPMy4d8RxoICtHcmjFr0S67JUOngvFLWHD6O1f-KWgX2Ifu_tzDtR1BBi8eThDgK-_AQgZmIxfHK6NDPor-GtIKITo2S3y2ARjXlBwFvlVmGLKie_FFZg1mXANZ0cCgBloi6SezlHt-lxZBEa2FrOuNu_oO-KI8_d057y0BCaYOA',
+      fence_gate: 'https://lh3.googleusercontent.com/aida/ALJJyrClbyJMlnD2811NNcOC7c6wG8h7TgrXjYN5JwlVpJY0xrKtAoMsnUPVouGw2LM8q-ec8-c0DpvpHK_CzDaYJwJ3JjFWKDm54aMHN0xVkuPsqAsIlMYrY8oKFKZQxZQynsFgjtyFBLaoE-T0uYDJIyJ-FtGEvR7mnMnpqrFptr2BOos_FEA8n_2dBfhJkdREp9GoT0Lq2cxN9GrhPCCn9E3IJOrP3pFbxui301Bs3MlvmwHI9A',
+      // Buildings
+      tavern: 'https://lh3.googleusercontent.com/aida/ALJJyrCv_IXAdLIaI1ORX6BgGA91JsfqwfmZvTOt-h25ZzXav6hk6IVoqONf0Jo3QYjw8-zzaa6w4x2chk0Vs2D8AOKMup7D04JSOLvl_ouiMR3Ct1iKAiysdUJOF-OlDJGmIMosh4EFIMIkofrjRJoXjbsUIFsfuW9QPtmntUPjAaSYhNpp6YkloFK_Ge33LR_kdGMOfuUIwDWZ4THt7UelgH7OS949BjB3GCQqV7entmw',
+      house_red: 'https://lh3.googleusercontent.com/aida/ALJJyrACRu8rCnPUO-9Nneh5uhggPLY_ClSm9pgwIQGg4_SZStlEZn4ez1TiJ3nOEajV_anB5rZjf6hjhqiueuPhKG_EIFPKPENUT9dSUisuvUcPv8kpGmfuV00AaswpmVBSVEb0RAFOtA0ZVe8fQ1kI1r-bZtDYkesjhpfQt4YDq3dHrKBnDjwSrWULCMprC9CoNAlFgSqVCEFRyBo1tRG6nETzuRijKRlzWKwgwga4-7yP820',
+      // Props & Nature
+      well: 'https://lh3.googleusercontent.com/aida/ALJJyrCxpOgPdfvtCDFf7uyJ3mwa62X8lVb0rJjCeC6EM3QN780OGazaR1C7e9d-jUZgMuTKuu5L2nsb-ubahQFs3m5wLPSF-1PB3s76hGt0SOK0mRYDFg3MTKUx_Bb7i0yLhN7MNSV3qzGGQQxUNJEhE-UK-BQH9KvuiIqgZlXJIMCXoOH2X3OeZOuo1FCW8qKZYG5tJ8PHEo7qsmZsQKAVVZU3GLcpTHH0invKxLYiQA',
+      bench: 'https://lh3.googleusercontent.com/aida/ALJJyrAceN-7ogUrJFrpOpkQVoPxkX7JKIZ7hJY63qkpzUFD06YVb20AHREiqXBNsoPAbzuQzf7RhS_3rAam2O1dzEdkbauo_tCgGL4A2Fo8NByVlnUT1Qgmy7ZzmjxYYDqLZzE3hhff6_iDbMoys6eBA05B3e-o2iqphUTcIVc2_cB17p5TnYz7IQINAs2Yf3EeVpbjAdHBYhNFFTfez71_0dHZemKhDb9NOADALcDyPYU',
+      crate: 'https://lh3.googleusercontent.com/aida/ALJJyrBqJBpyJKGvXkZWlKGnmMnaZCbgK07JCd0v0ayulwRIeipUMTa8VdO9ui78zfCQ1WZ5RnZpVtuqH0ssGp5xswX3SYlKQmSDP7P0OUyHPwuVGqyx404xmqEibxsJooNhRbSULEexIZ2D7z-95Lb77DZHR8eOcCQA4DKPjBW9kxRRZhoFLRcpL1mMzkYk6kQcaaNOAQCCVSCdWTSpUaDUaJwel3VSRhcLjdHqb8Vssgk',
+      barrel: 'https://lh3.googleusercontent.com/aida/ALJJyrANGtkAV9x-N93lq6iAS9OkKq9hN8jZd4exlRrLTO3qHwetaxJubSSQiN0e4TN_k-EkMHPQAgs-nwPOSNAgRCdlm6sAFAxwmoU-YJCmVwlrFjufZsq6X5Xe_yyzDtP8_sLCrqMlkvMUGbFD7ymjYK08l2ggBrJGu6MPEcvZjSaSJ3tp5fJo_Bf9gwROgrWeYGYmRrrWplfWlPA7S89HTNZpRdTH-8vFpJNlv9fuJLqv',
+      woodpile: 'https://lh3.googleusercontent.com/aida/ALJJyrDh0-o-bmlCbfFoOzBVixq1OxNL3QsLEBvh-9UpOyHYNB5r0Fup_LCadlnztjaBXvkLM9csecNGvF19_MGlhL7L-JR33P335wslyYfIqffQKuujAfPLGvqpc7XykH9CeR68WiRuOs8KdI1N7pYwKjIl6KP742CXfWkvt_Zhl6llfFUV5H0UT1tRa9nV6MwuvbfEab8z3y8g9Fi5ZgrkcOeDG-3wP_0ABJjGAiUfxxvrPHw',
+      notice_board: 'https://lh3.googleusercontent.com/aida/ALJJyrBZH8di_NLe_X0ITorqkUtWsay_QzF5qVNtaLEw1-_B5GVfnCZxwG0ktlZORoktUAjs8m2k3Cpnjw8U3codO-hY_cX85kStBIs3P4QNDCVqTaeWtFQrYIp5PJ4-e65_1nQ_D-TsUwwLU-FRhtrEbclIVNkbRNiDLL0hiHsZAKnvSGvWcf9ojBSsjcKyFZZY14VuoQ1UzNBGg1ubZ9q-F3Fcr3xrIG071qf8PRlOpIYPQYEYkw4',
+      signpost: 'https://lh3.googleusercontent.com/aida/ALJJyrCiEGCvd4WwbRYVr-tgtcVO1lNtMSw_K7cAyRDtCufzshuPiywiSaF4WoPurJsq1sGVySJVF69a8VNm_OfdHiC2bt7SRBs0t6-sknZrQVxWyDu1guZ_z62rYsSza7EdsteICW3ZXCcVGw0WSC5j0qoVcRuyqb0DQE2IEq9rrwEFuCOk6TPislpKwB23ERpcE8R0hoUwBj20N_sa5cwt0rTXWnP3oDedkU9W_FZ27433QZg',
+      flower_pot: 'https://lh3.googleusercontent.com/aida/ALJJyrBjvFZFM02c0NOrXcNTyLD5scyc0Rx0oW7IMxtwQT-lH55g3ZdYVBfdg-3MwowRJFAASiUSRdLSDagoVvepx-RlpvRChrM2IUlx3Mec6kBHc_Nd2uu0uwUBXmE54yUpUdkTvlrWeLrLALuq1JA72y9dBhd9NoVAdNdKifMdf-QMgH8Ex5MuD__XOZsUkNZeSUc30tyAQl6PJhKuVr5RFMnkjvtgv_fMq7RAAlPM_Vt70xSOMA',
+      cart: 'https://lh3.googleusercontent.com/aida/ALJJyrBH-x7RI6zxXiiLMPy2wvtZzMQv3uF5LFTEoJXaCFlcGbeEHdMy2EgCSabc0HIiPzJOU4VtOQUuvbTGgjF5j8hX80h6TlJ-BTUldkqs552uaEEoJp_C6CANW1OZZHd3GE_xIS6wzgaURNIsmPLTQOgpuRhj0eA1OWB8icUmfZNnTZbyCUlYs5bDhl2SKoxL54Piaf0OxmXIll-RIxKKBKUjDGq7HdICw6Oyhw-l3A',
+      pine_tree: 'https://lh3.googleusercontent.com/aida/ALJJyrCNuG7NJq8KszY0vbJTqkANrhl2IIWbqpK7_G2u0sEbdXcgv9XMLfstkLq2MUtYsrqwv7o5rbrPcLpfztpyn6p7g0XixzYOLDh47uX_p37nZyNWUmRiVL1qENCSTzEP2mt1DYO1Yr8mnA01MCLneOLT_nCBX2RQpg69quoIi2ROWyIQLdMJZVrAybJmOcboFrZxDeib5RbO6odUN86OJyp84nbgUAXeA5wj0Kqci_whmSX8',
+      oak_tree: 'https://lh3.googleusercontent.com/aida/ALJJyrCrioMYIIb0A5DJfCrDpPfnKWQX4aWEpPPUFiOTzlvTgziNfDN7oJyBaEuWal-8e97ZYCkX7woBagMyks5yY_yrxvS7JJKYoeyITFJHByr5LdPGUSXuqEeK_Cu3dHE4l0RG5iFIudWFU4_Z0C67rRKV6yYeM9OZbA-6krctCYhWUvL8L0U_ajjDQbfsrmwMZCP9Fh-jnrJJkUOUFSEP5KQOCy_d251B9v6QSyTBkQ9Li40',
+      bush: 'https://lh3.googleusercontent.com/aida/ALJJyrB244dSqVwJmaAwr1kcjqsD37trIdq7O37yLcC8A69AiF7FR7hwU7zPAz-wtB_kdo5BwjKHJ_uSUC9d9iAOOImzPUp4vkssNmM_4CGyOGvPPx34VsKD2HERG8Sr9henT2c6XRu8VhucZds7l88tMvVZADlaFc6iv1q1YCiJ1e9GgENpjZuPBcO5gGukXenPv6VmX6p8_9_hBBkfi-I5OqkDEIpc0-U0pGAKjg_b7A',
+      berry_bush: 'https://lh3.googleusercontent.com/aida/ALJJyrAEPC4TzF_DJ4FloPsKIq-tLwYOy8ZjjCsPHPU43GP8FceTbq2ZpNCbVEIVLxhDc7oQUtP_fxchlz5PuYhLfIwlDpWvdt_MNIoZwU9VJEePzXEpfgsPkLiCxeLoQQ5gNwjVMWYhF_PvSTC-LJXfgx79_cZk3apJHRVCVmwZW80L-onD8vKgpq5PTgYR88Gr5okwEi4k6ty_1MVs1LhiD9VUCHDwucT6A0IkrbD_Jcoqsz_nsQ',
+      rock: 'https://lh3.googleusercontent.com/aida/ALJJyrDHvPSx8-5kI4KCIegjn6KdyPCTdudvsLT95lQ65rW2hI8IdKInykRJgl-EMTiqwdEfCKy_zNqjqkc7Q0XuikFi3uXQ7beraP4ungRvE_xKIDGSoZIH9aheH8SlhdG0CFwVNKzIlmRInrUw4IANnbjD2a4uZWVa4giGdVUn5W8RZGIRma9QBvxrgMDRFPKm6hYD5I2Jqos9LGejpklNNoodi9wFL851jUqyOMPGwg',
+      stump: 'https://lh3.googleusercontent.com/aida/ALJJyrDxULz78sPDwnfyBWwJeV2ZcpTE7jsoecgIbn38IvWMaF5BvYcSRgb1DNJrIxoGza9T6aQEOgO4P3hlvKeGgVL2SVMbuClnGUd630VIBBwMs0u0DIm5zzjh1qyRm40vTEhEgbc9mPNEz6zDYXQrB6s2WQlRI2MbuVOtjfh25-zcdQCOl9rBNMw8R3vfqE9EpnJJEDe9CSK0btMpuobhH5E9RjykIryR5hGV8Y2AHg'
+    };
+
+    const imgs = {};
+    let loadedCount = 0;
+    const totalAssets = Object.keys(assetPaths).length;
+
+    for (const [key, src] of Object.entries(assetPaths)) {
+      const img = new Image();
+      img.onload = () => { loadedCount++; };
+      img.src = src;
+      imgs[key] = img;
+    }
+
+    // Tilemap definition (30 cols x 20 rows)
+    // Legend:
+    // G = grass_a/b/c, F = grass_flowers, C = cobblestone (courtyard), D = dirt/path,
+    // W = water, B = bridge_h, H = hedge, M = farmland/crops
+    const mapRows = [
+      'GGGGGGGGGGGGGGGGGGGGGGGGWWGGGG',
+      'GGGGGGGGGGGGGGGGGGGGGGGGWWGGGG',
+      'GGGGGCCCCCCCCCCCCCCGGGGGWWGGGG',
+      'GGGGGCCCCCCCCCCCCCCGGGGGWWGGGG',
+      'GGGGGCCCCCCCCCCCCCCGGGGGWWGGGG',
+      'GGGGGCCCCCCCCCCCCCCGGGGGWWGGGG',
+      'GGGGGCCCCCCCCCCCCCCGGGGGWWGGGG',
+      'GGGGGCCCCCCCCCCCCCCDDDDDWWGGGG',
+      'GGGGGCCCCCCCCCCCCCCDDDDDBBDDDD',
+      'GGGGGCCCCCCCCCCCCCCDDDDDBBDDDD',
+      'GGGGGGGGGGDDDDGGGGGGGGGGWWGGGG',
+      'GGGGGGGGGGDDDDGGGGGGGGGGWWGGGG',
+      'GGMMMMMMGGDDDDGGGGGGGGGGWWGGGG',
+      'GGMMMMMMGGDDDDGGGGGGGGGGWWGGGG',
+      'GGMMMMMMGGDDDDGGGGGGGGGGWWGGGG',
+      'GGMMMMMMGGDDDDGGGGGGGGGGWWGGGG',
+      'GGGGGGGGGGDDDDGGGGGGGGGGWWGGGG',
+      'GGGGGGGGGGDDDDGGGGGGGGGGWWGGGG',
+      'GGGGGGGGGGDDDDGGGGGGGGGGWWGGGG',
+      'GGGGGGGGGGDDDDGGGGGGGGGGWWGGGG'
+    ];
+
+    // Deterministic grass variation
+    function getGroundTile(c, r) {
+      const ch = mapRows[r][c];
+      if (ch === 'C') return 'cobblestone';
+      if (ch === 'D') return (c + r) % 3 === 0 ? 'dirt' : 'path';
+      if (ch === 'W') return (Math.floor(animTime * 2) % 2 === 0) ? 'water_0' : 'water_1';
+      if (ch === 'B') return 'bridge_h';
+      if (ch === 'M') {
+        if (r === 12) return 'crop_cabbage';
+        if (r === 13) return 'crop_wheat';
+        if (r === 14) return 'crop_pumpkin';
+        return 'farmland';
+      }
+      const hash = (c * 73 + r * 37) % 11;
+      if (hash === 0) return 'grass_flowers';
+      if (hash < 4) return 'grass_b';
+      if (hash < 7) return 'grass_c';
+      return 'grass_a';
+    }
+
+    // Fence tiles around garden (cols 1..8, rows 11..16)
+    const overlays = [];
+    for (let c = 1; c <= 8; c++) {
+      for (let r = 11; r <= 16; r++) {
+        if (c === 1 && r === 11) overlays.push({ c, r, key: 'fence_tl' });
+        else if (c === 8 && r === 11) overlays.push({ c, r, key: 'fence_tr' });
+        else if (c === 1 && r === 16) overlays.push({ c, r, key: 'fence_bl' });
+        else if (c === 8 && r === 16) overlays.push({ c, r, key: 'fence_br' });
+        else if (r === 11 || r === 16) overlays.push({ c, r, key: (r === 16 && c === 5) ? 'fence_gate' : 'fence_h' });
+        else if (c === 1 || c === 8) overlays.push({ c, r, key: 'fence_v' });
+      }
+    }
+
+    // Collision boxes (in pixels)
+    const colliders = [
+      // Main Orphanage (tavern.png 80x64 @2x = 160x128 at x=352, y=96)
+      { x: 356, y: 120, w: 152, h: 96 },
+      // Annex / Dormitory (house_red.png 48x48 @2x = 96x96 at x=208, y=128)
+      { x: 212, y: 148, w: 88, h: 72 },
+      // Well (x=224, y=288, 64x64)
+      { x: 230, y: 304, w: 52, h: 42 },
+      // Water stream (cols 24-25 except bridge rows 8-9)
+      { x: 24 * TILE, y: 0, w: 2 * TILE, h: 8 * TILE },
+      { x: 24 * TILE, y: 10 * TILE, w: 2 * TILE, h: 10 * TILE },
+      // Garden fence
+      { x: 1 * TILE, y: 11 * TILE, w: 8 * TILE, h: 1 * TILE },
+      { x: 1 * TILE, y: 11 * TILE, w: 1 * TILE, h: 6 * TILE },
+      { x: 8 * TILE, y: 11 * TILE, w: 1 * TILE, h: 6 * TILE },
+      // Bench
+      { x: 544, y: 244, w: 56, h: 24 },
+      // Notice board
+      { x: 544, y: 332, w: 56, h: 32 }
+    ];
+
+    // Y-sorted world entities (buildings, props, trees, characters)
+    const worldProps = [
+      // Buildings (scale 2x)
+      { type: 'sprite', key: 'tavern', x: 352, y: 96, scale: 2, shadow: true, label: 'Orfanato Lar do Amanhecer' },
+      { type: 'sprite', key: 'house_red', x: 208, y: 128, scale: 2, shadow: true },
+      // Courtyard Props
+      { type: 'sprite', key: 'well', x: 224, y: 288, scale: 2, shadow: true },
+      { type: 'sprite', key: 'bench', x: 544, y: 240, scale: 2, shadow: true },
+      { type: 'sprite', key: 'notice_board', x: 544, y: 320, scale: 2, shadow: true },
+      { type: 'sprite', key: 'barrel', x: 516, y: 196, scale: 2, shadow: true },
+      { type: 'sprite', key: 'crate', x: 548, y: 196, scale: 2, shadow: true },
+      { type: 'sprite', key: 'woodpile', x: 176, y: 196, scale: 2, shadow: true },
+      { type: 'sprite', key: 'flower_pot', x: 332, y: 200, scale: 2, shadow: false },
+      { type: 'sprite', key: 'flower_pot', x: 506, y: 200, scale: 2, shadow: false },
+      { type: 'sprite', key: 'cart', x: 640, y: 180, scale: 2, shadow: true },
+      { type: 'sprite', key: 'signpost', x: 690, y: 286, scale: 2, shadow: true },
+      // Trees & Nature framing the serious green valley
+      { type: 'sprite', key: 'pine_tree', x: 32, y: 28, scale: 2, shadow: true },
+      { type: 'sprite', key: 'oak_tree', x: 96, y: 40, scale: 2, shadow: true },
+      { type: 'sprite', key: 'pine_tree', x: 64, y: 150, scale: 2, shadow: true },
+      { type: 'sprite', key: 'pine_tree', x: 14, y: 240, scale: 2, shadow: true },
+      { type: 'sprite', key: 'oak_tree', x: 616, y: 42, scale: 2, shadow: true },
+      { type: 'sprite', key: 'pine_tree', x: 696, y: 32, scale: 2, shadow: true },
+      { type: 'sprite', key: 'oak_tree', x: 848, y: 52, scale: 2, shadow: true },
+      { type: 'sprite', key: 'pine_tree', x: 890, y: 140, scale: 2, shadow: true },
+      { type: 'sprite', key: 'oak_tree', x: 856, y: 360, scale: 2, shadow: true },
+      { type: 'sprite', key: 'pine_tree', x: 888, y: 480, scale: 2, shadow: true },
+      { type: 'sprite', key: 'oak_tree', x: 52, y: 520, scale: 2, shadow: true },
+      { type: 'sprite', key: 'pine_tree', x: 632, y: 490, scale: 2, shadow: true },
+      { type: 'sprite', key: 'bush', x: 140, y: 230, scale: 2, shadow: false },
+      { type: 'sprite', key: 'berry_bush', x: 710, y: 150, scale: 2, shadow: false },
+      { type: 'sprite', key: 'rock', x: 740, y: 390, scale: 2, shadow: false },
+      { type: 'sprite', key: 'stump', x: 112, y: 320, scale: 2, shadow: false }
+    ];
+
+    // Interactive Hotspots
+    const hotspots = [
+      {
+        id: 'gaspar',
+        x: 428,
+        y: 256,
+        speaker: 'Gaspar (Mão do Ancião)',
+        tag: 'Cena Cap. 1 • Orfanato',
+        text: '“Já passa da hora, Dante e Kael. Chamem as crianças do pátio — as histórias sobre o Eclipse e os demônios ficam para amanhã.”'
+      },
+      {
+        id: 'orfanato',
+        x: 432,
+        y: 222,
+        speaker: 'Orfanato Lar do Amanhecer',
+        tag: 'Godot: YSort + PointLight2D',
+        text: 'Prédio principal escalado ×2 (160×128px) para casar com personagens 64px. No Godot, adicione dois PointLight2D quentes nas janelas/porta para o contraste HD-2D.'
+      },
+      {
+        id: 'poco',
+        x: 256,
+        y: 332,
+        speaker: 'Poço de Pedra',
+        tag: 'Valbrasa • Pátio Central',
+        text: 'Ponto de encontro do pátio. Use sombras direcionais projetadas (skew) e névoa leve no chão para tirar o aspecto “fofo” da vila e reforçar o tom sério.'
+      },
+      {
+        id: 'placa',
+        x: 576,
+        y: 352,
+        speaker: 'Quadro de Avisos',
+        tag: 'Lore • Valbrasa',
+        text: '“Recrutamento aberto na Academia de Mercenários. Interessados procurar o Instrutor ao sul da praça. Toque de recolher após o crepúsculo.”'
+      }
+    ];
+
+    // Characters: Dante (playable), Kael (follower), Gaspar (NPC)
+    const dante = { x: 372, y: 312, vx: 0, vy: 0, dir: 1, walkFrame: 0, target: null };
+    const kael = { x: 336, y: 328, dir: 1, walkFrame: 0 };
+    const gaspar = { x: 428, y: 248, dir: 0 };
+
+    // Dust motes for HD-2D atmosphere
+    const motes = Array.from({ length: 34 }, () => ({
+      x: Math.random() * 960,
+      y: Math.random() * 640,
+      r: 1 + Math.random() * 1.5,
+      vx: 6 + Math.random() * 10,
+      vy: -3 + Math.random() * 6,
+      alpha: 0.25 + Math.random() * 0.45
+    }));
+
+    // Input handling
+    const keys = {};
+    window.addEventListener('keydown', (e) => {
+      keys[e.key.toLowerCase()] = true;
+      if (e.key === 'Escape') dlgBox.classList.remove('visible');
+      if (e.key.toLowerCase() === 'e') checkNearestHotspot();
+    });
+    window.addEventListener('keyup', (e) => {
+      keys[e.key.toLowerCase()] = false;
+    });
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (960 / rect.width);
+      const my = (e.clientY - rect.top) * (640 / rect.height);
+
+      // Check if clicked near a hotspot
+      for (const h of hotspots) {
+        if (Math.hypot(mx - h.x, my - h.y) < 34) {
+          showDialogue(h.speaker, h.tag, h.text);
+          return;
+        }
+      }
+      dante.target = { x: mx, y: my };
+    });
+
+    function checkNearestHotspot() {
+      let best = null;
+      let bestDist = 64;
+      for (const h of hotspots) {
+        const d = Math.hypot(dante.x - h.x, dante.y - h.y);
+        if (d < bestDist) { bestDist = d; best = h; }
+      }
+      if (best) showDialogue(best.speaker, best.tag, best.text);
+    }
+
+    function collides(nx, ny) {
+      const box = { x: nx - 10, y: ny - 6, w: 20, h: 12 };
+      if (box.x < 8 || box.y < 24 || box.x + box.w > 952 || box.y + box.h > 632) return true;
+      for (const c of colliders) {
+        if (box.x < c.x + c.w && box.x + box.w > c.x && box.y < c.y + c.h && box.y + box.h > c.y) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // Crisp pixel-art character renderer (2x pixel blocks to match 64px scale in LEIA-ME.txt)
+    function drawPixelChar(x, y, variant, frame, isMoving) {
+      const px = Math.round(x);
+      const py = Math.round(y);
+      const bob = isMoving ? Math.sin(frame * 0.35) * 2 : 0;
+
+      // Ground contact shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
+      ctx.beginPath();
+      ctx.ellipse(px, py + 2, 12, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Colors by character
+      let cloak = '#2c4a75', cloakDark = '#1b2f4d', hair = '#2b2d30', tunic = '#6c5a3e', skin = '#e6b89c';
+      if (variant === 'kael') {
+        cloak = '#2f5d3a'; cloakDark = '#1c3b24'; hair = '#3a3d42'; tunic = '#5c4b36';
+      } else if (variant === 'gaspar') {
+        cloak = '#2a2623'; cloakDark = '#171513'; hair = '#cfc9bc'; tunic = '#473e37'; skin = '#dfb296';
+      }
+
+      const top = py - 42 + bob;
+
+      // Boots
+      ctx.fillStyle = '#3b2416';
+      ctx.fillRect(px - 8, py - 8, 6, 8);
+      ctx.fillRect(px + 2, py - 8, 6, 8);
+
+      // Cloak & Torso
+      ctx.fillStyle = cloakDark;
+      ctx.fillRect(px - 11, top + 16, 22, 20);
+      ctx.fillStyle = cloak;
+      ctx.fillRect(px - 9, top + 14, 18, 18);
+      ctx.fillStyle = tunic;
+      ctx.fillRect(px - 5, top + 16, 10, 14);
+
+      // Belt / Sword or Bow accent
+      ctx.fillStyle = '#2b1d12';
+      ctx.fillRect(px - 6, top + 25, 12, 3);
+      if (variant === 'dante') {
+        // Silver sword hilt/blade
+        ctx.fillStyle = '#b9c4cc';
+        ctx.fillRect(px + 7, top + 22, 10, 3);
+      } else if (variant === 'kael') {
+        // Bow arc
+        ctx.fillStyle = '#754c29';
+        ctx.fillRect(px - 13, top + 14, 3, 16);
+      } else if (variant === 'gaspar') {
+        // Gold Elder's Hand trim
+        ctx.fillStyle = '#c9a145';
+        ctx.fillRect(px - 2, top + 16, 4, 12);
+      }
+
+      // Head
+      ctx.fillStyle = skin;
+      ctx.fillRect(px - 6, top + 3, 12, 12);
+      // Hair / Beard
+      ctx.fillStyle = hair;
+      ctx.fillRect(px - 7, top, 14, 6);
+      if (variant === 'dante' || variant === 'kael') {
+        // Signature white/silver streak from screenshot
+        ctx.fillStyle = '#d8dce0';
+        ctx.fillRect(px - 3, top + 1, 5, 4);
+      }
+      if (variant === 'gaspar') {
+        ctx.fillStyle = '#d4cec2';
+        ctx.fillRect(px - 5, top + 11, 10, 5); // beard
+      }
+      // Eyes
+      ctx.fillStyle = '#1a1a1a';
+      ctx.fillRect(px - 4, top + 8, 2, 2);
+      ctx.fillRect(px + 2, top + 8, 2, 2);
+    }
+
+    function update(dt) {
+      animTime += dt;
+
+      // Player movement
+      let dx = 0, dy = 0;
+      if (keys['w'] || keys['arrowup']) dy -= 1;
+      if (keys['s'] || keys['arrowdown']) dy += 1;
+      if (keys['a'] || keys['arrowleft']) dx -= 1;
+      if (keys['d'] || keys['arrowright']) dx += 1;
+
+      if (dx !== 0 || dy !== 0) {
+        dante.target = null;
+        const len = Math.hypot(dx, dy);
+        dx /= len; dy /= len;
+      } else if (dante.target) {
+        const tx = dante.target.x - dante.x;
+        const ty = dante.target.y - dante.y;
+        const dist = Math.hypot(tx, ty);
+        if (dist > 4) {
+          dx = tx / dist;
+          dy = ty / dist;
+        } else {
+          dante.target = null;
+        }
+      }
+
+      const speed = 135 * dt;
+      const isMoving = dx !== 0 || dy !== 0;
+      if (isMoving) {
+        dante.walkFrame += dt * 24;
+        const nx = dante.x + dx * speed;
+        const ny = dante.y + dy * speed;
+        if (!collides(nx, dante.y)) dante.x = nx;
+        if (!collides(dante.x, ny)) dante.y = ny;
+      }
+
+      // Kael follows Dante
+      const kdx = dante.x - 28 - kael.x;
+      const kdy = dante.y + 10 - kael.y;
+      const kdist = Math.hypot(kdx, kdy);
+      if (kdist > 10) {
+        kael.walkFrame += dt * 20;
+        kael.x += (kdx / kdist) * 115 * dt;
+        kael.y += (kdy / kdist) * 115 * dt;
+        kael.moving = true;
+      } else {
+        kael.moving = false;
+      }
+
+      // Update dust motes
+      for (const m of motes) {
+        m.x += m.vx * dt;
+        m.y += m.vy * dt;
+        if (m.x > 960) m.x = 0;
+        if (m.y < 0) m.y = 640;
+        if (m.y > 640) m.y = 0;
+      }
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, 960, 640);
+
+      // 1. Ground TileMapLayer
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const key = getGroundTile(c, r);
+          const img = imgs[key];
+          if (img && img.complete) {
+            ctx.drawImage(img, c * TILE, r * TILE, TILE, TILE);
+          } else {
+            ctx.fillStyle = '#3c5432';
+            ctx.fillRect(c * TILE, r * TILE, TILE, TILE);
+          }
+        }
+      }
+
+      // 2. Fence overlays
+      for (const ov of overlays) {
+        const img = imgs[ov.key];
+        if (img && img.complete) {
+          ctx.drawImage(img, ov.c * TILE, ov.r * TILE, TILE, TILE);
+        }
+      }
+
+      // 3. Long Directional Shadows (HD-2D Octopath feel)
+      if (hd2dEnabled) {
+        ctx.save();
+        ctx.fillStyle = timeMode === 'afternoon' ? 'rgba(12, 18, 10, 0.32)' : 'rgba(8, 10, 22, 0.44)';
+        for (const p of worldProps) {
+          if (!p.shadow) continue;
+          const img = imgs[p.key];
+          if (!img || !img.complete) continue;
+          const w = img.width * p.scale;
+          const h = img.height * p.scale;
+          ctx.beginPath();
+          ctx.ellipse(p.x + w * 0.62, p.y + h - 4, w * 0.45, h * 0.16, 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 4. Y-Sorted Props & Characters
+      const drawList = [];
+      for (const p of worldProps) {
+        const img = imgs[p.key];
+        if (!img || !img.complete) continue;
+        const w = img.width * p.scale;
+        const h = img.height * p.scale;
+        drawList.push({
+          sortY: p.y + h,
+          draw: () => ctx.drawImage(img, p.x, p.y, w, h)
+        });
+      }
+      drawList.push({
+        sortY: gaspar.y,
+        draw: () => drawPixelChar(gaspar.x, gaspar.y, 'gaspar', 0, false)
+      });
+      drawList.push({
+        sortY: kael.y,
+        draw: () => drawPixelChar(kael.x, kael.y, 'kael', kael.walkFrame, kael.moving)
+      });
+      drawList.push({
+        sortY: dante.y,
+        draw: () => drawPixelChar(dante.x, dante.y, 'dante', dante.walkFrame, dante.target !== null || keys['w'] || keys['a'] || keys['s'] || keys['d'] || keys['arrowup'] || keys['arrowdown'] || keys['arrowleft'] || keys['arrowright'])
+      });
+
+      drawList.sort((a, b) => a.sortY - b.sortY);
+      for (const item of drawList) item.draw();
+
+      // 5. HD-2D Lighting, Sunbeams, Lantern Glow & Particles
+      if (hd2dEnabled) {
+        // CanvasModulate simulation
+        ctx.save();
+        if (timeMode === 'afternoon') {
+          // Serious deep olive-green + warm late afternoon sun
+          ctx.fillStyle = 'rgba(28, 38, 16, 0.18)';
+          ctx.fillRect(0, 0, 960, 640);
+
+          // Diagonal golden sunbeams from top-left
+          const grad = ctx.createLinearGradient(0, 0, 640, 520);
+          grad.addColorStop(0, 'rgba(255, 214, 128, 0.24)');
+          grad.addColorStop(0.55, 'rgba(255, 200, 100, 0.08)');
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.lineTo(340, 0); ctx.lineTo(780, 640); ctx.lineTo(240, 640);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          // Chapter 1 Dusk / Curfew mood
+          ctx.fillStyle = 'rgba(14, 20, 38, 0.45)';
+          ctx.fillRect(0, 0, 960, 640);
+        }
+
+        // Warm lantern / doorway PointLight2D glow at Lar do Amanhecer
+        const glowX = 432, glowY = 205;
+        const glowR = timeMode === 'dusk' ? 110 : 65;
+        const lg = ctx.createRadialGradient(glowX, glowY, 4, glowX, glowY, glowR);
+        lg.addColorStop(0, timeMode === 'dusk' ? 'rgba(255, 180, 75, 0.65)' : 'rgba(255, 190, 95, 0.35)');
+        lg.addColorStop(1, 'rgba(255, 150, 40, 0)');
+        ctx.globalCompositeOperation = 'screen';
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        ctx.arc(glowX, glowY, glowR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Floating dust motes
+        ctx.save();
+        for (const m of motes) {
+          ctx.fillStyle = timeMode === 'afternoon'
+            ? `rgba(255, 228, 160, ${m.alpha})`
+            : `rgba(180, 205, 255, ${m.alpha * 0.6})`;
+          ctx.fillRect(Math.round(m.x), Math.round(m.y), m.r, m.r);
+        }
+        ctx.restore();
+      }
+
+      // 6. Interactive Hotspot Markers [!]
+      const pulse = Math.sin(animTime * 4) * 2;
+      for (const h of hotspots) {
+        const dist = Math.hypot(dante.x - h.x, dante.y - h.y);
+        const near = dist < 64;
+        ctx.save();
+        ctx.fillStyle = near ? '#f4d993' : 'rgba(20, 26, 20, 0.85)';
+        ctx.strokeStyle = '#c8a252';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y - 36 + pulse, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = near ? '#161a15' : '#f4d993';
+        ctx.font = 'bold 11px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('!', h.x, h.y - 35 + pulse);
+        ctx.restore();
+      }
+
+      // 7. Optional Godot 32x32 Grid & Colliders Overlay
+      if (showGrid) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.lineWidth = 1;
+        for (let c = 0; c <= COLS; c++) {
+          ctx.beginPath(); ctx.moveTo(c * TILE, 0); ctx.lineTo(c * TILE, 640); ctx.stroke();
+        }
+        for (let r = 0; r <= ROWS; r++) {
+          ctx.beginPath(); ctx.moveTo(0, r * TILE); ctx.lineTo(960, r * TILE); ctx.stroke();
+        }
+        ctx.fillStyle = 'rgba(220, 70, 70, 0.22)';
+        ctx.strokeStyle = 'rgba(255, 100, 100, 0.6)';
+        for (const c of colliders) {
+          ctx.fillRect(c.x, c.y, c.w, c.h);
+          ctx.strokeRect(c.x, c.y, c.w, c.h);
+        }
+        ctx.restore();
+      }
+    }
+
+    let last = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      update(dt);
+      render();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+
+
+</body></html>

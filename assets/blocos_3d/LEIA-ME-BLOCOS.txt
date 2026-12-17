@@ -1,0 +1,8 @@
+BLOCOS PRONTOS PARA GODOT 3D
+============================
+1. Abra cenas/cidades/blocos_mesh.tscn
+2. Cada bloco: MeshInstance3D + BoxMesh + StandardMaterial3D com a textura em assets/blocos_3d/texturas, filtro Nearest.
+3. Adicione StaticBody3D + CollisionShape3D em cada bloco.
+4. Scene > Export As > MeshLibrary, salve em assets/blocos_3d/mesh_library.
+5. Na cena valbrasa_3d, carregue a MeshLibrary no GridMap e pinte praça, rua e relevo.
+Prédios em assets/predios_sprite3d: usar como Sprite3D billboard ou fachada em volume 3D.

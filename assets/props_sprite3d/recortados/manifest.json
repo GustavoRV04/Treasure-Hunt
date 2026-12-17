@@ -1,0 +1,152 @@
+[
+ {
+  "arquivo": "praca/banco.png",
+  "largura": 262,
+  "altura": 198
+ },
+ {
+  "arquivo": "praca/barraca-azul.png",
+  "largura": 294,
+  "altura": 284
+ },
+ {
+  "arquivo": "praca/barraca-vermelha.png",
+  "largura": 294,
+  "altura": 286
+ },
+ {
+  "arquivo": "praca/barris.png",
+  "largura": 184,
+  "altura": 171
+ },
+ {
+  "arquivo": "praca/caixas.png",
+  "largura": 216,
+  "altura": 205
+ },
+ {
+  "arquivo": "praca/carroca.png",
+  "largura": 463,
+  "altura": 248
+ },
+ {
+  "arquivo": "praca/estandarte-sol.png",
+  "largura": 138,
+  "altura": 327
+ },
+ {
+  "arquivo": "praca/placas-direcao.png",
+  "largura": 243,
+  "altura": 304
+ },
+ {
+  "arquivo": "praca/poco.png",
+  "largura": 268,
+  "altura": 300
+ },
+ {
+  "arquivo": "praca/poste-lanterna.png",
+  "largura": 153,
+  "altura": 354
+ },
+ {
+  "arquivo": "natureza/arbusto-1.png",
+  "largura": 231,
+  "altura": 164
+ },
+ {
+  "arquivo": "natureza/arbusto-2.png",
+  "largura": 210,
+  "altura": 169
+ },
+ {
+  "arquivo": "natureza/arvore-jovem.png",
+  "largura": 271,
+  "altura": 364
+ },
+ {
+  "arquivo": "natureza/carvalho.png",
+  "largura": 553,
+  "altura": 492
+ },
+ {
+  "arquivo": "natureza/pinheiro.png",
+  "largura": 318,
+  "altura": 512
+ },
+ {
+  "arquivo": "natureza/rocha-musgo.png",
+  "largura": 246,
+  "altura": 179
+ },
+ {
+  "arquivo": "natureza/tufinho-1.png",
+  "largura": 72,
+  "altura": 83
+ },
+ {
+  "arquivo": "natureza/tufinho-2.png",
+  "largura": 93,
+  "altura": 82
+ },
+ {
+  "arquivo": "natureza/tufinho-3.png",
+  "largura": 93,
+  "altura": 72
+ },
+ {
+  "arquivo": "muro/muro-trecho.png",
+  "largura": 352,
+  "altura": 370
+ },
+ {
+  "arquivo": "muro/portao-sul.png",
+  "largura": 536,
+  "altura": 529
+ },
+ {
+  "arquivo": "muro/torre-guarda.png",
+  "largura": 265,
+  "altura": 639
+ },
+ {
+  "arquivo": "npcs/crianca.png",
+  "largura": 118,
+  "altura": 279
+ },
+ {
+  "arquivo": "npcs/guarda-alabarda.png",
+  "largura": 213,
+  "altura": 350
+ },
+ {
+  "arquivo": "npcs/mercador.png",
+  "largura": 178,
+  "altura": 325
+ },
+ {
+  "arquivo": "npcs/morador-casaco.png",
+  "largura": 129,
+  "altura": 310
+ },
+ {
+  "arquivo": "npcs/morador-verde.png",
+  "largura": 130,
+  "altura": 319
+ },
+ {
+  "arquivo": "npcs/moradora.png",
+  "largura": 118,
+  "altura": 310
+ },
+ {
+  "arquivo": "npcs/recruta.png",
+  "largura": 194,
+  "altura": 310
+ },
+ {
+  "arquivo": "npcs/viajante.png",
+  "largura": 161,
+  "altura": 325
+ }
+]

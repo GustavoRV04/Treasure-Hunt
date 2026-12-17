@@ -1,0 +1,49 @@
+TREASURE HUNT - PROJETO GODOT 4.8
+==================================
+Abra project.godot no Godot 4.8. A cena inicial é Valbrasa.
+
+COMBATE JOGÁVEL (treino):
+- Abra cenas/cidades/combate_treino_3d.tscn e aperte F6 (rodar a cena atual).
+- WASD ou setas: andar. Espaço ou J: atacar. Shift ou K: esquivar.
+  Tab: trocar o irmão líder. R: reiniciar o treino.
+- Dante (azul) bate de espada de perto; Kael (verde) atira de arco com
+  mira assistida; o companheiro segue ao lado do líder; o guarda vermelho
+  persegue e ataca, e renasce depois de derrotado para continuar testando.
+- HUD sem barra de vida (decisão de Gustavo): no canto inferior esquerdo
+  fica só o retrato do irmão ativo, sem fundo atrás, machucando em três
+  estados conforme a vida cai (inteiro, machucado, muito ferido); as
+  bordas da tela avermelham junto e pulsam com vida muito baixa. Tab
+  troca o retrato para o outro irmão. O retrato atual é provisório,
+  desenhado por código em scripts/ui/hud_retrato.gd; para o definitivo,
+  use três retratos com fundo transparente por irmão.
+- Os corpos são cápsulas provisórias de propósito: para pôr o modelo
+  definitivo, troque os nós Corpo/Cabeca/Arma dentro de Visual em cada
+  personagem, mantendo Colisao e o script. Os pontos de animação estão
+  marcados com "ANIMAÇÃO" em scripts/personagens/jogador_3d.gd e
+  scripts/sistemas/inimigo.gd. Dano, vida e velocidade são ajustáveis nos
+  exports de cada personagem no Inspetor.
+
+Pastas:
+- assets/personagens, assets/cenarios (valbrasa, lunaris, aurivale, calabouco), assets/audio, assets/fontes
+- cenas/personagens, cenas/cidades, cenas/ui
+- scripts/personagens, scripts/sistemas, scripts/ui
+- dados/dialogos, dados/itens
+
+Já incluído:
+- Tiles gratuitos recoloridos no registro sério, em meio-termo.
+- Movimento com setas ou WASD. Os dois irmãos ficam visíveis: o não
+  controlado segue ao lado do líder (não atrás) e Tab troca quem lidera,
+  com a câmera acompanhando quem lidera (scripts/personagens/grupo_irmaos.gd).
+- Dante (manto azul) e Kael (manto verde) estão com corpo provisório
+  desenhado por código; ao colocar o sprite do PixelLab no nó Sprite de
+  cada um, o corpo provisório some sozinho.
+- Câmera em dois registros, diálogo, combate e salvamento em scripts comentados.
+- Diálogo de exemplo do Gaspar em dados/dialogos.
+
+Importação de pixel art: Filter Nearest, Mipmaps desligado.
+Tiles de Valbrasa são 16x16: escale x2 ou use tile de 32 no TileSet.
+- Complexo de Orsino em Valbrasa: mansão (maior construção) e masmorra
+  gradeada colada nela, sprites do Stitch com fundo removido em
+  assets/cenarios/valbrasa/stitch, muro ligando os dois e estandartes
+  do sol na fachada. Lar, casa e forja do Stitch estão na mesma pasta,
+  prontos para trocar pelos prédios provisórios quando quiser.

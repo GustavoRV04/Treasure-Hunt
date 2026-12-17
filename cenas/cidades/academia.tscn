@@ -1,0 +1,8 @@
+[gd_scene format=3]
+[node name="academia" type="Node2D"]
+y_sort_enabled = true
+[node name="Chao" type="TileMapLayer" parent="."]
+[node name="Moveis" type="Node2D" parent="."]
+y_sort_enabled = true
+[node name="PortaSaida" type="Area2D" parent="."]
+position = Vector2(640, 680)

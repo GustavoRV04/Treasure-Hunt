@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=960, initial-scale=1.0" />
+  <title>Valbrasa — Planta de Exploração & NPCs</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 960px;
+      height: 640px;
+      overflow: hidden;
+      background: #101511;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #e8e2d4;
+      user-select: none;
+    }
+    #app {
+      position: relative;
+      width: 960px;
+      height: 640px;
+      display: grid;
+      grid-template-columns: 650px 310px;
+      background: #121813;
+    }
+    /* Map Viewport */
+    .map-stage {
+      position: relative;
+      width: 650px;
+      height: 640px;
+      overflow: hidden;
+      background: #172216;
+      border-right: 1px solid rgba(196, 168, 106, 0.25);
+    }
+    svg#city-map {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* Top Layer Bar */
+    .layer-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .map-badge {
+      pointer-events: auto;
+      background: rgba(14, 19, 15, 0.88);
+      border: 1px solid rgba(196, 168, 106, 0.4);
+      padding: 6px 11px;
+      border-radius: 7px;
+      backdrop-filter: blur(6px);
+    }
+    .map-badge h1 { font-size: 13px; font-weight: 700; color: #f2ebd8; }
+    .map-badge p { font-size: 10.5px; color: #96a492; }
+    .layer-toggles {
+      pointer-events: auto;
+      display: flex;
+      gap: 5px;
+      background: rgba(14, 19, 15, 0.88);
+      border: 1px solid rgba(130, 150, 125, 0.25);
+      padding: 4px;
+      border-radius: 7px;
+    }
+    .tgl {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #aebaa9;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tgl:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .tgl.active {
+      background: rgba(196, 168, 106, 0.2);
+      border-color: rgba(196, 168, 106, 0.45);
+      color: #f4d993;
+    }
+    /* Map Legend */
+    .map-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      display: flex;
+      gap: 12px;
+      background: rgba(14, 19, 15, 0.86);
+      border: 1px solid rgba(130, 150, 125, 0.22);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      color: #b7c2b3;
+    }
+    .leg-item { display: flex; align-items: center; gap: 5px; }
+    .leg-dot { width: 8px; height: 8px; border-radius: 50%; }
+    /* Pin Styles */
+    .pin { cursor: pointer; transition: transform 0.15s ease; }
+    .pin:hover { transform: scale(1.15); }
+    .pin.selected circle.ring { stroke: #ffffff; stroke-width: 2.5; }
+    /* Right Inspector Panel */
+    .sidebar {
+      width: 310px;
+      height: 640px;
+      background: #111612;
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .sec-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8c9c88;
+      margin-bottom: 4px;
+    }
+    .detail-card {
+      background: #182019;
+      border: 1px solid rgba(196, 168, 106, 0.3);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .detail-title { font-size: 14px; font-weight: 700; color: #f2ebd8; }
+    .detail-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(196, 168, 106, 0.18);
+      color: #e8c775;
+      white-space: nowrap;
+    }
+    .detail-desc { font-size: 12px; line-height: 1.48; color: #c7d0c3; }
+    .detail-meta {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+      color: #a9b6a5;
+    }
+    .detail-meta strong { color: #e6d6af; }
+    .list-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.12s;
+      font-size: 11.5px;
+    }
+    .item-row:hover { background: rgba(255, 255, 255, 0.07); }
+    .item-row.active {
+      background: rgba(196, 168, 106, 0.14);
+      border-color: rgba(196, 168, 106, 0.4);
+      color: #f4d993;
+    }
+    .item-sub { font-size: 10px; color: #879683; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="map-stage">
+      <svg id="city-map" viewBox="0 0 650 640" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sunWash" cx="30%" cy="28%" r="75%">
+            <stop offset="0%" stop-color="#e5b85c" stop-opacity="0.16" />
+            <stop offset="60%" stop-color="#283d23" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#0b100c" stop-opacity="0.48" />
+          </radialGradient>
+          <pattern id="gridPat" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+          </pattern>
+        </defs>
+
+        <!-- Base Forest-Green Terrain -->
+        <rect width="650" height="640" fill="#233421" />
+        <rect width="650" height="640" fill="url(#gridPat)" />
+
+        <!-- Dense Forest Edges (Serious Olive & Pine) -->
+        <g opacity="0.88">
+          <circle cx="40" cy="45" r="52" fill="#182616" />
+          <circle cx="115" cy="24" r="42" fill="#1b2a19" />
+          <circle cx="585" cy="45" r="55" fill="#162314" />
+          <circle cx="625" cy="145" r="48" fill="#182616" />
+          <circle cx="32" cy="590" r="56" fill="#182616" />
+          <circle cx="615" cy="595" r="52" fill="#162314" />
+          <circle cx="540" cy="618" r="40" fill="#1b2a19" />
+        </g>
+
+        <!-- River / Creek on East -->
+        <path d="M 520 0 C 510 140, 548 220, 526 340 C 504 460, 540 540, 528 640"
+              fill="none" stroke="#2d4147" stroke-width="34" stroke-linecap="round" />
+        <path d="M 520 0 C 510 140, 548 220, 526 340 C 504 460, 540 540, 528 640"
+              fill="none" stroke="#3c555c" stroke-width="18" stroke-linecap="round" opacity="0.6" />
+
+        <!-- Stone City Wall (North & West framing) -->
+        <path d="M 54 110 L 54 550 L 455 550" fill="none" stroke="#535952" stroke-width="12" stroke-linejoin="round" />
+        <path d="M 54 110 L 380 110" fill="none" stroke="#535952" stroke-width="12" />
+        <!-- Wall Battlements -->
+        <path d="M 54 110 L 380 110 M 54 110 L 54 550 L 455 550" fill="none" stroke="#767d73" stroke-width="4" stroke-dasharray="8 8" />
+
+        <!-- Main Cobblestone & Dirt Roads -->
+        <g id="roads" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Central Square -->
+          <rect x="235" y="255" width="150" height="125" rx="14" fill="#464b46" stroke="#626860" stroke-width="2" />
+          <!-- Roads connecting districts -->
+          <path d="M 150 185 L 250 270" stroke="#5b4d3a" stroke-width="22" />
+          <path d="M 310 260 L 310 165 L 445 145" stroke="#5b4d3a" stroke-width="20" />
+          <path d="M 385 315 L 545 315" stroke="#5b4d3a" stroke-width="22" />
+          <path d="M 305 380 L 305 595" stroke="#5b4d3a" stroke-width="22" />
+          <path d="M 235 335 L 145 420 L 145 505" stroke="#5b4d3a" stroke-width="18" />
+        </g>
+
+        <!-- Wooden Bridge over River -->
+        <rect x="502" y="298" width="46" height="34" rx="2" fill="#6b4b2e" stroke="#3d2817" stroke-width="2" />
+        <line x1="510" y1="298" x2="510" y2="332" stroke="#472f1b" stroke-width="2" />
+        <line x1="522" y1="298" x2="522" y2="332" stroke="#472f1b" stroke-width="2" />
+        <line x1="534" y1="298" x2="534" y2="332" stroke="#472f1b" stroke-width="2" />
+
+        <!-- District Buildings (Top-down silhouettes) -->
+        <!-- 1. Lar do Amanhecer -->
+        <g id="bld-orphanage">
+          <rect x="108" y="138" width="84" height="54" rx="4" fill="#4e5d44" stroke="#222a1e" stroke-width="2.5" />
+          <rect x="114" y="144" width="72" height="26" fill="#647455" />
+          <rect x="198" y="156" width="38" height="34" rx="3" fill="#6e4b3c" stroke="#222" stroke-width="2" />
+          <circle cx="150" cy="212" r="9" fill="#5e6560" stroke="#232824" stroke-width="2" />
+        </g>
+
+        <!-- 2. Central Square (Tavern, Blacksmith, Stalls, Fountain) -->
+        <g id="bld-square">
+          <circle cx="310" cy="318" r="14" fill="#68726d" stroke="#29302c" stroke-width="2.5" />
+          <circle cx="310" cy="318" r="7" fill="#466069" />
+          <!-- Tavern -->
+          <rect x="342" y="218" width="66" height="44" rx="3" fill="#57694b" stroke="#222" stroke-width="2.5" />
+          <!-- Blacksmith -->
+          <rect x="206" y="256" width="44" height="36" rx="3" fill="#4f5459" stroke="#1e2022" stroke-width="2.5" />
+          <circle cx="244" cy="282" r="6" fill="#d96b27" opacity="0.85" />
+          <!-- Market Stalls -->
+          <rect x="262" y="268" width="26" height="16" rx="2" fill="#8c3b34" stroke="#2a1614" stroke-width="1.5" />
+          <rect x="334" y="346" width="26" height="16" rx="2" fill="#3b5a78" stroke="#16222e" stroke-width="1.5" />
+        </g>
+
+        <!-- 3. Mercenary Academy (East of river) -->
+        <g id="bld-academy">
+          <rect x="546" y="256" width="78" height="96" rx="6" fill="#3a4533" stroke="#6c563a" stroke-width="3" stroke-dasharray="6 3" />
+          <rect x="556" y="268" width="58" height="34" rx="3" fill="#58534b" stroke="#23201c" stroke-width="2" />
+          <circle cx="572" cy="326" r="6" fill="#9c7a49" />
+          <circle cx="602" cy="326" r="6" fill="#9c7a49" />
+        </g>
+
+        <!-- 4. Workers & Farmland (South-West) -->
+        <g id="bld-workers">
+          <rect x="86" y="388" width="52" height="40" rx="3" fill="#6b563c" stroke="#221c14" stroke-width="2" />
+          <rect x="164" y="438" width="48" height="36" rx="3" fill="#465b6e" stroke="#1a222a" stroke-width="2" />
+          <rect x="84" y="454" width="64" height="58" rx="3" fill="#3c4b2b" stroke="#6d5638" stroke-width="2" />
+          <line x1="92" y1="470" x2="140" y2="470" stroke="#7c8f47" stroke-width="4" stroke-dasharray="6 4" />
+          <line x1="92" y1="486" x2="140" y2="486" stroke="#c29542" stroke-width="4" stroke-dasharray="6 4" />
+        </g>
+
+        <!-- 5. Dungeon Entrance (North-East Cliff) -->
+        <g id="bld-dungeon">
+          <path d="M 395 62 L 498 62 L 498 150 L 420 150 Z" fill="#2c332d" stroke="#181c19" stroke-width="3" />
+          <rect x="432" y="110" width="38" height="30" rx="4" fill="#14181a" stroke="#636b66" stroke-width="2.5" />
+          <circle cx="424" cy="132" r="4.5" fill="#e88a35" />
+          <circle cx="478" cy="132" r="4.5" fill="#e88a35" />
+        </g>
+
+        <!-- 6. Orsino's Manor / Elder's Hall (North-Center) -->
+        <g id="bld-elder">
+          <rect x="276" y="130" width="70" height="44" rx="4" fill="#3e4246" stroke="#c8a252" stroke-width="2" />
+        </g>
+
+        <!-- Secret Routes & Exploration Layer -->
+        <g id="layer-routes">
+          <path d="M 108 165 C 72 165, 72 280, 72 360" fill="none" stroke="#66c78c" stroke-width="2.5" stroke-dasharray="5 5" />
+          <path d="M 380 140 C 402 140, 410 120, 418 118" fill="none" stroke="#e06c6c" stroke-width="2.5" stroke-dasharray="4 4" />
+          <path d="M 554 352 C 554 440, 480 480, 390 480 L 325 480" fill="none" stroke="#66c78c" stroke-width="2.5" stroke-dasharray="5 5" />
+          <!-- Secret Chest / Eavesdrop markers -->
+          <rect x="65" y="255" width="12" height="12" rx="2" fill="#e8b84b" stroke="#1a160c" stroke-width="1.5" />
+          <rect x="478" y="458" width="12" height="12" rx="2" fill="#e8b84b" stroke="#1a160c" stroke-width="1.5" />
+        </g>
+
+        <!-- Sun Wash -->
+        <rect width="650" height="640" fill="url(#sunWash)" pointer-events="none" />
+
+        <!-- Interactive Pins Container -->
+        <g id="pins-districts"></g>
+        <g id="pins-npcs"></g>
+      </svg>
+
+      <div class="layer-bar">
+        <div class="map-badge">
+          <h1>Valbrasa — Planta de Exploração</h1>
+          <p>6 Distritos • 10 NPCs • Rotas de Segredo</p>
+        </div>
+        <div class="layer-toggles">
+          <button id="tgl-districts" class="tgl active">Distritos</button>
+          <button id="tgl-npcs" class="tgl active">NPCs</button>
+          <button id="tgl-routes" class="tgl active">Rotas Secretas</button>
+        </div>
+      </div>
+
+      <div class="map-legend">
+        <div class="leg-item"><span class="leg-dot" style="background:#e8c166"></span>Distrito</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#6ea8e0"></span>NPC / Quest</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#66c78c"></span>Atalho / Segredo</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#e06c6c"></span>Área Vigiada</div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div>
+        <div class="sec-label">Item Selecionado</div>
+        <div id="detail-card" class="detail-card">
+          <div class="detail-header">
+            <div id="det-title" class="detail-title">Praça Central & Mercado</div>
+            <span id="det-badge" class="detail-badge">Distrito</span>
+          </div>
+          <div id="det-desc" class="detail-desc"></div>
+          <div id="det-meta" class="detail-meta"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-label">Distritos & Pontos de Interesse</div>
+        <div id="list-districts" class="list-group"></div>
+      </div>
+
+      <div>
+        <div class="sec-label">NPCs de Valbrasa (Cap. 1)</div>
+        <div id="list-npcs" class="list-group"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const districts = [
+      {
+        id: 'd_orfanato',
+        x: 150, y: 165,
+        title: 'Lar do Amanhecer',
+        badge: 'Distrito • NO',
+        desc: 'Orfanato onde Dante e Kael foram criados por Gaspar. Ponto de partida do Cap. 1, com pátio, poço, horta e saída pelos fundos para um atalho na muralha.',
+        meta1: '<strong>Exploração:</strong> Baú escondido no beco oeste atrás da horta.',
+        meta2: '<strong>Conexão:</strong> Sai direto para a Praça Central ou trilha da mata.'
+      },
+      {
+        id: 'd_praca',
+        x: 310, y: 318,
+        title: 'Praça Central & Mercado',
+        badge: 'Hub Central',
+        desc: 'Coração vivo da cidade: ferreiro, taverna, barracas de comida e quadro de avisos. Aqui o jogador sente a "abundância por cima" antes de descobrir o calabouço.',
+        meta1: '<strong>Exploração:</strong> Quadro de contratos, rumores na taverna, loja de suprimentos.',
+        meta2: '<strong>Clima:</strong> Sol forte dourado, fumaça da forja, multidão de trabalhadores.'
+      },
+      {
+        id: 'd_academia',
+        x: 584, y: 300,
+        title: 'Academia de Mercenários',
+        badge: 'Distrito • Leste',
+        desc: 'Do outro lado da ponte de madeira. Jovens sem dinheiro treinam aqui com espadas de madeira e alvos de arco sob o olhar rígido do Instrutor.',
+        meta1: '<strong>Exploração:</strong> Minigame de treino / duelo opcional para ganhar moedas.',
+        meta2: '<strong>Conexão:</strong> Trilha sul escondida leva de volta à cidade por trás das casas.'
+      },
+      {
+        id: 'd_anciao',
+        x: 310, y: 150,
+        title: 'Casa do Ancião (Orsino)',
+        badge: 'Autoridade',
+        desc: 'Prédio de pedra sóbrio ao norte da praça, marcado pelo símbolo do sol dourado. Controla o acesso ao setor nordeste.',
+        meta1: '<strong>Exploração:</strong> Diálogos políticos e documentos sobre o Eclipse.',
+        meta2: '<strong>NPCs:</strong> Orsino (Ancião) e Gaspar (sua Mão direita).'
+      },
+      {
+        id: 'd_calabouco',
+        x: 451, y: 126,
+        title: 'Entrada do Calabouço',
+        badge: 'Área Restrita',
+        desc: 'Encravada na encosta rochosa e cercada por mata densa. Grade de ferro, tochas e guardas impedem curiosos de ver os Pálidos presos lá embaixo.',
+        meta1: '<strong>Exploração:</strong> Ponto de espionagem atrás da pedra para ouvir os guardas.',
+        meta2: '<strong>Contraste:</strong> Transição da luz verde da superfície para a sombra fria.'
+      },
+      {
+        id: 'd_trabalhadores',
+        x: 138, y: 448,
+        title: 'Bairro & Lavoura Sul',
+        badge: 'Distrito • SO',
+        desc: 'Casas simples, plantações de trigo/abóbora, carroças e o portão sul de Valbrasa. Ótimo lugar para sidequests cotidianas dos moradores.',
+        meta1: '<strong>Exploração:</strong> Entregas para o ferreiro e colheita para a cozinha do orfanato.',
+        meta2: '<strong>Saída:</strong> Estrada principal para o mapa do mundo.'
+      }
+    ];
+
+    const npcs = [
+      {
+        id: 'n_gaspar',
+        x: 184, y: 196,
+        title: 'Gaspar (Mão do Ancião)',
+        badge: 'NPC • Orfanato',
+        desc: 'O vovô que criou Dante e Kael. Roupas dignas e cuidadas, sem farrapos. Interrompe as histórias sobre demônios na cena inicial.',
+        meta1: '<strong>Rotina:</strong> Pátio do Lar do Amanhecer → Casa do Ancião.',
+        meta2: '<strong>Hook:</strong> Entrega a primeira tarefa e guarda segredos sobre Rowena.'
+      },
+      {
+        id: 'n_orsino',
+        x: 310, y: 178,
+        title: 'Ancião Orsino',
+        badge: 'NPC • Líder',
+        desc: 'Cerca de 45 anos, vestes escuras com o símbolo do sol dourado. Mantém a ordem aparente de Valbrasa enquanto oculta o calabouço.',
+        meta1: '<strong>Rotina:</strong> Escadaria da Casa do Ancião / inspeção na praça.',
+        meta2: '<strong>Hook:</strong> Discurso oficial sobre os Pálidos e a Pedra do Eclipse.'
+      },
+      {
+        id: 'n_instrutor',
+        x: 584, y: 325,
+        title: 'Instrutor da Academia',
+        badge: 'NPC • Treino',
+        desc: 'Veterano marcado por cicatrizes que treina órfãos e recrutas. Ensina postura de combate e oferece testes práticos.',
+        meta1: '<strong>Rotina:</strong> Centro do pátio da Academia.',
+        meta2: '<strong>Hook:</strong> Quest de treino com bonecos de madeira para Dante e Kael.'
+      },
+      {
+        id: 'n_guarda',
+        x: 451, y: 152,
+        title: 'Guarda do Calabouço',
+        badge: 'NPC • Bloqueio',
+        desc: 'Armadura escura e alabarda. Barra o jogador no início do jogo com avisos secos: "Ordem do Ancião. Ninguém desce."',
+        meta1: '<strong>Rotina:</strong> Fixo no portão de ferro do calabouço.',
+        meta2: '<strong>Hook:</strong> Pode ser distraído ou espionado pelo atalho da mata.'
+      },
+      {
+        id: 'n_ferreiro',
+        x: 236, y: 292,
+        title: 'Ferreiro & Mercadores',
+        badge: 'NPCs • Comércio',
+        desc: 'Três NPCs na praça: ferreiro na bigorna, vendedor de mantimentos e taverneiro. Dão vida ao mercado e vendem itens iniciais.',
+        meta1: '<strong>Rotina:</strong> Praça Central (dia) → Taverna (crepúsculo).',
+        meta2: '<strong>Hook:</strong> Rumores sobre caravanas sumidas perto de Aurivale.'
+      },
+      {
+        id: 'n_moradora',
+        x: 164, y: 416,
+        title: 'Moradora & Crianças',
+        badge: 'NPCs • Vila',
+        desc: 'Habitantes do bairro sul e crianças órfãs brincando perto do poço. Reforçam o cotidiano humano antes da trama pesar.',
+        meta1: '<strong>Rotina:</strong> Lavoura sul e arredores do poço.',
+        meta2: '<strong>Hook:</strong> Pequena missão de encontrar ferramentas perdidas perto do riacho.'
+      }
+    ];
+
+    let showDistricts = true;
+    let showNpcs = true;
+    let showRoutes = true;
+    let selectedId = 'd_praca';
+
+    const pinsDistEl = document.getElementById('pins-districts');
+    const pinsNpcEl = document.getElementById('pins-npcs');
+    const layerRoutesEl = document.getElementById('layer-routes');
+    const listDistEl = document.getElementById('list-districts');
+    const listNpcEl = document.getElementById('list-npcs');
+
+    const detTitle = document.getElementById('det-title');
+    const detBadge = document.getElementById('det-badge');
+    const detDesc = document.getElementById('det-desc');
+    const detMeta = document.getElementById('det-meta');
+
+    function selectItem(item) {
+      selectedId = item.id;
+      detTitle.textContent = item.title;
+      detBadge.textContent = item.badge;
+      detDesc.textContent = item.desc;
+      detMeta.innerHTML = `<div>${item.meta1}</div><div>${item.meta2}</div>`;
+      renderPinsAndLists();
+    }
+
+    function createPin(item, color, isNpc) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', `pin ${selectedId === item.id ? 'selected' : ''}`);
+      g.setAttribute('transform', `translate(${item.x}, ${item.y})`);
+      g.onclick = () => selectItem(item);
+
+      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      ring.setAttribute('class', 'ring');
+      ring.setAttribute('r', isNpc ? 7 : 10);
+      ring.setAttribute('fill', color);
+      ring.setAttribute('stroke', '#111612');
+      ring.setAttribute('stroke-width', '2');
+
+      const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      label.setAttribute('y', isNpc ? -11 : -14);
+      label.setAttribute('text-anchor', 'middle');
+      label.setAttribute('fill', '#f0ead8');
+      label.setAttribute('font-size', isNpc ? '9.5' : '10.5');
+      label.setAttribute('font-weight', isNpc ? '500' : '700');
+      label.setAttribute('style', 'text-shadow: 0 1px 3px #000, 0 0 6px #000; pointer-events:none;');
+      label.textContent = item.title.split(' (')[0];
+
+      g.appendChild(ring);
+      g.appendChild(label);
+      return g;
+    }
+
+    function renderPinsAndLists() {
+      pinsDistEl.innerHTML = '';
+      pinsNpcEl.innerHTML = '';
+      listDistEl.innerHTML = '';
+      listNpcEl.innerHTML = '';
+
+      pinsDistEl.style.display = showDistricts ? 'block' : 'none';
+      pinsNpcEl.style.display = showNpcs ? 'block' : 'none';
+      layerRoutesEl.style.display = showRoutes ? 'block' : 'none';
+
+      districts.forEach(d => {
+        pinsDistEl.appendChild(createPin(d, d.id === 'd_calabouco' ? '#e06c6c' : '#e8c166', false));
+        const row = document.createElement('div');
+        row.className = `item-row ${selectedId === d.id ? 'active' : ''}`;
+        row.innerHTML = `<span>${d.title}</span><span class="item-sub">${d.badge.split(' • ')[1] || 'Centro'}</span>`;
+        row.onclick = () => selectItem(d);
+        listDistEl.appendChild(row);
+      });
+
+      npcs.forEach(n => {
+        pinsNpcEl.appendChild(createPin(n, '#6ea8e0', true));
+        const row = document.createElement('div');
+        row.className = `item-row ${selectedId === n.id ? 'active' : ''}`;
+        row.innerHTML = `<span>${n.title}</span><span class="item-sub">${n.badge.replace('NPC • ', '')}</span>`;
+        row.onclick = () => selectItem(n);
+        listNpcEl.appendChild(row);
+      });
+    }
+
+    document.getElementById('tgl-districts').onclick = (e) => {
+      showDistricts = !showDistricts;
+      e.target.classList.toggle('active', showDistricts);
+      renderPinsAndLists();
+    };
+    document.getElementById('tgl-npcs').onclick = (e) => {
+      showNpcs = !showNpcs;
+      e.target.classList.toggle('active', showNpcs);
+      renderPinsAndLists();
+    };
+    document.getElementById('tgl-routes').onclick = (e) => {
+      showRoutes = !showRoutes;
+      e.target.classList.toggle('active', showRoutes);
+      renderPinsAndLists();
+    };
+
+    selectItem(districts[1]);
+  </script>
+</body>
+</html>

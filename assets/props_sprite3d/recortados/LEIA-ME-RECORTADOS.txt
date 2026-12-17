@@ -1,0 +1,41 @@
+VALBRASA - PECAS RECORTADAS DO STITCH (30 PNG COM TRANSPARENCIA)
+================================================================
+
+O que tem aqui
+- praca/    10 pecas: poco, barracas vermelha e azul, poste com lanterna,
+            banco, caixas, barris, carroca, placas de direcao, estandarte do sol
+- natureza/ 9 pecas: pinheiro, carvalho, arvore jovem, 2 arbustos,
+            rocha com musgo, 3 tufinhos de grama
+- muro/     3 pecas: trecho de muro, portao sul (com o telhadinho), torre de guarda
+- npcs/     8 personagens parados: morador, moradora, recruta, morador de casaco,
+            guarda de alabarda, crianca, viajante, mercador
+
+Cada peca ja vem recortada da folha, com o fundo verde-escuro removido e
+transparencia de verdade. As folhas originais continuam na pasta acima
+(assets/props_sprite3d) se precisar recortar de outro jeito.
+
+Como usar no Godot 4 (Sprite3D, camera baixa fixa)
+1. Crie um Sprite3D e arraste o PNG para Texture.
+2. Filter: Nearest. Mipmaps: desligado, para manter o pixel firme.
+3. Billboard: desligado se a camera for fixa/baixa (a arte ja e frontal);
+   ligue so o eixo Y se a camera girar um pouco.
+4. O Sprite3D nasce centrado: para a peca apoiar no chao, suba o no metade
+   da altura dela ou use Offset Y = altura em pixels / 2.
+5. Colisao so na base: StaticBody3D + BoxShape3D baixo e largo na altura
+   dos pes/da base, nunca cobrindo a arte inteira.
+
+Escala sugerida (pixel_size do Sprite3D) para as pecas combinarem entre si
+- npcs/     0.0055  (personagem de ~310 px vira ~1,7 m)
+- praca/    0.0055 a 0.007  (poco ~1,7 m, barracas ~1,6-2,0 m)
+- natureza/ 0.011   (pinheiro ~5,6 m, carvalho ~5,4 m, arbustos ~1,8 m)
+- muro/     0.011   (muro ~4,1 m, portao ~5,8 m, torre ~7,0 m)
+
+Limites honestos destas pecas
+- NPCs tem uma pose so, de frente: servem para gente parada na praca,
+  guarda no portao/calabouco e recruta na academia. Andar exige gerar
+  costas/laterais e ciclo, ou deslizar com um balanco leve.
+- Muro, portao e torre sao fachada sul: nao servem para muros laterais
+  ou norte com camera girando 360 graus. As portas do portao vem pintadas
+  fechadas; para abrir, recorte as folhas e ponha passagem atras.
+- Nao veio tile de chao novo nesta leva: pedra, terra e grama continuam
+  vindo dos tiles que ja estavam no projeto.

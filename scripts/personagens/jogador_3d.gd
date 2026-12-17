@@ -1,0 +1,201 @@
+extends CharacterBody3D
+## Irmão jogável em 3D com modelo provisório (cápsula colorida).
+## Para trocar pelo modelo definitivo: substitua os nós Corpo/Cabeca/Arma
+## pelo sprite ou malha final mantendo Colisao e este script. As animações
+## entram nos pontos marcados com "ANIMAÇÃO" abaixo.
+##
+## Controles do líder: WASD ou setas andam, Espaço ou J ataca,
+## Shift ou K esquiva. Tab (no controlador da cena) troca o líder.
+
+signal disparar_flecha(origem: Vector3, direcao: Vector3, dano: int)
+signal caiu(nome: String)
+
+@export var nome_personagem: String = "Dante"
+@export var eh_arqueiro: bool = false
+@export var velocidade: float = 4.4
+@export var vida_maxima: int = 100
+@export var dano: int = 12
+@export var alcance_espada: float = 1.7
+@export var recarga_ataque: float = 0.45
+
+var vida: int
+var controlado: bool = false
+var direcao_olhar: Vector3 = Vector3(0.0, 0.0, -1.0)
+var posicao_alvo_companheiro: Vector3 = Vector3.ZERO
+var deve_seguir: bool = false
+
+var _recarga: float = 0.0
+var _esquiva_tempo: float = 0.0
+var _esquiva_recarga: float = 0.0
+var _esquiva_direcao: Vector3 = Vector3.ZERO
+var _invulneravel: float = 0.0
+var _empurrao: Vector3 = Vector3.ZERO
+var _flash: float = 0.0
+var _arma_tempo: float = 0.0
+
+@onready var _visual: Node3D = $Visual
+@onready var _arma: Node3D = $Visual/Arma
+@onready var _corpo: MeshInstance3D = $Visual/Corpo
+
+
+func _ready() -> void:
+	vida = vida_maxima
+	add_to_group("irmaos")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not controlado:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		var tecla := (event as InputEventKey).keycode
+		if tecla == KEY_SPACE or tecla == KEY_J:
+			atacar()
+		elif tecla == KEY_SHIFT or tecla == KEY_K:
+			esquivar()
+
+
+func _physics_process(delta: float) -> void:
+	_recarga = maxf(_recarga - delta, 0.0)
+	_esquiva_recarga = maxf(_esquiva_recarga - delta, 0.0)
+	_invulneravel = maxf(_invulneravel - delta, 0.0)
+	_flash = maxf(_flash - delta, 0.0)
+	_arma_tempo = maxf(_arma_tempo - delta, 0.0)
+	_atualizar_visual()
+
+	var movimento := Vector3.ZERO
+	if _esquiva_tempo > 0.0:
+		_esquiva_tempo -= delta
+		movimento = _esquiva_direcao * velocidade * 2.6
+	elif controlado:
+		var entrada := _ler_entrada()
+		if entrada != Vector3.ZERO:
+			direcao_olhar = entrada
+			movimento = entrada * velocidade
+	elif deve_seguir:
+		var diferenca := posicao_alvo_companheiro - global_position
+		diferenca.y = 0.0
+		var distancia := diferenca.length()
+		if distancia > 0.35:
+			var direcao := diferenca.normalized()
+			direcao_olhar = direcao
+			movimento = direcao * minf(velocidade * 1.15, distancia * 4.0)
+
+	_empurrao = _empurrao.move_toward(Vector3.ZERO, 14.0 * delta)
+	velocity.x = movimento.x + _empurrao.x
+	velocity.z = movimento.z + _empurrao.z
+	if is_on_floor():
+		velocity.y = -0.5
+	else:
+		velocity.y -= 22.0 * delta
+	move_and_slide()
+
+	var angulo_alvo := atan2(-direcao_olhar.x, -direcao_olhar.z)
+	_visual.rotation.y = lerp_angle(_visual.rotation.y, angulo_alvo, minf(delta * 14.0, 1.0))
+
+
+func _ler_entrada() -> Vector3:
+	var x := 0.0
+	var z := 0.0
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+		x -= 1.0
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+		x += 1.0
+	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+		z -= 1.0
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+		z += 1.0
+	var entrada := Vector3(x, 0.0, z)
+	return entrada.normalized() if entrada != Vector3.ZERO else Vector3.ZERO
+
+
+func atacar() -> void:
+	if _recarga > 0.0 or _esquiva_tempo > 0.0:
+		return
+	_recarga = recarga_ataque
+	_arma_tempo = 0.22
+	# ANIMAÇÃO: tocar aqui o golpe de espada (Dante) ou o tiro de arco (Kael).
+	if eh_arqueiro:
+		var direcao := direcao_olhar
+		var alvo := _inimigo_mais_proximo(14.0)
+		if alvo != null:
+			direcao = alvo.global_position - global_position
+			direcao.y = 0.0
+			direcao = direcao.normalized()
+			direcao_olhar = direcao
+		disparar_flecha.emit(global_position + Vector3.UP * 1.1 + direcao * 0.5, direcao, dano)
+	else:
+		var alvo := _inimigo_mais_proximo(alcance_espada)
+		if alvo != null and alvo.has_method("receber_dano"):
+			alvo.receber_dano(dano, global_position)
+
+
+func esquivar() -> void:
+	if _esquiva_recarga > 0.0 or _esquiva_tempo > 0.0:
+		return
+	var entrada := _ler_entrada()
+	_esquiva_direcao = entrada if entrada != Vector3.ZERO else direcao_olhar
+	direcao_olhar = _esquiva_direcao
+	_esquiva_tempo = 0.22
+	_esquiva_recarga = 0.55
+	_invulneravel = maxf(_invulneravel, 0.32)
+	# ANIMAÇÃO: tocar aqui a esquiva/rolamento.
+
+
+func receber_dano(valor: int, origem: Vector3) -> void:
+	if _invulneravel > 0.0:
+		return
+	vida -= valor
+	_invulneravel = 0.6
+	_flash = 0.15
+	var afastar := global_position - origem
+	afastar.y = 0.0
+	if afastar != Vector3.ZERO:
+		_empurrao = afastar.normalized() * 5.0
+	# ANIMAÇÃO: tocar aqui o "hurt".
+	if vida <= 0:
+		caiu.emit(nome_personagem)
+
+
+func restaurar(posicao: Vector3) -> void:
+	global_position = posicao
+	velocity = Vector3.ZERO
+	_empurrao = Vector3.ZERO
+	vida = vida_maxima
+	_recarga = 0.0
+	_esquiva_tempo = 0.0
+	_invulneravel = 0.0
+
+
+func _inimigo_mais_proximo(alcance: float) -> Node3D:
+	var melhor: Node3D = null
+	var melhor_distancia := alcance
+	for no in get_tree().get_nodes_in_group("inimigos"):
+		var inimigo := no as Node3D
+		if inimigo == null:
+			continue
+		var distancia := global_position.distance_to(inimigo.global_position)
+		if distancia <= melhor_distancia:
+			if not eh_arqueiro:
+				var para_alvo := (inimigo.global_position - global_position).normalized()
+				if direcao_olhar.dot(para_alvo) < 0.1 and distancia > 0.7:
+					continue
+			melhor = inimigo
+			melhor_distancia = distancia
+	return melhor
+
+
+func _atualizar_visual() -> void:
+	if _arma_tempo > 0.0:
+		var progresso := 1.0 - (_arma_tempo / 0.22)
+		_arma.rotation.x = -sin(progresso * PI) * 1.5
+	else:
+		_arma.rotation.x = 0.0
+	var material := _corpo.material_override as StandardMaterial3D
+	if material != null and material.has_meta("cor_base"):
+		if _flash > 0.0:
+			material.albedo_color = Color(1.0, 0.25, 0.2)
+		elif controlado:
+			material.albedo_color = material.get_meta("cor_base")
+		else:
+			var base: Color = material.get_meta("cor_base")
+			material.albedo_color = base.darkened(0.35)

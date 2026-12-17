@@ -1,0 +1,8 @@
+[gd_scene load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://assets/cenarios/valbrasa/stitch/grama-stitch.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/cenarios/valbrasa/stitch/pedra-praca-stitch.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/cenarios/valbrasa/stitch/terra-stitch.png" id="3"]
+[node name="BlocosMesh" type="Node3D"]
+[node name="bloco_grama" type="MeshInstance3D" parent="."]
+[node name="bloco_pedra_praca" type="MeshInstance3D" parent="."]
+[node name="bloco_terra" type="MeshInstance3D" parent="."]
