@@ -1,5 +1,5 @@
 6d3b77f294a95ad2bb592a87da89201d
-::res://::1797474435
+::res://::1797500032
 AGENTS.md.md::TextFile::-1::1797473667::0::1::::<><><>0<>0<><>::
 LEIA-ME.txt::TextFile::-1::1797470563::0::1::::<><><>0<>0<><>::
 ::res://addons/::1797471651
@@ -348,7 +348,7 @@ frame_13.png::CompressedTexture2D::2492426424568278428::1790861670::1797474500::
 frame_14.png::CompressedTexture2D::5252874583173232622::1790861670::1797474500::1::::<><><>0<>0<>5efd2cc8eedb6e8c80fab43a48dc1913<>res://.godot/imported/frame_14.png-e5b2b68cf3bf7ed3a6fcd20b079a31ce.ctex::
 frame_15.png::CompressedTexture2D::354732990402122821::1790861670::1797474500::1::::<><><>0<>0<>d8e45ad3e9169fea79ecbbf700f4a1dc<>res://.godot/imported/frame_15.png-5c9f7ebfe31312e57b0180e4d9783744.ctex::
 frame_16.png::CompressedTexture2D::2113231871202262330::1790861670::1797474500::1::::<><><>0<>0<>433234793902f865703592a254c9d308<>res://.godot/imported/frame_16.png-9c29c19b2f6c028a47a40a49176e544a.ctex::
-::res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/::1797474501
+::res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/::1797474880
 dire_wolf_sheet.png::CompressedTexture2D::503655498685713718::1790861700::1797474501::1::::<><><>0<>0<>89f1decf66c74030bdba3c02efb07fc1<>res://.godot/imported/dire_wolf_sheet.png-1e708a01b376ed125eeafa9c5716ff36.ctex::
 frame_01.png::CompressedTexture2D::34981060928849842::1790861670::1797474880::1::::<><><>0<>0<>b4a0e75ceee72d753b01eba098617ffb<>res://.godot/imported/frame_01.png-8a6516860b61ff64695ba54d629a773e.s3tc.ctex::
 frame_02.png::CompressedTexture2D::903105745221446662::1790861670::1797474500::1::::<><><>0<>0<>df5b316c67564f0afa39b02076fda90b<>res://.godot/imported/frame_02.png-22ed9d915144274406150a78ad535f4a.ctex::
@@ -558,7 +558,7 @@ rocha-musgo.png::CompressedTexture2D::4893280342192735320::1797470567::179747097
 tufinho-1.png::CompressedTexture2D::904224215318413936::1797470567::1797470978::1::::<><><>0<>0<>f83854790f8d76b04e5b7d61a6eac19f<>res://.godot/imported/tufinho-1.png-fe23ec88eed4f2aea38ccb3f55890eb1.ctex::
 tufinho-2.png::CompressedTexture2D::2172678703602953906::1797470567::1797470978::1::::<><><>0<>0<>73fc03705d7b95d85753ea4ead147d11<>res://.godot/imported/tufinho-2.png-51a1e682e32604cafb8c0afb8e16e16d.ctex::
 tufinho-3.png::CompressedTexture2D::5904480987042465952::1797470567::1797470978::1::::<><><>0<>0<>b692add02d7badeb09142676290842b2<>res://.godot/imported/tufinho-3.png-75b8574f4fefc66e1b2c1fa6596eedf4.ctex::
-::res://assets/props_sprite3d/recortados/npcs/::1797470978
+::res://assets/props_sprite3d/recortados/npcs/::1797474880
 crianca.png::CompressedTexture2D::4776044174909777141::1797470567::1797470978::1::::<><><>0<>0<>750033d6bbe9f2f13a91b1a44ed52c2b<>res://.godot/imported/crianca.png-6d6804ae25956da9381bcc942f39aead.ctex::
 guarda-alabarda.png::CompressedTexture2D::379050139353413127::1797470567::1797470978::1::::<><><>0<>0<>fe1220719a684ced4b8bbf58a81e10e0<>res://.godot/imported/guarda-alabarda.png-1bbaace0150d66984f118e3b4b6e3556.ctex::
 mercador.png::CompressedTexture2D::7018478862065621916::1797470567::1797470978::1::::<><><>0<>0<>eec087d149c1f43624deece741372cbe<>res://.godot/imported/mercador.png-3b13ff4654d9a1add75a98cc19193696.ctex::
@@ -607,25 +607,52 @@ combate_treino_3d.tscn::PackedScene::-1::1797474662::0::1::::<><><>0<>0<><>::res
 valbrasa.tscn::PackedScene::5639061333727354716::1797470569::0::1::::<><><>0<>0<><>::res://assets/cenarios/valbrasa/tileset/tiles/grass_a.png<>res://assets/cenarios/valbrasa/tileset/tiles/grass_b.png<>res://assets/cenarios/valbrasa/tileset/tiles/path.png<>res://assets/cenarios/valbrasa/tileset/tiles/cobblestone.png<>res://assets/cenarios/valbrasa/stitch/academia.png<>res://assets/cenarios/valbrasa/stitch/lar.png<>res://assets/cenarios/valbrasa/stitch/mercado.png<>res://assets/cenarios/valbrasa/stitch/forja.png<>res://assets/cenarios/valbrasa/stitch/casa.png<>res://assets/cenarios/valbrasa/props/well.png<>res://assets/cenarios/valbrasa/props/market_stall_red.png<>res://assets/cenarios/valbrasa/props/market_stall_blue.png<>res://assets/cenarios/valbrasa/props/nature/oak_tree.png<>res://assets/cenarios/valbrasa/props/nature/pine_tree.png<>res://assets/cenarios/valbrasa/props/barrel.png<>res://assets/cenarios/valbrasa/props/cart.png<>res://cenas/personagens/jogador.tscn<>res://scripts/personagens/grupo_irmaos.gd<>res://assets/cenarios/valbrasa/stitch/mansao-orsino.png<>res://assets/cenarios/valbrasa/stitch/masmorra-gradeada.png<>res://assets/cenarios/valbrasa/stitch/palisada.png<>res://assets/cenarios/valbrasa/stitch/cerca-portao.png
 valbrasa_3d.tscn::PackedScene::7054243769350332203::1797470569::0::1::::<><><>0<>0<><>::
 ::res://cenas/personagens/::1797474662
-dante_3d.tscn::PackedScene::-1::1797474662::0::1::::<><><>0<>0<><>::res://scripts/personagens/jogador_3d.gd<>res://assets/props_sprite3d/recortados/npcs/recruta.png
+dante_3d.tscn::PackedScene::-1::1797474972::0::1::::<><><>0<>0<><>::res://scripts/personagens/jogador_3d.gd<>res://assets/props_sprite3d/recortados/npcs/recruta.png
 jogador.tscn::PackedScene::2336059912343634521::1797470569::0::1::::<><><>0<>0<><>::res://scripts/personagens/jogador.gd
-kael_3d.tscn::PackedScene::-1::1797474662::0::1::::<><><>0<>0<><>::res://scripts/personagens/jogador_3d.gd<>res://assets/props_sprite3d/recortados/npcs/morador-verde.png
+kael_3d.tscn::PackedScene::-1::1797474972::0::1::::<><><>0<>0<><>::res://scripts/personagens/jogador_3d.gd<>res://assets/props_sprite3d/recortados/npcs/morador-verde.png
 monstro_aranha.tscn::PackedScene::-1::1797470569::0::1::::<><><>0<>0<><>::res://scripts/sistemas/monstro.gd
 monstro_cogumelo.tscn::PackedScene::-1::1797470569::0::1::::<><><>0<>0<><>::res://scripts/sistemas/monstro.gd
-monstro_lobo.tscn::PackedScene::-1::1797474662::0::1::::<><><>0<>0<><>::res://scripts/sistemas/monstro.gd<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_01.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_02.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_03.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_04.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_05.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_06.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_07.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_08.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_09.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_10.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_11.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_12.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_13.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_14.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_15.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_16.png
+monstro_lobo.tscn::PackedScene::-1::1797474972::0::1::::<><><>0<>0<><>::res://scripts/sistemas/monstro.gd<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_01.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_02.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_03.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_04.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_05.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_06.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_07.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_08.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_09.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_10.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_11.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_12.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_13.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_14.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_15.png<>res://assets/inimigos/pixel_fantasy_monsters/dire_wolf/frame_16.png
 monstro_morcego.tscn::PackedScene::-1::1797470569::0::1::::<><><>0<>0<><>::res://scripts/sistemas/monstro.gd
 monstro_slime.tscn::PackedScene::-1::1797470569::0::1::::<><><>0<>0<><>::res://scripts/sistemas/monstro.gd
 ::res://dados/::1797470657
 ::res://dados/dialogos/::1797470657
 gaspar_capitulo1.json::JSON::-1::1797470569::0::1::::<><><>0<>0<><>::
-::res://docs/::1797473829
+::res://docs/::1797500116
 Capítulos do Treasure Hunt.txt::TextFile::-1::1797473759::0::1::::<><><>0<>0<><>::
 História do Treasure Hunt.txt::TextFile::-1::1797473799::0::1::::<><><>0<>0<><>::
+::res://docs/exemplos/::1797499594
+Captura de tela 2026-12-17 061337.png::CompressedTexture2D::5754721235753290584::1797498913::1797498913::1::::<><><>0<>0<>b042a9454e7cfd6a61fa840c59fe33a5<>res://.godot/imported/Captura de tela 2026-12-17 061337.png-0f0998880d5a8e6fd59dcdf8eefeaa74.ctex::
+Captura de tela 2026-12-17 061649.png::CompressedTexture2D::8001477955367488668::1797499017::1797499017::1::::<><><>0<>0<>806cd3850277bbaeb70b6eec299fa390<>res://.godot/imported/Captura de tela 2026-12-17 061649.png-f9143deb41a37dffe16c05940f3a751f.ctex::
+Captura de tela 2026-12-17 061753.png::CompressedTexture2D::126011563650018991::1797499079::1797499080::1::::<><><>0<>0<>45483cf3b0e1d17e0fa3c8ec0dff238b<>res://.godot/imported/Captura de tela 2026-12-17 061753.png-bc59b1d5c6b725279d9166023bb51b6f.ctex::
+Captura de tela 2026-12-17 061827.png::CompressedTexture2D::4966376158557659799::1797499117::1797499118::1::::<><><>0<>0<>23fd5f08f55f35e6c2ced7d5d0949609<>res://.godot/imported/Captura de tela 2026-12-17 061827.png-1b1c1fe1536704045301745446beef7a.ctex::
+octopath1.png::CompressedTexture2D::4257970597403616629::1797499487::1797499505::1::::<><><>0<>0<>e3162355114aaa024ecc9981cd57a27b<>res://.godot/imported/octopath1.png-c917dfa306a18ed86c46e13261524419.ctex::
+octopath2.png::CompressedTexture2D::2429420291158272129::1797499594::1797499594::1::::<><><>0<>0<>fa4e5c0ce24fd0349570efd1bb1cadb6<>res://.godot/imported/octopath2.png-c02766d1c7d5c4e381587245a49b9c15.ctex::
+::res://docs/stitch_pixel_art_medieval_Lunaris_scenery/::1797500116
+::res://docs/stitch_pixel_art_medieval_Lunaris_scenery/lunaris_interior_do_sal_o_revela_o_hd_2d/::1797500315
+lunaris_interior_salao_revelacao_hd2d.png::CompressedTexture2D::797550674009676693::1797500116::1797500330::1::::<><><>0<>0<>799501c738a77a9c6169970db68f4e19<>res://.godot/imported/lunaris_interior_salao_revelacao_hd2d.png-e68aea050161c6d4be173ebae018a143.ctex::
+::res://docs/stitch_pixel_art_medieval_Lunaris_scenery/lunaris_muralha_port_o_norte_hd_2d/::1797500315
+lunaris_muralha_portao_norte_hd2d.png::CompressedTexture2D::7912487531084584181::1797500116::1797500330::1::::<><><>0<>0<>6ee29ce931c345e3c2242c1036969e23<>res://.godot/imported/lunaris_muralha_portao_norte_hd2d.png-8598876674cd5d23bcafe87edd66dfa5.ctex::
+::res://docs/stitch_pixel_art_medieval_Lunaris_scenery/lunaris_pra_a_mercado_de_inverno_hd_2d/::1797500315
+lunaris_praca_mercado_inverno_hd2d.png::CompressedTexture2D::6070284613940863566::1797500116::1797500330::1::::<><><>0<>0<>e6739d6b20d7feab6ab8cc9b8329198a<>res://.godot/imported/lunaris_praca_mercado_inverno_hd2d.png-f39620467c3f17587cf3d14ca30d7499.ctex::
+::res://docs/stitch_pixel_art_medieval_Lunaris_scenery/lunaris_sal_o_da_anci_morgana_hd_2d/::1797500315
+lunaris_salao_ancia_morgana_hd2d.png::CompressedTexture2D::5357400436870795571::1797500116::1797500330::1::::<><><>0<>0<>6ae9f5d1286057e56d9791a80e8c69b5<>res://.godot/imported/lunaris_salao_ancia_morgana_hd2d.png-f0dfd47b9290af3b94d4204d919472b8.ctex::
+::res://docs/stitch_pixel_art_medieval_scenery/::1797499931
+::res://docs/stitch_pixel_art_medieval_scenery/lar_do_amanhecer_conceito_hd_2d_octopath/::1797500315
+lar_do_amanhecer_conceito_hd2d.png::CompressedTexture2D::2570024489897728480::1797499931::1797500330::1::::<><><>0<>0<>5d32a4c4b79838e4ba3b18dde52b5e9b<>res://.godot/imported/lar_do_amanhecer_conceito_hd2d.png-14c11ec0a3716d871ccea88e67841977.ctex::
+::res://docs/stitch_pixel_art_medieval_scenery/valbrasa_academia_de_mercen_rios_hd_2d/::1797500315
+valbrasa_academia_mercenarios_hd2d.png::CompressedTexture2D::3209907232091339445::1797499931::1797500330::1::::<><><>0<>0<>29dec4746f406a2648f6f1b69a15bfea<>res://.godot/imported/valbrasa_academia_mercenarios_hd2d.png-0752a68691207a7e94c3ec004ca6616c.ctex::
+::res://docs/stitch_pixel_art_medieval_scenery/valbrasa_entrada_do_calabou_o_hd_2d/::1797500315
+valbrasa_entrada_calabouco_hd2d.png::CompressedTexture2D::5198768725883852487::1797499931::1797500330::1::::<><><>0<>0<>a1cfef2beec568edfc84f23ff92194af<>res://.godot/imported/valbrasa_entrada_calabouco_hd2d.png-a72dec6ea04bf4a1d593907c914046f8.ctex::
+::res://docs/stitch_pixel_art_medieval_scenery/valbrasa_interior_de_casa_acess_vel_m_veis_e_props_hd_2d/::1797500315
+valbrasa_interior_casa_moveis_props_hd2d.png::CompressedTexture2D::2467864626511795144::1797499931::1797500330::1::::<><><>0<>0<>98d2e413b08b6941b38839f20a74aca0<>res://.godot/imported/valbrasa_interior_casa_moveis_props_hd2d.png-39a81bfe4c6368635edfe31b3b7ea598.ctex::
+::res://docs/stitch_pixel_art_medieval_scenery/valbrasa_pra_a_central_e_mercado_hd_2d/::1797500315
+valbrasa_praca_central_mercado_hd2d.png::CompressedTexture2D::4782424991472442325::1797499931::1797500330::1::::<><><>0<>0<>408dd00dc38ba700985a2d01935775f5<>res://.godot/imported/valbrasa_praca_central_mercado_hd2d.png-89afcd12e5721241122f37427898bff3.ctex::
 ::res://scripts/::1797470657
 ::res://scripts/personagens/::1797470976
 grupo_irmaos.gd::GDScript::7530806241604514498::1797470569::0::1::::<>Node2D<><>0<>0<><>::
 jogador.gd::GDScript::2710654252426780158::1797470569::0::1::::<>CharacterBody2D<><>0<>0<><>::
-jogador_3d.gd::GDScript::2554155191949558289::1797474616::0::1::::<>CharacterBody3D<><>0<>0<><>::
+jogador_3d.gd::GDScript::2554155191949558289::1797474972::0::1::::<>CharacterBody3D<><>0<>0<><>::
 ::res://scripts/sistemas/::1797474557
 camera_dois_registros.gd::GDScript::6763263415690648468::1797470569::0::1::::<>Camera2D<><>0<>0<><>::
 combate_treino_3d.gd::GDScript::2116635172821943289::1797474616::0::1::::<>Node3D<><>0<>0<><>::
