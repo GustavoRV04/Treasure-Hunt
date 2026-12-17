@@ -1,17 +1,18 @@
 extends Node3D
 ## Controlador da cena de treino de combate (cenas/cidades/combate_treino_3d.tscn).
 ## Tab troca o líder, o companheiro segue ao lado, a câmera acompanha o líder,
-## R reinicia o treino. O guarda renasce sozinho para continuar testando.
+## R reinicia o treino. O lobo renasce sozinho para continuar testando.
+## Regra do capítulo 1: combate apenas contra animais/monstros.
 
 const FlechaScript := preload("res://scripts/sistemas/flecha.gd")
+const LoboScene := preload("res://cenas/personagens/monstro_lobo.tscn")
 
 var _lider: CharacterBody3D
 var _companheiro: CharacterBody3D
 var _derrotados: int = 0
 var _mensagem: String = ""
 var _mensagem_tempo: float = 0.0
-var _modelo_guarda: Node
-var _posicao_guarda := Vector3(4.5, 0.1, -3.0)
+var _posicao_monstro := Vector3(4.5, 0.1, -3.0)
 var _posicoes_iniciais := {}
 
 @onready var _dante: CharacterBody3D = $Dante
@@ -32,11 +33,11 @@ func _ready() -> void:
 	for irmao in [_dante, _kael]:
 		irmao.disparar_flecha.connect(_criar_flecha)
 		irmao.caiu.connect(_ao_irmao_cair)
-	var guarda := get_node_or_null("GuardaInimigo")
-	if guarda != null:
-		_modelo_guarda = guarda.duplicate()
-		guarda.morreu.connect(_ao_guarda_morrer)
-	_mostrar_mensagem("Treino de combate: derrote o guarda. Ele renasce para testar de novo.")
+	var monstro := get_node_or_null("LoboInimigo")
+	if monstro != null:
+		_posicao_monstro = monstro.global_position
+		monstro.morreu.connect(_ao_monstro_morrer)
+	_mostrar_mensagem("Treino de combate: derrote o lobo. Ele renasce para testar de novo.")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -88,10 +89,11 @@ func _criar_flecha(origem: Vector3, direcao: Vector3, dano: int) -> void:
 	flecha.direcao = direcao
 	flecha.dano = dano
 	flecha.collision_layer = 8
-	flecha.collision_mask = 4
+	# Colide com cenário (layer 1) e inimigos (layer 4).
+	flecha.collision_mask = 5
 	var colisao := CollisionShape3D.new()
 	var esfera := SphereShape3D.new()
-	esfera.radius = 0.22
+	esfera.radius = 0.24
 	colisao.shape = esfera
 	flecha.add_child(colisao)
 	var malha := MeshInstance3D.new()
@@ -107,16 +109,21 @@ func _criar_flecha(origem: Vector3, direcao: Vector3, dano: int) -> void:
 	flecha.look_at(origem + direcao, Vector3.UP)
 
 
-func _ao_guarda_morrer() -> void:
+func _ao_monstro_morrer() -> void:
 	_derrotados += 1
-	_mostrar_mensagem("Guarda derrotado (%d). Outro já vem aí..." % _derrotados)
+	_mostrar_mensagem("Lobo derrotado (%d). Outro já vem aí..." % _derrotados)
 	await get_tree().create_timer(2.0).timeout
-	if _modelo_guarda == null or get_tree().get_nodes_in_group("inimigos").size() > 0:
+	if get_tree().get_nodes_in_group("inimigos").size() > 0:
 		return
-	var novo := _modelo_guarda.duplicate()
+	_instanciar_lobo()
+
+
+func _instanciar_lobo() -> void:
+	var novo := LoboScene.instantiate()
+	novo.name = "LoboInimigo"
 	add_child(novo)
-	novo.global_position = _posicao_guarda
-	novo.morreu.connect(_ao_guarda_morrer)
+	novo.global_position = _posicao_monstro
+	novo.morreu.connect(_ao_monstro_morrer)
 
 
 func _ao_irmao_cair(nome: String) -> void:
@@ -135,13 +142,10 @@ func _reiniciar_posicoes() -> void:
 		irmao.restaurar(_posicoes_iniciais[irmao])
 	for no in get_tree().get_nodes_in_group("inimigos"):
 		no.queue_free()
-	# Renasce um guarda limpo no próximo quadro.
+	# Renasce um lobo limpo no próximo quadro.
 	await get_tree().process_frame
-	if _modelo_guarda != null and get_tree().get_nodes_in_group("inimigos").is_empty():
-		var novo := _modelo_guarda.duplicate()
-		add_child(novo)
-		novo.global_position = _posicao_guarda
-		novo.morreu.connect(_ao_guarda_morrer)
+	if get_tree().get_nodes_in_group("inimigos").is_empty():
+		_instanciar_lobo()
 
 
 func _mostrar_mensagem(texto: String) -> void:
@@ -162,7 +166,7 @@ func _atualizar_hud() -> void:
 	var material := _bordas.material as ShaderMaterial
 	if material != null:
 		material.set_shader_parameter("intensidade", intensidade)
-	var texto := "Guardas derrotados: %d" % _derrotados
+	var texto := "Lobos derrotados: %d" % _derrotados
 	if _mensagem_tempo > 0.0:
 		texto += "\n" + _mensagem
 	_rotulo_estado.text = texto

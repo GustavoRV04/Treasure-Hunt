@@ -1,0 +1,17 @@
+PIXEL FANTASY MONSTERS PACK — LICENSE
+Copyright (c) Laphkal
+
+AI-assisted pixel art — every sprite curated, cleaned and finished by hand.
+
+You MAY:
+- Use these sprites in free AND commercial games and projects.
+- Edit, recolor, and remix the sprites for your own projects.
+
+You MUST:
+- Give credit: "Monsters: Pixel Fantasy Monsters Pack by Laphkal"
+  (in your game's credits, README, or store page).
+
+You MAY NOT:
+- Redistribute or resell this pack (or its sprites) as a standalone
+  asset pack, free or paid.
+- Claim the sprites as your own work.

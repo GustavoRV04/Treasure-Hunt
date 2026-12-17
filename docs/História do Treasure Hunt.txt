@@ -1,0 +1,83 @@
+TREASURE HUNT — HISTÓRIA
+Documento vivo de Gustavo. Apenas o estado atual das definições, para reler e alterar.
+
+PREMISSA
+- Mundo medieval, pouco mais de 100 anos depois de uma grande guerra, após séculos de conflito entre humanos e Pálidos.
+- Dois jovens irmãos,gêmeos, mestiços sem saber, vivem em Valbrasa, uma das 3 cidades principais do Reino de Umbralis, todas relativamente fechadas.
+- Pálidos escapados da reclusão formaram um grupo rebelde para libertar os semelhantes e se vingar dos humanos.
+- Duração alvo: cerca de 8 horas, podendo passar disso. Planejamento em capítulos, com grande acontecimento na metade: a revelação de que os irmãos são mestiços. Sem pressa; prioridade é satisfação e nada de história rushada.
+- Visual e narrativa são prioridades. HD-2D em Godot 4, plataforma só em trechos pontuais, pequenas cutscenes em pixel art e jogabilidades variadas.
+
+PROTAGONISTAS
+- Dante: espada, mais contido e um pouco medroso.
+- Kael: arco, mais impulsivo e corajoso.
+- Gêmeos talvez; característica física marcante que diferencia um do outro a definir.
+- Pequena característica física diferente dos humanos, sinal da origem mestiça, a definir.
+- Infância difícil como órfãos um pouco diferentes dos demais, no orfanato Lar do Amanhecer.
+- Treinam na academia da cidade, caminho de jovens pobres para ganhar a vida como mercenários/aventureiros.
+- Poderes por serem mestiços: golpes especiais de magia, ocasionais, mais à frente no jogo, quando entenderem mais de si.
+- Começo jogando com os dois, talvez com companheiros se juntando. Em certo momento discordam e o jogador escolhe caminho e personagem.
+
+PAIS
+- Rowena, a mãe: arqueira extremamente habilidosa, chegou a anciã sem usar magia, algo cada vez mais raro após a derrota dos Pálidos. Discordava do tratamento dado a eles e ajudou Nerath a escapar anos antes do nascimento dos filhos. Morta pelos Pálidos logo após o nascimento, por ainda representar uma liderança humana depois de séculos de conflito; movidos por raiva e medo de subjugação, não a pouparam.
+- Nerath, o pai: um dos líderes dos Pálidos. Depois da morte de Rowena, cansado das guerras e com raiva da própria raça, tornou-se o poder por trás dos anciãos, o mais poderoso entre eles, controlador da Pedra do Eclipse, e aprisionou o próprio povo. Ninguém mais sabe da existência dele. Crê que os filhos morreram com a mãe.
+
+GASPAR, O VOVÔ
+- Figura paterna de Dante e Kael no Lar do Amanhecer; companheiro de batalha e amigo de Rowena.
+- Político importante: mão do ancião de Valbrasa, seu assistente/mensageiro. Revelado perto do meio/fim do capítulo 1.
+- Na época era só mais um guerreiro, sem autoridade. Quase ninguém sabia da relação de Rowena com Nerath; sua ascensão a mão do ancião foi natural e por mérito.
+- Sabe da origem dos irmãos e fez de tudo para escondê-los. O ancião Orsino sabe que Gaspar era guerreiro e conheceu Rowena, mas não sabe nada sobre os irmãos.
+- Como mensageiro, sai de Valbrasa para Lunaris, onde revelará aos irmãos que são mestiços na metade do jogo.
+
+O REINO DE UMBRALIS E O MOTIVO DA PRISÃO DOS PÁLIDOS
+- Antes, Umbralis era muito escasso de recursos, com pouquíssimo tempo de luz do sol, predominantemente escuro e com poucas árvores.
+- Após a apreensão e o sacrifício de vários Pálidos, utilizados constantemente até os dias de hoje, o reino ficou muito mais vivo e abundante, com o sol mais presente.
+- A prisão dos Pálidos, portanto, sustenta a luz, a abundância e a vida atual do reino. Libertá-los ameaça esse equilíbrio, o que dá força ao argumento de Nerath e dos anciãos.
+- Em aberto: se os Pálidos forem libertados, Umbralis volta a escurecer? Em quanto tempo e com que custo?
+
+OS PÁLIDOS
+- Chamados de Demônios pelos humanos. Parecidos com humanos, mais altos, pele acinzentada, olhos pretos com pupilas vermelhas.
+- Magia natural; alvo de preconceito, medo e inveja humanos.
+- Perderam a guerra há mais de 100 anos; a escravização total só veio décadas depois, o que torna plausível Rowena e Nerath terem se conhecido.
+- Mantidos como fonte de energia e sacrificados/utilizados constantemente, escravizados em fossos nas cidades.
+- Líderes rebeldes: Kaizar e Nyxara. Objetivo do grupo: libertar todos os semelhantes e se vingar dos humanos.
+
+OS ANCIÃOS E SUAS MÃOS
+- Ancião é cargo de poder, não idade: indivíduo mais poderoso e influente na política de cada cidade. Um por cidade, três no total.
+- Hoje todos magos poderosos que usam Pálidos como fonte de energia, sem a maioria das pessoas saber. Rowena foi a exceção sem magia.
+- Valbrasa: ancião Orsino, cerca de 45 anos; mão Gaspar.
+- Lunaris: anciã Morgana, cerca de 30 anos; mão Lysandra.
+- Aurivale: ancião Malachai, cerca de 50 anos; mão Isolde.
+- Acima deles, em segredo, Nerath.
+
+AS TRÊS CIDADES
+- Valbrasa: cidade dos protagonistas, quente, com Lar do Amanhecer, academia e fosso. Ancião Orsino, mão Gaspar.
+- Lunaris: segunda cidade, onde Gaspar estará como mensageiro e fará a revelação da metade. Anciã Morgana, mão Lysandra.
+- Aurivale: terceira cidade. Ancião Malachai, mão Isolde.
+- Cada cidade complexa e diferente das outras; diferenças de cultura, economia, relação com os Pálidos e versão oficial a definir.
+- A masmorra não fica na cidade; há trilha entre cidade e masmorra. A imagem conceitual atual será alterada com a história nova.
+
+A PEDRA DO ECLIPSE (O TESOURO)
+- Catalisador que aprisiona/restringe os poderes mágicos dos Pálidos.
+- Controlada por Nerath, o que lhe dá autoridade sobre os anciãos.
+- Ligação com a luz de Umbralis a definir: o nome Eclipse combina com um reino que era escuro e passou a ter sol à custa dos Pálidos.
+- Regras, custo e limites a definir. Decisão final: destruir, tomar o controle ou reconfigurar.
+
+PERSONAGENS SECUNDÁRIOS
+- Possivelmente recrutáveis: Aria, Thorne, Seren e Lyra. Papéis a definir.
+
+CONFLITO E ESTRUTURA
+- Começo: capítulo 1 em Valbrasa, fuga de Pálidos presos, orfanato ouvindo a versão oficial, academia, boatos e ataque rebelde para libertar os presos. Detalhe em treasure-hunt-capitulos.txt.
+- Meio: revelação em Lunaris de que Dante e Kael são mestiços, feita por Gaspar; despertar dos golpes especiais; discordância entre os irmãos.
+- Fim: confronto com Nerath e decisão sobre a Pedra do Eclipse. Detalhes a definir.
+
+PENDÊNCIAS
+- Característica física dos irmãos e diferença entre eles; nomes definitivos do jogo e dos capítulos.
+- Regras da magia, da Pedra do Eclipse e do sacrifício dos Pálidos; efeito da libertação sobre a luz de Umbralis.
+- Diferenças das três cidades; papéis de Aria, Thorne, Seren e Lyra; personalidade dos anciãos e de suas mãos.
+- Idades e longevidade dos Pálidos; onde Nerath se esconde e guarda a Pedra; por que ele crê que os filhos morreram.
+- Versão oficial que a população acredita sobre fosso, fechamento das cidades e Pálidos.
+
+FERRAMENTAS GRATUITAS PARA CONSULTAR
+- Obsidian: fichas em Markdown ligadas entre si, formato adotado para personagens e lugares.
+- Kanka: wiki de mundo no navegador. Twine e Ink/Inky: cenas com escolhas e ramificações.

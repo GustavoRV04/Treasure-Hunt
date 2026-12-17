@@ -1,0 +1,75 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/personagens/jogador_3d.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/morador-verde.png" id="2"]
+
+[sub_resource type="CapsuleShape3D" id="corpo_shape"]
+radius = 0.34
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="mat_madeira"]
+albedo_color = Color(0.42, 0.26, 0.14, 1)
+
+[sub_resource type="BoxMesh" id="arco_mesh"]
+material = SubResource("mat_madeira")
+size = Vector3(0.06, 0.95, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="mat_indicador_kael"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.22, 0.72, 0.35, 0.45)
+
+[sub_resource type="CylinderMesh" id="indicador_mesh"]
+material = SubResource("mat_indicador_kael")
+top_radius = 0.48
+bottom_radius = 0.48
+height = 0.02
+
+[node name="Kael" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1")
+nome_personagem = "Kael"
+eh_arqueiro = true
+dano = 9
+recarga_ataque = 0.55
+
+[node name="Colisao" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("corpo_shape")
+
+[node name="IndicadorLider" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+visible = false
+mesh = SubResource("indicador_mesh")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Sprite" type="Sprite3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+pixel_size = 0.0055
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("2")
+
+[node name="ArmaPivo" type="Node3D" parent="Visual"]
+
+[node name="Arma" type="Node3D" parent="Visual/ArmaPivo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.98, -0.15)
+visible = false
+
+[node name="Arco" type="MeshInstance3D" parent="Visual/ArmaPivo/Arma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.25)
+mesh = SubResource("arco_mesh")
+
+[node name="Rotulo" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+billboard = 1
+pixel_size = 0.008
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0, 0, 0, 1)
+text = "Kael"
+font_size = 64
+outline_size = 14

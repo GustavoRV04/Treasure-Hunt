@@ -1,31 +1,122 @@
 extends CharacterBody3D
-## Monstro do capítulo 1: persegue, ataca de perto e morre.
-## Balanceamento provisório, ajustar depois com teste.
-@export var nome_monstro: String = "lobo"
-@export var vida: int = 45
-@export var dano: int = 7
+## Monstro do capítulo 1: persegue o irmão mais próximo, ataca de perto e sofre dano.
+## Usa AnimatedSprite3D (idle/walk/attack) com colisão real em 3D.
+
+signal morreu
+
+@export var nome_monstro: String = "Lobo"
+@export var vida_maxima: int = 60
+@export var dano: int = 8
 @export var velocidade: float = 2.6
-@export var alcance: float = 1.4
+@export var alcance: float = 1.55
+@export var recarga_ataque: float = 1.05
+
+var vida: int
 var alvo: Node3D
-var recarga: float = 0.0
+var _recarga: float = 0.0
+var _empurrao: Vector3 = Vector3.ZERO
+var _flash: float = 0.0
+var _ataque_tempo: float = 0.0
+var _morto: bool = false
+
+@onready var _sprite: AnimatedSprite3D = get_node_or_null("Sprite") as AnimatedSprite3D
+@onready var _rotulo: Label3D = get_node_or_null("Rotulo") as Label3D
+
+
+func _ready() -> void:
+	vida = vida_maxima
+	add_to_group("inimigos")
+	_atualizar_rotulo()
+	if _sprite != null and _sprite.sprite_frames != null and _sprite.sprite_frames.has_animation("idle"):
+		_sprite.play("idle")
+
 
 func _physics_process(delta: float) -> void:
-    if alvo == null:
-        return
-    var diferenca := alvo.global_position - global_position
-    diferenca.y = 0
-    if diferenca.length() > alcance:
-        velocity = diferenca.normalized() * velocidade
-    else:
-        velocity = Vector3.ZERO
-        recarga -= delta
-        if recarga <= 0.0:
-            recarga = 1.1
-            if alvo.has_method("receber_dano"):
-                alvo.receber_dano(dano)
-    move_and_slide()
+	if _morto:
+		return
+	_recarga = maxf(_recarga - delta, 0.0)
+	_flash = maxf(_flash - delta, 0.0)
+	_ataque_tempo = maxf(_ataque_tempo - delta, 0.0)
 
-func receber_dano(valor: int) -> void:
-    vida -= valor
-    if vida <= 0:
-        queue_free()
+	if _sprite != null:
+		_sprite.modulate = Color(1.0, 0.35, 0.25) if _flash > 0.0 else Color(1.0, 1.0, 1.0)
+
+	var perseguido := alvo if (alvo != null and is_instance_valid(alvo)) else _irmao_mais_proximo()
+	var movimento := Vector3.ZERO
+	var andando := false
+
+	if perseguido != null:
+		var diferenca := perseguido.global_position - global_position
+		diferenca.y = 0.0
+		var distancia := diferenca.length()
+		if distancia > 0.01:
+			var direcao := diferenca.normalized()
+			if _sprite != null and absf(direcao.x) > 0.05:
+				# Os frames do pack olham para a direita; espelha quando anda para a esquerda.
+				_sprite.flip_h = direcao.x < 0.0
+			if distancia > alcance:
+				movimento = direcao * velocidade
+				andando = true
+			elif _recarga <= 0.0:
+				_recarga = recarga_ataque
+				_ataque_tempo = 0.38
+				_tocar_animacao("attack")
+				if perseguido.has_method("receber_dano"):
+					perseguido.receber_dano(dano, global_position)
+
+	if _ataque_tempo <= 0.0:
+		_tocar_animacao("walk" if andando else "idle")
+
+	_empurrao = _empurrao.move_toward(Vector3.ZERO, 12.0 * delta)
+	velocity.x = movimento.x + _empurrao.x
+	velocity.z = movimento.z + _empurrao.z
+	if is_on_floor():
+		velocity.y = -0.5
+	else:
+		velocity.y -= 22.0 * delta
+	move_and_slide()
+
+
+func receber_dano(valor: int, origem: Vector3 = Vector3.ZERO) -> void:
+	if _morto:
+		return
+	vida -= valor
+	_flash = 0.16
+	if origem != Vector3.ZERO:
+		var afastar := global_position - origem
+		afastar.y = 0.0
+		if afastar != Vector3.ZERO:
+			_empurrao = afastar.normalized() * 4.5
+	_atualizar_rotulo()
+	if vida <= 0:
+		_morto = true
+		morreu.emit()
+		queue_free()
+
+
+func _irmao_mais_proximo() -> Node3D:
+	var melhor: Node3D = null
+	var melhor_distancia := INF
+	for no in get_tree().get_nodes_in_group("irmaos"):
+		var irmao := no as Node3D
+		if irmao == null:
+			continue
+		var distancia := global_position.distance_to(irmao.global_position)
+		if distancia < melhor_distancia:
+			melhor = irmao
+			melhor_distancia = distancia
+	return melhor
+
+
+func _tocar_animacao(nome: String) -> void:
+	if _sprite == null or _sprite.sprite_frames == null:
+		return
+	if not _sprite.sprite_frames.has_animation(nome):
+		return
+	if _sprite.animation != nome or not _sprite.is_playing():
+		_sprite.play(nome)
+
+
+func _atualizar_rotulo() -> void:
+	if _rotulo != null:
+		_rotulo.text = "%s\n%d" % [nome_monstro, maxi(vida, 0)]

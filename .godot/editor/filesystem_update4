@@ -1,0 +1,4 @@
+res://cenas/personagens/dante_3d.tscn
+res://cenas/personagens/kael_3d.tscn
+res://cenas/personagens/monstro_lobo.tscn
+res://scripts/personagens/jogador_3d.gd
