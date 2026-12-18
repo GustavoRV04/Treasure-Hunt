@@ -1,0 +1,527 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/pedra_escura.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/pedra_parede.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/telhado_ardosia.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/estandarte-sol.png" id="4"]
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra_prisao"]
+albedo_color = Color(0.62, 0.63, 0.68, 1)
+albedo_texture = ExtResource("1")
+roughness = 0.96
+uv1_scale = Vector3(0.42, 0.42, 0.42)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra_borda"]
+albedo_color = Color(0.74, 0.73, 0.72, 1)
+albedo_texture = ExtResource("2")
+roughness = 0.94
+uv1_scale = Vector3(0.46, 0.46, 0.46)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_ferro_grade"]
+albedo_color = Color(0.14, 0.15, 0.18, 1)
+metallic = 0.8
+roughness = 0.36
+
+[sub_resource type="StandardMaterial3D" id="mat_abismo"]
+albedo_color = Color(0.04, 0.05, 0.08, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_brilho_palido"]
+albedo_color = Color(0.42, 0.56, 0.78, 1)
+emission_enabled = true
+emission = Color(0.38, 0.55, 0.85, 1)
+emission_energy_multiplier = 1.15
+
+[sub_resource type="StandardMaterial3D" id="mat_fogo"]
+albedo_color = Color(1, 0.52, 0.14, 1)
+emission_enabled = true
+emission = Color(1, 0.44, 0.08, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="mesh_torre_central"]
+material = SubResource("mat_pedra_prisao")
+size = Vector3(8.6, 7.2, 6.8)
+
+[sub_resource type="BoxMesh" id="mesh_ala_celas"]
+material = SubResource("mat_pedra_prisao")
+size = Vector3(4.8, 5.6, 6.0)
+
+[sub_resource type="BoxMesh" id="mesh_contraforte"]
+material = SubResource("mat_pedra_borda")
+size = Vector3(0.95, 6.8, 0.95)
+
+[sub_resource type="BoxMesh" id="mesh_parapeito_centro"]
+material = SubResource("mat_pedra_borda")
+size = Vector3(9.0, 0.45, 7.2)
+
+[sub_resource type="BoxMesh" id="mesh_parapeito_ala"]
+material = SubResource("mat_pedra_borda")
+size = Vector3(5.2, 0.4, 6.4)
+
+[sub_resource type="BoxMesh" id="mesh_ameia"]
+material = SubResource("mat_pedra_borda")
+size = Vector3(1.1, 0.85, 0.6)
+
+[sub_resource type="BoxMesh" id="mesh_portao_fundo"]
+material = SubResource("mat_abismo")
+size = Vector3(3.6, 3.4, 0.5)
+
+[sub_resource type="BoxMesh" id="mesh_portao_arco_topo"]
+material = SubResource("mat_pedra_borda")
+size = Vector3(4.6, 0.75, 1.1)
+
+[sub_resource type="BoxMesh" id="mesh_portao_pilar"]
+material = SubResource("mat_pedra_borda")
+size = Vector3(0.75, 3.6, 1.0)
+
+[sub_resource type="CylinderMesh" id="mesh_grade_portao_v"]
+material = SubResource("mat_ferro_grade")
+top_radius = 0.045
+bottom_radius = 0.045
+height = 3.45
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="mesh_grade_portao_h"]
+material = SubResource("mat_ferro_grade")
+size = Vector3(3.6, 0.09, 0.09)
+
+[sub_resource type="BoxMesh" id="mesh_cela_escuro"]
+material = SubResource("mat_abismo")
+size = Vector3(1.25, 1.05, 0.22)
+
+[sub_resource type="CylinderMesh" id="mesh_grade_cela_v"]
+material = SubResource("mat_ferro_grade")
+top_radius = 0.032
+bottom_radius = 0.032
+height = 1.08
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="mesh_fosso_borda_h"]
+material = SubResource("mat_pedra_borda")
+size = Vector3(4.4, 0.52, 0.48)
+
+[sub_resource type="BoxMesh" id="mesh_fosso_borda_v"]
+material = SubResource("mat_pedra_borda")
+size = Vector3(0.48, 0.52, 2.8)
+
+[sub_resource type="BoxMesh" id="mesh_fosso_fundo"]
+material = SubResource("mat_abismo")
+size = Vector3(3.7, 0.16, 2.5)
+
+[sub_resource type="BoxMesh" id="mesh_fosso_nucleo"]
+material = SubResource("mat_brilho_palido")
+size = Vector3(2.4, 0.08, 1.2)
+
+[sub_resource type="BoxMesh" id="mesh_grade_fosso_z"]
+material = SubResource("mat_ferro_grade")
+size = Vector3(0.08, 0.08, 2.7)
+
+[sub_resource type="BoxMesh" id="mesh_grade_fosso_x"]
+material = SubResource("mat_ferro_grade")
+size = Vector3(3.8, 0.07, 0.07)
+
+[sub_resource type="CylinderMesh" id="mesh_braseiro"]
+material = SubResource("mat_ferro_grade")
+top_radius = 0.42
+bottom_radius = 0.26
+height = 0.9
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="mesh_chama"]
+material = SubResource("mat_fogo")
+radius = 0.27
+height = 0.4
+
+[sub_resource type="BoxShape3D" id="shape_prisao"]
+size = Vector3(18.2, 7.6, 7.2)
+
+[sub_resource type="BoxShape3D" id="shape_fosso"]
+size = Vector3(4.4, 1.0, 3.2)
+
+[node name="PrisaoPalidos3D" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="ColisaoPredio" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
+shape = SubResource("shape_prisao")
+
+[node name="ColisaoFosso" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 7.4)
+shape = SubResource("shape_fosso")
+
+[node name="TorreCentral" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+mesh = SubResource("mesh_torre_central")
+
+[node name="ParapeitoCentral" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.35, 0)
+mesh = SubResource("mesh_parapeito_centro")
+
+[node name="AlaOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.8, 0)
+mesh = SubResource("mesh_ala_celas")
+
+[node name="ParapeitoOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 5.75, 0)
+mesh = SubResource("mesh_parapeito_ala")
+
+[node name="AlaLeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.8, 0)
+mesh = SubResource("mesh_ala_celas")
+
+[node name="ParapeitoLeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 5.75, 0)
+mesh = SubResource("mesh_parapeito_ala")
+
+[node name="ContraforteOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 3.4, 3.45)
+mesh = SubResource("mesh_contraforte")
+
+[node name="ContraforteLeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 3.4, 3.45)
+mesh = SubResource("mesh_contraforte")
+
+[node name="ContraforteExtOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 2.8, 3.05)
+mesh = SubResource("mesh_contraforte")
+
+[node name="ContraforteExtLeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 2.8, 3.05)
+mesh = SubResource("mesh_contraforte")
+
+[node name="AmeiaC1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 7.95, 3.25)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaC2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 7.95, 3.25)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaC3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 7.95, 3.25)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaC4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 7.95, 3.25)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaO1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 6.3, 2.85)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaO2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 6.3, 2.85)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaL1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 6.3, 2.85)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaL2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 6.3, 2.85)
+mesh = SubResource("mesh_ameia")
+
+[node name="PortaoFundo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 3.2)
+mesh = SubResource("mesh_portao_fundo")
+
+[node name="PortaoPilarEsq" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 1.8, 3.55)
+mesh = SubResource("mesh_portao_pilar")
+
+[node name="PortaoPilarDir" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 1.8, 3.55)
+mesh = SubResource("mesh_portao_pilar")
+
+[node name="PortaoArcoTopo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 3.6)
+mesh = SubResource("mesh_portao_arco_topo")
+
+[node name="PlacaPrisao" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95, 3.62)
+pixel_size = 0.0068
+modulate = Color(0.86, 0.89, 0.96, 1)
+outline_modulate = Color(0.06, 0.07, 0.1, 1)
+text = "CALABOUÇO DE VALBRASA"
+font_size = 46
+outline_size = 12
+
+[node name="SubPlacaPrisao" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.35, 3.62)
+pixel_size = 0.0052
+modulate = Color(0.92, 0.72, 0.56, 1)
+outline_modulate = Color(0.08, 0.06, 0.05, 1)
+text = "PRISÃO DOS PÁLIDOS — ZONA RESTRITA"
+font_size = 34
+outline_size = 8
+
+
+[node name="GradePortaoV1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.60, 1.75, 3.25)
+mesh = SubResource("mesh_grade_portao_v")
+
+[node name="GradePortaoV2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.20, 1.75, 3.25)
+mesh = SubResource("mesh_grade_portao_v")
+
+[node name="GradePortaoV3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.80, 1.75, 3.25)
+mesh = SubResource("mesh_grade_portao_v")
+
+[node name="GradePortaoV4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40, 1.75, 3.25)
+mesh = SubResource("mesh_grade_portao_v")
+
+[node name="GradePortaoV5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00, 1.75, 3.25)
+mesh = SubResource("mesh_grade_portao_v")
+
+[node name="GradePortaoV6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40, 1.75, 3.25)
+mesh = SubResource("mesh_grade_portao_v")
+
+[node name="GradePortaoV7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.80, 1.75, 3.25)
+mesh = SubResource("mesh_grade_portao_v")
+
+[node name="GradePortaoV8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.20, 1.75, 3.25)
+mesh = SubResource("mesh_grade_portao_v")
+
+[node name="GradePortaoV9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.60, 1.75, 3.25)
+mesh = SubResource("mesh_grade_portao_v")
+
+[node name="GradePortaoH1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90, 3.25)
+mesh = SubResource("mesh_grade_portao_h")
+
+[node name="GradePortaoH2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 3.25)
+mesh = SubResource("mesh_grade_portao_h")
+
+[node name="GradePortaoH3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.80, 3.25)
+mesh = SubResource("mesh_grade_portao_h")
+
+[node name="CelaFundo1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.40, 2.10, 2.98)
+mesh = SubResource("mesh_cela_escuro")
+
+[node name="CelaBarra1_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.82, 2.10, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaBarra1_2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.54, 2.10, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaBarra1_3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.26, 2.10, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaBarra1_4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.98, 2.10, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaFundo2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.40, 4.00, 2.98)
+mesh = SubResource("mesh_cela_escuro")
+
+[node name="CelaBarra2_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.82, 4.00, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaBarra2_2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.54, 4.00, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaBarra2_3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.26, 4.00, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaBarra2_4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.98, 4.00, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaFundo3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.40, 2.10, 2.98)
+mesh = SubResource("mesh_cela_escuro")
+
+[node name="CelaBarra3_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.98, 2.10, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaBarra3_2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.26, 2.10, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaBarra3_3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.54, 2.10, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaBarra3_4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.82, 2.10, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaFundo4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.40, 4.00, 2.98)
+mesh = SubResource("mesh_cela_escuro")
+
+[node name="CelaBarra4_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.98, 4.00, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaBarra4_2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.26, 4.00, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaBarra4_3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.54, 4.00, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="CelaBarra4_4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.82, 4.00, 3.07)
+mesh = SubResource("mesh_grade_cela_v")
+
+[node name="GradeFossoX1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.60, 0.42, 7.4)
+mesh = SubResource("mesh_grade_fosso_z")
+
+[node name="GradeFossoX2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.20, 0.42, 7.4)
+mesh = SubResource("mesh_grade_fosso_z")
+
+[node name="GradeFossoX3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.80, 0.42, 7.4)
+mesh = SubResource("mesh_grade_fosso_z")
+
+[node name="GradeFossoX4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40, 0.42, 7.4)
+mesh = SubResource("mesh_grade_fosso_z")
+
+[node name="GradeFossoX5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00, 0.42, 7.4)
+mesh = SubResource("mesh_grade_fosso_z")
+
+[node name="GradeFossoX6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40, 0.42, 7.4)
+mesh = SubResource("mesh_grade_fosso_z")
+
+[node name="GradeFossoX7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.80, 0.42, 7.4)
+mesh = SubResource("mesh_grade_fosso_z")
+
+[node name="GradeFossoX8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.20, 0.42, 7.4)
+mesh = SubResource("mesh_grade_fosso_z")
+
+[node name="GradeFossoX9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.60, 0.42, 7.4)
+mesh = SubResource("mesh_grade_fosso_z")
+
+[node name="GradeFossoZ1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 6.40)
+mesh = SubResource("mesh_grade_fosso_x")
+
+[node name="GradeFossoZ2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 6.90)
+mesh = SubResource("mesh_grade_fosso_x")
+
+[node name="GradeFossoZ3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 7.40)
+mesh = SubResource("mesh_grade_fosso_x")
+
+[node name="GradeFossoZ4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 7.90)
+mesh = SubResource("mesh_grade_fosso_x")
+
+[node name="GradeFossoZ5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 8.40)
+mesh = SubResource("mesh_grade_fosso_x")
+
+
+[node name="FossoBordaNorte" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 6.0)
+mesh = SubResource("mesh_fosso_borda_h")
+
+[node name="FossoBordaSul" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 8.8)
+mesh = SubResource("mesh_fosso_borda_h")
+
+[node name="FossoBordaOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.96, 0.26, 7.4)
+mesh = SubResource("mesh_fosso_borda_v")
+
+[node name="FossoBordaLeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.96, 0.26, 7.4)
+mesh = SubResource("mesh_fosso_borda_v")
+
+[node name="FossoFundo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 7.4)
+mesh = SubResource("mesh_fosso_fundo")
+
+[node name="FossoNucleoPalido" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 7.4)
+mesh = SubResource("mesh_fosso_nucleo")
+
+[node name="EstandarteOeste" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 4.8, 3.65)
+pixel_size = 0.009
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4")
+
+[node name="EstandarteLeste" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 4.8, 3.65)
+pixel_size = 0.009
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("4")
+
+[node name="BraseiroOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.45, 4.55)
+mesh = SubResource("mesh_braseiro")
+
+[node name="ChamaOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.98, 4.55)
+mesh = SubResource("mesh_chama")
+
+[node name="BraseiroLeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.45, 4.55)
+mesh = SubResource("mesh_braseiro")
+
+[node name="ChamaLeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.98, 4.55)
+mesh = SubResource("mesh_chama")
+
+[node name="LuzFossoPalido" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 7.4)
+light_color = Color(0.55, 0.72, 1.0, 1)
+light_energy = 1.65
+omni_range = 6.5
+
+[node name="LuzCelasOeste" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 2.3, 3.6)
+light_color = Color(0.52, 0.68, 0.98, 1)
+light_energy = 0.85
+omni_range = 4.2
+
+[node name="LuzCelasLeste" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 2.3, 3.6)
+light_color = Color(0.52, 0.68, 0.98, 1)
+light_energy = 0.85
+omni_range = 4.2
+
+[node name="LuzPortaoPrisao" type="OmniLight3D" parent="." groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 5.1)
+light_color = Color(1, 0.56, 0.2, 1)
+light_energy = 2.6
+omni_range = 10.5

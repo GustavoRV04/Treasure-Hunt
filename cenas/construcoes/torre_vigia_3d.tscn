@@ -1,0 +1,195 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/pedra_escura.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/pedra_parede.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/telhado_ardosia.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/madeira_viga.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/janela_iluminada.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/estandarte-sol.png" id="6"]
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra_esc"]
+albedo_color = Color(0.84, 0.82, 0.79, 1)
+albedo_texture = ExtResource("1")
+roughness = 0.94
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra_clara"]
+albedo_color = Color(0.88, 0.85, 0.8, 1)
+albedo_texture = ExtResource("2")
+roughness = 0.93
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_telhado"]
+albedo_color = Color(0.76, 0.78, 0.84, 1)
+albedo_texture = ExtResource("3")
+roughness = 0.88
+uv1_scale = Vector3(0.55, 0.55, 0.55)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_viga"]
+albedo_texture = ExtResource("4")
+roughness = 0.9
+uv1_scale = Vector3(0.75, 0.75, 0.75)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_fresta"]
+albedo_texture = ExtResource("5")
+emission_enabled = true
+emission = Color(1, 0.65, 0.24, 1)
+emission_energy_multiplier = 0.85
+emission_texture = ExtResource("5")
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_ferro"]
+albedo_color = Color(0.16, 0.17, 0.2, 1)
+metallic = 0.72
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="mat_fogo"]
+albedo_color = Color(1, 0.54, 0.14, 1)
+emission_enabled = true
+emission = Color(1, 0.46, 0.08, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="mesh_base"]
+material = SubResource("mat_pedra_esc")
+size = Vector3(4.8, 2.2, 4.8)
+
+[sub_resource type="BoxMesh" id="mesh_corpo"]
+material = SubResource("mat_pedra_clara")
+size = Vector3(4.1, 6.2, 4.1)
+
+[sub_resource type="BoxMesh" id="mesh_deck"]
+material = SubResource("mat_pedra_esc")
+size = Vector3(5.0, 0.55, 5.0)
+
+[sub_resource type="BoxMesh" id="mesh_ameia"]
+material = SubResource("mat_pedra_clara")
+size = Vector3(0.95, 0.85, 0.55)
+
+[sub_resource type="BoxMesh" id="mesh_pilar_teto"]
+material = SubResource("mat_viga")
+size = Vector3(0.28, 1.9, 0.28)
+
+[sub_resource type="CylinderMesh" id="mesh_telhado"]
+material = SubResource("mat_telhado")
+top_radius = 0.08
+bottom_radius = 3.65
+height = 2.7
+radial_segments = 4
+
+[sub_resource type="BoxMesh" id="mesh_fresta"]
+material = SubResource("mat_fresta")
+size = Vector3(0.5, 1.05, 0.14)
+
+[sub_resource type="CylinderMesh" id="mesh_braseiro"]
+material = SubResource("mat_ferro")
+top_radius = 0.42
+bottom_radius = 0.25
+height = 0.65
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="mesh_chama"]
+material = SubResource("mat_fogo")
+radius = 0.28
+height = 0.4
+
+[sub_resource type="BoxShape3D" id="shape_torre"]
+size = Vector3(4.8, 9.0, 4.8)
+
+[node name="TorreVigia3D" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Colisao" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+shape = SubResource("shape_torre")
+
+[node name="BasePedra" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("mesh_base")
+
+[node name="CorpoTorre" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
+mesh = SubResource("mesh_corpo")
+
+[node name="DeckTopo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.45, 0)
+mesh = SubResource("mesh_deck")
+
+[node name="AmeiaFrenteEsq" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 9.1, 2.2)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaFrenteCentro" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.1, 2.2)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaFrenteDir" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 9.1, 2.2)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaFundoEsq" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 9.1, -2.2)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaFundoDir" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 9.1, -2.2)
+mesh = SubResource("mesh_ameia")
+
+[node name="PilarNE" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 9.6, -1.9)
+mesh = SubResource("mesh_pilar_teto")
+
+[node name="PilarNO" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 9.6, -1.9)
+mesh = SubResource("mesh_pilar_teto")
+
+[node name="PilarSE" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 9.6, 1.9)
+mesh = SubResource("mesh_pilar_teto")
+
+[node name="PilarSO" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 9.6, 1.9)
+mesh = SubResource("mesh_pilar_teto")
+
+[node name="TelhadoPiramide" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 11.8, 0)
+mesh = SubResource("mesh_telhado")
+
+[node name="FrestaBaixa" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 2.08)
+mesh = SubResource("mesh_fresta")
+
+[node name="FrestaAlta" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.7, 2.08)
+mesh = SubResource("mesh_fresta")
+
+[node name="Estandarte" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 2.28)
+pixel_size = 0.009
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("6")
+
+[node name="BraseiroFrente" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.95, 1.35)
+mesh = SubResource("mesh_braseiro")
+
+[node name="ChamaFrente" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.42, 1.35)
+mesh = SubResource("mesh_chama")
+
+[node name="LuzVigilia" type="OmniLight3D" parent="." groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.6, 2.2)
+light_color = Color(1, 0.62, 0.22, 1)
+light_energy = 2.6
+omni_range = 10.5

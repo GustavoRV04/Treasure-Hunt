@@ -1,2 +1,2 @@
-res://assets/personagens/dante/dante_frames.tres
-res://scripts/personagens/jogador_3d.gd
+res://scripts/sistemas/estado_mundo.gd
+res://scripts/sistemas/exploracao_3d.gd

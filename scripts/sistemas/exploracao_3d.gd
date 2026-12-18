@@ -1,26 +1,42 @@
 extends Node3D
-## Controlador de exploração HD-2D (Valbrasa e cidades pacíficas).
+## Controlador de exploração HD-2D (Valbrasa e interiores pacíficos).
 ## Câmera baixa/frontal em perspectiva estilo Octopath Traveler, com oscilação
-## nas luzes de fogo/lanternas, títulos dinâmicos por distrito e diálogo com NPCs (E).
-## Tab troca o irmão líder; o outro acompanha sempre ao lado.
+## nas luzes de fogo/lanternas, títulos dinâmicos por distrito, diálogos com NPCs
+## e atividades jogáveis dentro da cidade (treino de espada, desafio de arco,
+## busca de brinquedos no bairro residencial, quadro de avisos, poço e inspeções).
+
+const FlechaScript := preload("res://scripts/sistemas/flecha.gd")
 
 @export var nome_area: String = "Valbrasa — Praça Central"
 @export var usar_distritos_valbrasa: bool = true
 @export var deslocamento_camera := Vector3(0.0, 7.2, 14.2)
 @export var altura_foco: float = 1.2
 @export var suavidade_camera: float = 5.5
-@export var limite_camera_x := Vector2(-28.0, 28.0)
-@export var limite_camera_z := Vector2(-5.5, 22.0)
+@export var limite_camera_x := Vector2(-68.0, 68.0)
+@export var limite_camera_z := Vector2(-58.0, 46.0)
 
 var _lider: CharacterBody3D
 var _companheiro: CharacterBody3D
 var _luzes_fogo: Array[Dictionary] = []
 var _npc_proximo: Node3D = null
 var _portal_proximo: Node3D = null
+var _atividade_proxima: Node3D = null
 var _em_dialogo: bool = false
 var _falas_atuais: Array = []
 var _indice_fala: int = 0
 var _trocando_cena: bool = false
+
+# Estado de atividades jogáveis na Academia e na cidade
+var _treino_ativo: String = "" # "", "espada", "arco"
+var _treino_pontos: int = 0
+var _treino_tempo: float = 0.0
+var _treino_origem: Vector3 = Vector3.ZERO
+var _indice_alvo_destaque: int = 0
+var _alvos_espada: Array[Node3D] = []
+var _alvos_arco: Array[Node3D] = []
+var _aviso_banner_tempo: float = 0.0
+var _aviso_banner_texto: String = ""
+var _quadro_indice: int = 0
 
 @onready var _dante: CharacterBody3D = $Dante
 @onready var _kael: CharacterBody3D = $Kael
@@ -32,11 +48,14 @@ var _trocando_cena: bool = false
 @onready var _painel_dialogo: PanelContainer = get_node_or_null("HUD/PainelDialogo") as PanelContainer
 @onready var _dialogo_nome: Label = get_node_or_null("HUD/PainelDialogo/Margem/Caixa/NomeFala") as Label
 @onready var _dialogo_texto: Label = get_node_or_null("HUD/PainelDialogo/Margem/Caixa/TextoFala") as Label
+var _rotulo_atividade: Label = null
 
 
 func _ready() -> void:
 	for irmao in [_dante, _kael]:
 		irmao.modo_exploracao = true
+		if irmao.has_signal("disparar_flecha"):
+			irmao.disparar_flecha.connect(_criar_flecha)
 		var rotulo := irmao.get_node_or_null("Rotulo") as Node3D
 		if rotulo != null:
 			rotulo.visible = false
@@ -59,8 +78,46 @@ func _ready() -> void:
 		_painel_dialogo.visible = false
 	if _aviso_interacao != null:
 		_aviso_interacao.visible = false
+	_garantir_hud_atividade()
+	_registrar_alvos_treino()
 	_posicionar_camera_imediato()
 	_registrar_luzes_fogo()
+
+
+func _garantir_hud_atividade() -> void:
+	var hud := get_node_or_null("HUD")
+	if hud == null:
+		return
+	_rotulo_atividade = hud.get_node_or_null("BannerAtividade") as Label
+	if _rotulo_atividade == null:
+		_rotulo_atividade = Label.new()
+		_rotulo_atividade.name = "BannerAtividade"
+		_rotulo_atividade.offset_left = 20.0
+		_rotulo_atividade.offset_top = 86.0
+		_rotulo_atividade.offset_right = 880.0
+		_rotulo_atividade.offset_bottom = 122.0
+		_rotulo_atividade.add_theme_color_override("font_color", Color(1.0, 0.9, 0.58, 1.0))
+		_rotulo_atividade.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.92))
+		_rotulo_atividade.add_theme_constant_override("shadow_offset_x", 2)
+		_rotulo_atividade.add_theme_constant_override("shadow_offset_y", 2)
+		_rotulo_atividade.add_theme_font_size_override("font_size", 19)
+		_rotulo_atividade.visible = false
+		hud.add_child(_rotulo_atividade)
+
+
+func _registrar_alvos_treino() -> void:
+	_alvos_espada.clear()
+	_alvos_arco.clear()
+	for no in get_tree().get_nodes_in_group("alvos_treino"):
+		var alvo := no as Node3D
+		if alvo == null:
+			continue
+		if alvo.has_signal("acertado"):
+			alvo.acertado.connect(_ao_acertar_alvo)
+		if String(alvo.get("tipo_alvo")) == "arco":
+			_alvos_arco.append(alvo)
+		else:
+			_alvos_espada.append(alvo)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -77,25 +134,57 @@ func _unhandled_input(event: InputEvent) -> void:
 			_encerrar_dialogo()
 			get_viewport().set_input_as_handled()
 		return
+	if _treino_ativo != "" and tecla == KEY_ESCAPE:
+		_encerrar_treino(true)
+		get_viewport().set_input_as_handled()
+		return
 	if tecla == KEY_TAB:
 		_trocar_lider()
 		get_viewport().set_input_as_handled()
 	elif tecla == KEY_E or tecla == KEY_ENTER or tecla == KEY_KP_ENTER:
-		if _portal_proximo != null and (_npc_proximo == null or _lider.global_position.distance_to(_portal_proximo.global_position) < _lider.global_position.distance_to(_npc_proximo.global_position)):
+		if _treino_ativo != "":
+			_encerrar_treino(true)
+			get_viewport().set_input_as_handled()
+			return
+		var alvo_tipo := _melhor_interacao()
+		if alvo_tipo == "portal" and _portal_proximo != null:
 			get_viewport().set_input_as_handled()
 			_ativar_portal(_portal_proximo)
-		elif _npc_proximo != null:
+		elif alvo_tipo == "atividade" and _atividade_proxima != null:
+			get_viewport().set_input_as_handled()
+			_executar_atividade(_atividade_proxima)
+		elif alvo_tipo == "npc" and _npc_proximo != null:
 			get_viewport().set_input_as_handled()
 			_iniciar_dialogo(_npc_proximo)
-		elif _portal_proximo != null:
-			get_viewport().set_input_as_handled()
-			_ativar_portal(_portal_proximo)
+
+
+func _melhor_interacao() -> String:
+	var best_tipo := ""
+	var best_dist := INF
+	if _portal_proximo != null:
+		var dp := _lider.global_position.distance_to(_portal_proximo.global_position)
+		if dp < best_dist:
+			best_dist = dp
+			best_tipo = "portal"
+	if _atividade_proxima != null:
+		var da := _lider.global_position.distance_to(_atividade_proxima.global_position)
+		if da < best_dist:
+			best_dist = da
+			best_tipo = "atividade"
+	if _npc_proximo != null:
+		var dn := _lider.global_position.distance_to(_npc_proximo.global_position)
+		if dn < best_dist:
+			best_dist = dn
+			best_tipo = "npc"
+	return best_tipo
 
 
 func _process(delta: float) -> void:
+	_aviso_banner_tempo = maxf(_aviso_banner_tempo - delta, 0.0)
 	if not _em_dialogo:
 		_atualizar_companheiro()
-		_atualizar_npc_proximo()
+		_atualizar_proximos()
+		_atualizar_treino(delta)
 	_atualizar_camera(delta)
 	_animar_luzes_fogo()
 	_atualizar_distrito()
@@ -103,6 +192,8 @@ func _process(delta: float) -> void:
 
 
 func _trocar_lider() -> void:
+	if _treino_ativo != "":
+		_encerrar_treino(true)
 	var anterior := _lider
 	_lider = _companheiro
 	_companheiro = anterior
@@ -111,6 +202,9 @@ func _trocar_lider() -> void:
 
 
 func _aplicar_papeis() -> void:
+	var em_treino := _treino_ativo != ""
+	_dante.modo_exploracao = not (em_treino and _lider == _dante)
+	_kael.modo_exploracao = not (em_treino and _lider == _kael)
 	_lider.controlado = not _em_dialogo
 	_lider.deve_seguir = false
 	_companheiro.controlado = false
@@ -124,12 +218,12 @@ func _atualizar_companheiro() -> void:
 	if (_companheiro.global_position - _lider.global_position).dot(lado) < 0.0:
 		sinal = -1.0
 	var alvo := _lider.global_position + lado * sinal * 1.15 - olhar * 0.35
-	if _companheiro.global_position.distance_to(alvo) > 7.5 or absf(_companheiro.global_position.y - _lider.global_position.y) > 2.4:
-		_companheiro.global_position = _lider.global_position - olhar * 0.9 + Vector3(0.0, 0.15, 0.0)
+	if _companheiro.global_position.distance_to(alvo) > 9.5 or absf(_companheiro.global_position.y - _lider.global_position.y) > 3.6:
+		_companheiro.global_position = _lider.global_position - olhar * 0.95 + Vector3(0.0, 0.15, 0.0)
 	_companheiro.posicao_alvo_companheiro = alvo
 
 
-func _atualizar_npc_proximo() -> void:
+func _atualizar_proximos() -> void:
 	var melhor_npc: Node3D = null
 	var melhor_dist_npc := 2.7
 	for no in get_tree().get_nodes_in_group("npcs_falantes"):
@@ -155,19 +249,40 @@ func _atualizar_npc_proximo() -> void:
 			melhor_dist_portal = d
 	_portal_proximo = melhor_portal
 
+	var melhor_atv: Node3D = null
+	var melhor_dist_atv := INF
+	for no in get_tree().get_nodes_in_group("atividades_cidade"):
+		var atv := no as Node3D
+		if atv == null:
+			continue
+		if atv.has_method("esta_disponivel") and not atv.esta_disponivel():
+			continue
+		var raio: float = float(atv.get("raio_interacao"))
+		var d := _lider.global_position.distance_to(atv.global_position)
+		if d <= raio and d < melhor_dist_atv:
+			melhor_atv = atv
+			melhor_dist_atv = d
+	_atividade_proxima = melhor_atv
+
 	if _aviso_interacao != null:
 		if _em_dialogo:
 			_aviso_interacao.visible = false
-		elif _portal_proximo != null and (_npc_proximo == null or melhor_dist_portal < melhor_dist_npc):
-			var texto := String(_portal_proximo.get("texto_acao"))
-			_aviso_interacao.text = "[E] %s" % texto
-			_aviso_interacao.visible = true
-		elif _npc_proximo != null:
-			var nome := String(_npc_proximo.get("nome_npc"))
-			_aviso_interacao.text = "[E] Conversar com %s" % nome
+		elif _treino_ativo != "":
+			_aviso_interacao.text = "[E] ou [ESC] Encerrar treino da Academia"
 			_aviso_interacao.visible = true
 		else:
-			_aviso_interacao.visible = false
+			var tipo := _melhor_interacao()
+			if tipo == "portal" and _portal_proximo != null:
+				_aviso_interacao.text = "[E] %s" % String(_portal_proximo.get("texto_acao"))
+				_aviso_interacao.visible = true
+			elif tipo == "atividade" and _atividade_proxima != null:
+				_aviso_interacao.text = "[E] %s" % String(_atividade_proxima.get("texto_acao"))
+				_aviso_interacao.visible = true
+			elif tipo == "npc" and _npc_proximo != null:
+				_aviso_interacao.text = "[E] Conversar com %s" % String(_npc_proximo.get("nome_npc"))
+				_aviso_interacao.visible = true
+			else:
+				_aviso_interacao.visible = false
 
 
 func _ativar_portal(portal: Node3D) -> void:
@@ -180,12 +295,233 @@ func _ativar_portal(portal: Node3D) -> void:
 	get_tree().call_deferred("change_scene_to_file", destino)
 
 
+func _executar_atividade(atv: Node3D) -> void:
+	var tipo := String(atv.get("tipo_atividade"))
+	var id_atv := String(atv.get("id_atividade"))
+	if id_atv != "":
+		EstadoMundo.atividades_visitadas[id_atv] = true
+
+	if tipo == "treino_espada":
+		_iniciar_treino("espada", atv.global_position)
+		return
+	elif tipo == "treino_arco":
+		_iniciar_treino("arco", atv.global_position)
+		return
+	elif tipo == "brinquedo_orfanato":
+		EstadoMundo.busca_brinquedos_ativa = true
+		if atv.has_method("marcar_coletado"):
+			atv.marcar_coletado()
+		var total := EstadoMundo.brinquedos_encontrados.size()
+		_mostrar_banner("Brinquedo do Orfanato encontrado! (%d/3)" % total, 4.5)
+		if total >= 3:
+			_iniciar_falas([
+				{"nome": "Kael", "texto": "Achamos os três! As crianças do Lar do Amanhecer vão ficar felizes."},
+				{"nome": "Dante", "texto": "Vamos avisar a pequena Sofia perto do orfanato quando passarmos por lá."}
+			])
+		else:
+			_iniciar_falas([
+				{"nome": _lider.nome_personagem, "texto": "Achei um dos piões de madeira que as crianças esconderam pelo bairro! (%d/3)" % total}
+			])
+		return
+	elif tipo == "poco_desejos":
+		EstadoMundo.moedas_poco += 1
+		_mostrar_banner("Moeda lançada no Poço Central de Valbrasa (%d)" % EstadoMundo.moedas_poco, 3.8)
+		if _lider == _dante:
+			_iniciar_falas([
+				{"nome": "Dante", "texto": "Mais uma moeda... Só peço que o Lar do Amanhecer continue em paz."},
+				{"nome": "Kael", "texto": "Você sempre faz pedido sério demais, Dante. Eu pediria uma espada nova ou um arco élfico."}
+			])
+		else:
+			_iniciar_falas([
+				{"nome": "Kael", "texto": "Lá vai! Um dia a gente sai destas muralhas e conhece o resto de Umbralis."},
+				{"nome": "Dante", "texto": "Primeiro vamos sobreviver ao treino da Academia sem o instrutor arrancar nossa cabeça."}
+			])
+		return
+	elif tipo == "quadro_avisos":
+		var avisos := [
+			[
+				{"nome": "Edital 1/3 — Decreto da Cidadela", "texto": "Por ordem do Ancião Orsino: o acesso à Cidadela Alta permanece sob vigilância redobrada. Aproximar-se do Calabouço sem autorização é crime."},
+				{"nome": "Dante", "texto": "As rondas aumentaram muito desde a semana passada..."}
+			],
+			[
+				{"nome": "Edital 2/3 — Contrato da Trilha Sul", "texto": "Atenção, mercenários e recrutas: matilhas de lobos, aranhas gigantes e slimes avançaram sobre o Acampamento Abandonado ao sul do portão."},
+				{"nome": "Kael", "texto": "Perfeito! É lá fora que a gente mostra serviço de verdade."}
+			],
+			[
+				{"nome": "Edital 3/3 — Academia de Mercenários", "texto": "Campo leste aberto para treino diário de espada e arco. Recrutas que quebrarem recordes nos alvos ganham destaque nas patrulhas externas."}
+			]
+		]
+		var escolha: Array = avisos[_quadro_indice % avisos.size()]
+		_quadro_indice += 1
+		_iniciar_falas(escolha)
+		return
+	elif tipo == "sino_academia":
+		_mostrar_banner("BONG! O sino de treino ecoa por todo o pátio da Academia!", 3.6)
+		_iniciar_falas([
+			{"nome": "Instrutor da Academia", "texto": "Ei! Se tocou o sino, é porque quer treinar! Escolha a arena de espadas ou a linha de arco!"}
+		])
+		return
+
+	if atv.has_method("obter_falas"):
+		var falas: Array = atv.obter_falas(_lider.nome_personagem)
+		if not falas.is_empty():
+			_iniciar_falas(falas)
+
+
+func _iniciar_treino(tipo: String, origem: Vector3) -> void:
+	_treino_ativo = tipo
+	_treino_pontos = 0
+	_treino_tempo = 25.0
+	_treino_origem = origem
+	if tipo == "espada":
+		_lider = _dante
+		_companheiro = _kael
+		EstadoMundo.lider_ativo = "Dante"
+		for alvo in _alvos_espada:
+			if alvo.has_method("definir_treino"):
+				alvo.definir_treino(true, true)
+		for alvo in _alvos_arco:
+			if alvo.has_method("definir_treino"):
+				alvo.definir_treino(false, false)
+		_mostrar_banner("TREINO DE ESPADA: Botão Esquerdo golpeia bonecos | Botão Direito testa defesa!", 4.5)
+	else:
+		_lider = _kael
+		_companheiro = _dante
+		EstadoMundo.lider_ativo = "Kael"
+		_indice_alvo_destaque = 0
+		for alvo in _alvos_espada:
+			if alvo.has_method("definir_treino"):
+				alvo.definir_treino(false, false)
+		_atualizar_destaque_arco()
+		_mostrar_banner("DESAFIO DE ARCO: Mire com o mouse e clique Botão Esquerdo! Alvo dourado vale +2!", 4.5)
+	_aplicar_papeis()
+
+
+func _atualizar_destaque_arco() -> void:
+	for i in range(_alvos_arco.size()):
+		var alvo := _alvos_arco[i]
+		if alvo.has_method("definir_treino"):
+			alvo.definir_treino(true, i == _indice_alvo_destaque)
+
+
+func _ao_acertar_alvo(alvo: Node3D) -> void:
+	if _treino_ativo == "":
+		return
+	var eh_ouro := bool(alvo.get("destacado"))
+	if _treino_ativo == "arco":
+		var ganho := 2 if eh_ouro else 1
+		_treino_pontos += ganho
+		if _alvos_arco.size() > 1 and eh_ouro:
+			_indice_alvo_destaque = (_indice_alvo_destaque + 1) % _alvos_arco.size()
+			_atualizar_destaque_arco()
+		_mostrar_banner("Na mosca! +%d pts (Total: %d)" % [ganho, _treino_pontos], 1.4)
+	elif _treino_ativo == "espada":
+		_treino_pontos += 1
+		_mostrar_banner("Golpe firme! Combo de treino: %d" % _treino_pontos, 1.3)
+
+
+func _atualizar_treino(delta: float) -> void:
+	if _treino_ativo == "":
+		return
+	_treino_tempo -= delta
+	if _lider.global_position.distance_to(_treino_origem) > 20.0:
+		_encerrar_treino(true)
+		return
+	if _treino_tempo <= 0.0:
+		_encerrar_treino(false)
+
+
+func _encerrar_treino(cancelado: bool) -> void:
+	var tipo := _treino_ativo
+	var pts := _treino_pontos
+	_treino_ativo = ""
+	for alvo in _alvos_espada:
+		if alvo.has_method("definir_treino"):
+			alvo.definir_treino(false, false)
+	for alvo in _alvos_arco:
+		if alvo.has_method("definir_treino"):
+			alvo.definir_treino(false, false)
+	_aplicar_papeis()
+	if cancelado:
+		_mostrar_banner("Treino encerrado (%d pts)." % pts, 3.0)
+		return
+	if tipo == "arco":
+		var novo_rec := pts > EstadoMundo.recorde_arco
+		if novo_rec:
+			EstadoMundo.recorde_arco = pts
+		var posto := "Atirador de Valbrasa" if pts >= 14 else ("Arqueiro Firme" if pts >= 8 else "Recruta em Formação")
+		_iniciar_falas([
+			{"nome": "Instrutor de Arco", "texto": "Fim de tempo! Você marcou %d pontos — classificação: %s! (Recorde: %d)" % [pts, posto, EstadoMundo.recorde_arco]},
+			{"nome": "Kael", "texto": "Da próxima vez eu acerto ainda mais rápido!"}
+		])
+	elif tipo == "espada":
+		var novo_rec := pts > EstadoMundo.recorde_espada
+		if novo_rec:
+			EstadoMundo.recorde_espada = pts
+		var posto := "Lâmina de Aço" if pts >= 14 else ("Espadachim Constante" if pts >= 8 else "Aquecimento Feito")
+		_iniciar_falas([
+			{"nome": "Instrutor da Arena", "texto": "Boa sequência, Dante! %d golpes firmes — %s! (Recorde: %d)" % [pts, posto, EstadoMundo.recorde_espada]},
+			{"nome": "Dante", "texto": "A guarda está mais firme. Só espero não precisar usar isso dentro das muralhas."}
+		])
+
+
+func _criar_flecha(origem: Vector3, direcao: Vector3, dano: int) -> void:
+	var flecha := Area3D.new()
+	flecha.set_script(FlechaScript)
+	flecha.direcao = direcao
+	flecha.dano = dano
+	flecha.collision_layer = 8
+	flecha.collision_mask = 5
+	var colisao := CollisionShape3D.new()
+	var esfera := SphereShape3D.new()
+	esfera.radius = 0.28
+	colisao.shape = esfera
+	flecha.add_child(colisao)
+	var malha := MeshInstance3D.new()
+	var caixa := BoxMesh.new()
+	caixa.size = Vector3(0.06, 0.06, 0.72)
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.95, 0.85, 0.55)
+	material.emission_enabled = true
+	material.emission = Color(0.65, 0.52, 0.2)
+	caixa.material = material
+	malha.mesh = caixa
+	flecha.add_child(malha)
+	add_child(flecha)
+	flecha.global_position = origem
+	if direcao.length_squared() > 0.001:
+		flecha.look_at(origem + direcao, Vector3.UP)
+
+
+func _mostrar_banner(texto: String, duracao: float = 3.5) -> void:
+	_aviso_banner_texto = texto
+	_aviso_banner_tempo = duracao
+
+
 func _iniciar_dialogo(npc: Node3D) -> void:
+	if npc.name == "CriancaEsconde":
+		EstadoMundo.busca_brinquedos_ativa = true
+		var achados := EstadoMundo.brinquedos_encontrados.size()
+		if achados >= 3:
+			_iniciar_falas([
+				{"nome": "Sofia (Lar do Amanhecer)", "texto": "Vocês acharam os três piões escondidos pelo bairro! Sabia que ninguém ganha dos irmãos Dante e Kael!"},
+				{"nome": "Kael", "texto": "Da próxima esconde mais difícil, baixinha!"}
+			])
+			return
+		elif achados > 0:
+			_iniciar_falas([
+				{"nome": "Sofia (Lar do Amanhecer)", "texto": "Já acharam %d de 3 piões de madeira! Procurem perto dos quintais, cercas e bancos do bairro residencial!" % achados}
+			])
+			return
 	if not npc.has_method("obter_falas"):
 		return
 	var falas: Array = npc.obter_falas()
 	if falas.is_empty():
 		return
+	_iniciar_falas(falas)
+
+
+func _iniciar_falas(falas: Array) -> void:
 	_falas_atuais = falas
 	_indice_fala = 0
 	_em_dialogo = true
@@ -229,18 +565,26 @@ func _atualizar_distrito() -> void:
 		return
 	var pos := _lider.global_position
 	var novo_titulo := "Valbrasa — Praça Central"
-	if pos.x >= 30.0:
-		novo_titulo = "Valbrasa — Mansão do Ancião Orsino (Colina Alta)"
-	elif pos.x >= 18.5 and pos.z < 12.0:
-		novo_titulo = "Valbrasa — Escadaria Alta de Orsino"
-	elif pos.x <= -19.5 and pos.z < 13.0:
-		novo_titulo = "Valbrasa — Lar do Amanhecer"
-	elif pos.z >= 13.5 and pos.x <= -11.0:
+	if pos.y >= 4.4:
+		if pos.x >= 17.0:
+			novo_titulo = "Valbrasa — Cidadela Alta: Prisão dos Pálidos (Calabouço)"
+		elif pos.x <= -19.0:
+			novo_titulo = "Valbrasa — Cidadela Alta: Quartel Militar"
+		else:
+			novo_titulo = "Valbrasa — Cidadela Alta: Mansão do Ancião Orsino"
+	elif pos.z <= -20.5 and pos.y >= 2.15:
+		novo_titulo = "Valbrasa — Escadaria Real da Cidadela"
+	elif pos.x >= 32.0 and pos.z >= 10.0:
 		novo_titulo = "Valbrasa — Academia de Mercenários"
-	elif pos.z >= 13.5 and pos.x >= 10.0:
-		novo_titulo = "Valbrasa — Bairro dos Viajantes"
-	elif pos.z >= 13.5:
-		novo_titulo = "Valbrasa — Portão Sul e Avenida"
+	elif pos.x >= 32.0:
+		novo_titulo = "Valbrasa — Bosque Leste e Encosta"
+	elif pos.z >= 21.5:
+		novo_titulo = "Valbrasa — Portão Sul e Avenida dos Viajantes"
+	elif pos.x <= -22.5:
+		if pos.x <= -45.0 and pos.z <= 2.0:
+			novo_titulo = "Valbrasa — Orfanato Lar do Amanhecer"
+		else:
+			novo_titulo = "Valbrasa — Bairro Residencial"
 	if novo_titulo != nome_area:
 		nome_area = novo_titulo
 		if _titulo_area != null:
@@ -298,3 +642,18 @@ func _atualizar_hud() -> void:
 		_retrato.definir(_lider.nome_personagem, fracao)
 	if _nome_ativo != null:
 		_nome_ativo.text = _lider.nome_personagem
+	if _rotulo_atividade != null:
+		if _treino_ativo == "espada":
+			_rotulo_atividade.text = "Treino de Espada (Dante) — Golpes: %d   Tempo: %.1fs   (Botão Esq: atacar | Dir: defender | ESC: sair)" % [_treino_pontos, maxf(_treino_tempo, 0.0)]
+			_rotulo_atividade.visible = true
+		elif _treino_ativo == "arco":
+			_rotulo_atividade.text = "Desafio de Arco (Kael) — Pontos: %d   Tempo: %.1fs   Recorde: %d   (Mouse + Botão Esq | ESC: sair)" % [_treino_pontos, maxf(_treino_tempo, 0.0), EstadoMundo.recorde_arco]
+			_rotulo_atividade.visible = true
+		elif _aviso_banner_tempo > 0.0:
+			_rotulo_atividade.text = _aviso_banner_texto
+			_rotulo_atividade.visible = true
+		elif EstadoMundo.busca_brinquedos_ativa and EstadoMundo.brinquedos_encontrados.size() < 3 and usar_distritos_valbrasa:
+			_rotulo_atividade.text = "Atividade no Bairro Residencial: Piões escondidos (%d/3)" % EstadoMundo.brinquedos_encontrados.size()
+			_rotulo_atividade.visible = true
+		else:
+			_rotulo_atividade.visible = false
