@@ -31,7 +31,9 @@ var vida: int
 var controlado: bool = false
 var direcao_olhar: Vector3 = Vector3(0.0, 0.0, 1.0)
 var posicao_alvo_companheiro: Vector3 = Vector3.ZERO
+var lider_referencia: CharacterBody3D = null
 var deve_seguir: bool = false
+var em_dialogo: bool = false
 var defendendo: bool = false
 
 var _recarga: float = 0.0
@@ -48,6 +50,20 @@ var _passo_tempo: float = 0.0
 var _movendo: bool = false
 var _correndo: bool = false
 var _sprite_y_base: float = 0.86
+
+# Navegação inteligente e destravamento automático do irmão companheiro
+var _rastro_lider: Array[Vector3] = []
+var _tempo_preso: float = 0.0
+var _lado_desvio: int = 0
+var _tempo_desvio: float = 0.0
+
+# Movimentação ociosa natural do companheiro fora de combate (pausada em diálogos)
+var _lider_parado_tempo: float = 0.0
+var _passeio_ativo: bool = false
+var _passeio_alvo: Vector3 = Vector3.ZERO
+var _passeio_espera: float = 1.4
+var _passeio_duracao: float = 0.0
+var _dialogo_plugin_ativo: bool = false
 
 var _faisca_bloqueio: OmniLight3D = null
 var _mira_arqueiro: MeshInstance3D = null
@@ -72,6 +88,39 @@ func _ready() -> void:
 		_criar_faisca_bloqueio()
 	else:
 		_criar_mira_arqueiro()
+	_conectar_dialogue_manager()
+
+
+func _conectar_dialogue_manager() -> void:
+	var dm := get_node_or_null("/root/DialogueManager")
+	if dm == null:
+		return
+	if dm.has_signal("dialogue_started") and not dm.dialogue_started.is_connected(_ao_dialogo_plugin_iniciar):
+		dm.dialogue_started.connect(_ao_dialogo_plugin_iniciar)
+	if dm.has_signal("dialogue_ended") and not dm.dialogue_ended.is_connected(_ao_dialogo_plugin_encerrar):
+		dm.dialogue_ended.connect(_ao_dialogo_plugin_encerrar)
+
+
+func _ao_dialogo_plugin_iniciar(_resource = null) -> void:
+	_dialogo_plugin_ativo = true
+	_cancelar_passeio_ocioso()
+	velocity = Vector3.ZERO
+
+
+func _ao_dialogo_plugin_encerrar(_resource = null) -> void:
+	_dialogo_plugin_ativo = false
+	_lider_parado_tempo = 0.0
+	_passeio_espera = randf_range(2.0, 3.6)
+
+
+func _esta_em_dialogo() -> bool:
+	return em_dialogo or _dialogo_plugin_ativo
+
+
+func _cancelar_passeio_ocioso() -> void:
+	_passeio_ativo = false
+	_lider_parado_tempo = 0.0
+	_passeio_duracao = 0.0
 
 
 func _criar_faisca_bloqueio() -> void:
@@ -150,11 +199,18 @@ func _physics_process(delta: float) -> void:
 
 	var movimento := Vector3.ZERO
 	_correndo = false
-	if _esquiva_tempo > 0.0:
+	if _esta_em_dialogo():
+		_cancelar_passeio_ocioso()
+		defendendo = false
+	elif _esquiva_tempo > 0.0:
 		_esquiva_tempo -= delta
 		movimento = _esquiva_direcao * velocidade * 2.6
 		_correndo = true
 	elif controlado:
+		_rastro_lider.clear()
+		_tempo_preso = 0.0
+		_lado_desvio = 0
+		_cancelar_passeio_ocioso()
 		var entrada := _ler_entrada()
 		if defendendo:
 			_virar_para_mouse()
@@ -168,13 +224,7 @@ func _physics_process(delta: float) -> void:
 				_correndo = true
 			movimento = entrada * vel_atual
 	elif deve_seguir:
-		var diferenca := posicao_alvo_companheiro - global_position
-		diferenca.y = 0.0
-		var distancia := diferenca.length()
-		if distancia > 0.35:
-			var direcao := diferenca.normalized()
-			direcao_olhar = direcao
-			movimento = direcao * minf(velocidade * 1.15, distancia * 4.0)
+		movimento = _calcular_movimento_companheiro(delta)
 
 	_empurrao = _empurrao.move_toward(Vector3.ZERO, 14.0 * delta)
 	velocity.x = movimento.x + _empurrao.x
@@ -183,7 +233,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = -0.5
 	else:
 		velocity.y -= 22.0 * delta
+	var pos_antes := global_position
 	move_and_slide()
+	if deve_seguir and not _esta_em_dialogo():
+		_verificar_companheiro_preso(delta, pos_antes, movimento)
 
 	_movendo = movimento.length_squared() > 0.05
 	if _movendo:
@@ -216,6 +269,274 @@ func _ler_entrada() -> Vector3:
 	return entrada.normalized() if entrada != Vector3.ZERO else Vector3.ZERO
 
 
+func _caminho_livre(de_pos: Vector3, para_pos: Vector3) -> bool:
+	var mundo := get_world_3d()
+	if mundo == null:
+		return true
+	var d := para_pos - de_pos
+	if d.length_squared() < 0.04:
+		return true
+	var consulta := PhysicsRayQueryParameters3D.create(
+		de_pos + Vector3(0.0, 0.58, 0.0),
+		para_pos + Vector3(0.0, 0.58, 0.0),
+		1
+	)
+	var excluir: Array[RID] = [get_rid()]
+	if lider_referencia != null and is_instance_valid(lider_referencia):
+		excluir.append(lider_referencia.get_rid())
+	consulta.exclude = excluir
+	return mundo.direct_space_state.intersect_ray(consulta).is_empty()
+
+
+func _alvo_seguro_ao_lado_lider() -> Vector3:
+	if lider_referencia == null or not is_instance_valid(lider_referencia):
+		return posicao_alvo_companheiro
+	var base := lider_referencia.global_position
+	var olhar_raw: Vector3 = lider_referencia.get("direcao_olhar")
+	var olhar := Vector3(olhar_raw.x, 0.0, olhar_raw.z)
+	if olhar.length_squared() < 0.01:
+		olhar = Vector3(0.0, 0.0, 1.0)
+	else:
+		olhar = olhar.normalized()
+	var lado := Vector3(-olhar.z, 0.0, olhar.x)
+	var sinal := 1.0
+	if (global_position - base).dot(lado) < 0.0:
+		sinal = -1.0
+
+	var candidatos: Array[Vector3] = [
+		base + lado * sinal * 0.95 - olhar * 0.25,
+		base - lado * sinal * 0.95 - olhar * 0.25,
+		base - olhar * 0.9,
+		base + lado * sinal * 0.65 - olhar * 0.55,
+		base - lado * sinal * 0.65 - olhar * 0.55,
+	]
+	for cand in candidatos:
+		if _caminho_livre(base, cand):
+			return cand
+	return base
+
+
+func _atualizar_rastro_lider() -> void:
+	if lider_referencia == null or not is_instance_valid(lider_referencia):
+		return
+	var pos_l := lider_referencia.global_position
+	if _rastro_lider.is_empty():
+		_rastro_lider.append(pos_l)
+		return
+	var ultimo := _rastro_lider[_rastro_lider.size() - 1]
+	if ultimo.distance_to(pos_l) >= 0.55:
+		_rastro_lider.append(pos_l)
+		if _rastro_lider.size() > 26:
+			_rastro_lider.pop_front()
+
+	# Descarta pontos já alcançados ou ultrapassados pelo companheiro
+	while _rastro_lider.size() > 1:
+		var pt := _rastro_lider[0]
+		var diff_h := Vector3(pt.x - global_position.x, 0.0, pt.z - global_position.z)
+		if diff_h.length() <= 0.75 and absf(pt.y - global_position.y) <= 1.2:
+			_rastro_lider.pop_front()
+		else:
+			break
+
+
+func _desviar_obstaculo_frente(dir_desejada: Vector3, delta: float) -> Vector3:
+	_tempo_desvio = maxf(_tempo_desvio - delta, 0.0)
+	var dist_sonda := 1.05
+	var bloqueado_frente := not _caminho_livre(global_position, global_position + dir_desejada * dist_sonda)
+	if not bloqueado_frente and not is_on_wall():
+		if _tempo_desvio <= 0.0:
+			_lado_desvio = 0
+		return dir_desejada
+
+	var angulos := [35.0, 65.0, 95.0, 125.0]
+	var ordem_lados: Array[int] = [1, -1]
+	if _lado_desvio != 0:
+		ordem_lados = [_lado_desvio, -_lado_desvio]
+
+	for ang in angulos:
+		var rad := deg_to_rad(ang)
+		for s in ordem_lados:
+			var cand_dir := dir_desejada.rotated(Vector3.UP, rad * float(s)).normalized()
+			if _caminho_livre(global_position, global_position + cand_dir * 1.15):
+				_lado_desvio = s
+				_tempo_desvio = 0.45
+				return cand_dir
+
+	# Se está encostado de frente numa parede plana, desliza pela tangente da parede
+	if is_on_wall():
+		var n := get_wall_normal()
+		n.y = 0.0
+		if n.length_squared() > 0.01:
+			n = n.normalized()
+			var tang := Vector3(-n.z, 0.0, n.x)
+			if tang.dot(dir_desejada) < 0.0:
+				tang = -tang
+			return (tang + n * 0.25).normalized()
+	return dir_desejada
+
+
+func _chao_seguro_em(ponto: Vector3, y_ref: float) -> bool:
+	var mundo := get_world_3d()
+	if mundo == null:
+		return true
+	var consulta := PhysicsRayQueryParameters3D.create(
+		Vector3(ponto.x, y_ref + 0.65, ponto.z),
+		Vector3(ponto.x, y_ref - 0.85, ponto.z),
+		1
+	)
+	var excluir: Array[RID] = [get_rid()]
+	if lider_referencia != null and is_instance_valid(lider_referencia):
+		excluir.append(lider_referencia.get_rid())
+	consulta.exclude = excluir
+	var hit := mundo.direct_space_state.intersect_ray(consulta)
+	if hit.is_empty():
+		return false
+	var pos_hit: Vector3 = hit["position"]
+	return absf(pos_hit.y - y_ref) <= 0.32
+
+
+func _escolher_ponto_passeio_ocioso() -> bool:
+	if lider_referencia == null or not is_instance_valid(lider_referencia):
+		return false
+	var base := lider_referencia.global_position
+	for _i in range(8):
+		var ang := randf_range(0.0, TAU)
+		var raio := randf_range(1.15, 2.55)
+		var cand := Vector3(base.x + cos(ang) * raio, base.y, base.z + sin(ang) * raio)
+		if cand.distance_to(global_position) < 0.75:
+			continue
+		if _caminho_livre(base, cand) and _caminho_livre(global_position, cand) and _chao_seguro_em(cand, base.y):
+			_passeio_alvo = cand
+			_passeio_ativo = true
+			_passeio_duracao = randf_range(1.8, 2.7)
+			return true
+	return false
+
+
+func _atualizar_passeio_ocioso(delta: float) -> Vector3:
+	_lider_parado_tempo += delta
+	if _lider_parado_tempo < 1.8:
+		return Vector3.ZERO
+
+	if _passeio_ativo:
+		_passeio_duracao -= delta
+		var diff := _passeio_alvo - global_position
+		diff.y = 0.0
+		var dist := diff.length()
+		if dist <= 0.28 or _passeio_duracao <= 0.0:
+			_passeio_ativo = false
+			_passeio_espera = randf_range(2.4, 4.6)
+			# Olha casualmente para o líder ou para os arredores ao parar
+			if lider_referencia != null and is_instance_valid(lider_referencia) and randf() < 0.55:
+				var para_l := lider_referencia.global_position - global_position
+				para_l.y = 0.0
+				if para_l.length_squared() > 0.04:
+					direcao_olhar = para_l.normalized()
+			return Vector3.ZERO
+		var dir := _desviar_obstaculo_frente(diff / dist, delta)
+		direcao_olhar = dir
+		return dir * (velocidade * 0.44)
+
+	_passeio_espera -= delta
+	if _passeio_espera <= 0.0:
+		if randf() < 0.28:
+			# Às vezes apenas vira o rosto para observar o ambiente sem sair do lugar
+			var ang := randf_range(0.0, TAU)
+			direcao_olhar = Vector3(cos(ang), 0.0, sin(ang))
+			_passeio_espera = randf_range(2.0, 3.6)
+		else:
+			if not _escolher_ponto_passeio_ocioso():
+				_passeio_espera = randf_range(1.8, 3.0)
+	return Vector3.ZERO
+
+
+func _calcular_movimento_companheiro(delta: float) -> Vector3:
+	_atualizar_rastro_lider()
+	var alvo_formacao := _alvo_seguro_ao_lado_lider()
+	var alvo_atual := alvo_formacao
+
+	var tem_lider := lider_referencia != null and is_instance_valid(lider_referencia)
+	var dist_lider := global_position.distance_to(lider_referencia.global_position) if tem_lider else global_position.distance_to(alvo_formacao)
+	var diff_y_lider := absf(global_position.y - lider_referencia.global_position.y) if tem_lider else 0.0
+
+	# Se estiver muito longe ou em outro nível sem alcançar, resgata em ponto seguro ao lado do líder
+	if tem_lider and (dist_lider > 9.5 or diff_y_lider > 3.2):
+		_cancelar_passeio_ocioso()
+		_resgatar_perto_lider()
+		return Vector3.ZERO
+
+	# Fora de combate e sem diálogo: se o líder estiver parado por perto, o irmão dá pequenas voltas naturais
+	var lider_parado := tem_lider and (not bool(lider_referencia.get("_movendo"))) and lider_referencia.velocity.length_squared() < 0.04
+	if modo_exploracao and not _esta_em_dialogo() and lider_parado and dist_lider <= 3.6 and diff_y_lider <= 0.45:
+		if _passeio_ativo or _lider_parado_tempo >= 1.8:
+			return _atualizar_passeio_ocioso(delta)
+		# Enquanto aguarda o tempo inicial, termina de chegar perto do líder se ainda estiver longe da formação
+		if global_position.distance_to(alvo_formacao) <= 0.65:
+			return _atualizar_passeio_ocioso(delta)
+	else:
+		_cancelar_passeio_ocioso()
+
+	# Em espaço aberto com linha limpa, caminha diretamente ao lado do líder; se houver obstáculo, segue o rastro real do líder
+	if not _caminho_livre(global_position, alvo_formacao) and not _rastro_lider.is_empty():
+		# Escolhe o ponto mais avançado do rastro com linha limpa para cortar curvas suavemente
+		var escolhido := _rastro_lider[0]
+		for i in range(_rastro_lider.size() - 1, -1, -1):
+			if _caminho_livre(global_position, _rastro_lider[i]):
+				escolhido = _rastro_lider[i]
+				# Remove pontos anteriores já pulados
+				while _rastro_lider.size() > 1 and _rastro_lider[0] != escolhido:
+					_rastro_lider.pop_front()
+				break
+		alvo_atual = escolhido
+
+	var diferenca := alvo_atual - global_position
+	diferenca.y = 0.0
+	var distancia := diferenca.length()
+	if distancia <= 0.38:
+		_tempo_preso = 0.0
+		return Vector3.ZERO
+
+	var direcao := _desviar_obstaculo_frente(diferenca / distancia, delta)
+	direcao_olhar = direcao
+	var lider_correndo := tem_lider and bool(lider_referencia.get("_correndo"))
+	var mult_vel := 1.68 if (dist_lider > 2.6 or lider_correndo) else 1.22
+	if dist_lider > 2.2:
+		_correndo = true
+	return direcao * minf(velocidade * mult_vel, maxf(distancia * 4.2, velocidade * 0.95))
+
+
+func _verificar_companheiro_preso(delta: float, pos_antes: Vector3, mov_desejado: Vector3) -> void:
+	if mov_desejado.length_squared() < 0.25:
+		_tempo_preso = maxf(_tempo_preso - delta * 2.0, 0.0)
+		return
+	var avancou := Vector2(global_position.x - pos_antes.x, global_position.z - pos_antes.z).length()
+	if avancou < 0.45 * delta:
+		if _passeio_ativo:
+			_passeio_ativo = false
+			_passeio_espera = randf_range(1.6, 3.0)
+			return
+		_tempo_preso += delta
+		if _tempo_preso >= 0.40 and _rastro_lider.size() > 1:
+			# Tenta descartar um ponto obstruído do rastro antes de resgatar
+			_rastro_lider.pop_front()
+		if _tempo_preso >= 0.95:
+			_resgatar_perto_lider()
+	else:
+		_tempo_preso = maxf(_tempo_preso - delta * 1.8, 0.0)
+
+
+func _resgatar_perto_lider() -> void:
+	_tempo_preso = 0.0
+	_lado_desvio = 0
+	_rastro_lider.clear()
+	velocity = Vector3.ZERO
+	if lider_referencia != null and is_instance_valid(lider_referencia):
+		var seguro := _alvo_seguro_ao_lado_lider()
+		global_position = Vector3(seguro.x, lider_referencia.global_position.y + 0.1, seguro.z)
+	else:
+		global_position = posicao_alvo_companheiro + Vector3(0.0, 0.1, 0.0)
+
+
 func _obter_mira_mouse() -> Dictionary:
 	var vp := get_viewport()
 	if vp == null:
@@ -226,7 +547,7 @@ func _obter_mira_mouse() -> Dictionary:
 	var mouse_pos := vp.get_mouse_position()
 	var origem := cam.project_ray_origin(mouse_pos)
 	var normal := cam.project_ray_normal(mouse_pos)
-	var plano := Plane(Vector3.UP, global_position.y + 0.85)
+	var plano := Plane(Vector3.UP, global_position.y + 0.65)
 	var intersecao = plano.intersects_ray(origem, normal)
 	if intersecao == null:
 		return {"valido": false, "ponto": global_position + direcao_olhar * 4.0, "direcao": direcao_olhar}
@@ -306,7 +627,7 @@ func atacar(usando_mouse: bool = true) -> void:
 			if para_alvo.length_squared() > 0.001:
 				direcao = para_alvo.normalized()
 		direcao_olhar = direcao
-		disparar_flecha.emit(global_position + Vector3.UP * 1.0 + direcao * 0.55, direcao, dano)
+		disparar_flecha.emit(global_position + Vector3.UP * 0.78 + direcao * 0.5, direcao, dano)
 	else:
 		# Dante gira na direção do mouse ao atacar com botão esquerdo
 		if mira["valido"]:
@@ -389,6 +710,9 @@ func restaurar(posicao: Vector3) -> void:
 	_invulneravel = 0.0
 	defendendo = false
 	_flash_bloqueio = 0.0
+	_rastro_lider.clear()
+	_tempo_preso = 0.0
+	_lado_desvio = 0
 
 
 func _inimigo_mais_proximo(alcance: float) -> Node3D:
@@ -467,7 +791,7 @@ func _atualizar_visual() -> void:
 				dir_flat = Vector3(0.0, 0.0, 1.0)
 			else:
 				dir_flat = dir_flat.normalized()
-			_faisca_bloqueio.position = Vector3(dir_flat.x * 0.45, 1.02, dir_flat.z * 0.45)
+			_faisca_bloqueio.position = Vector3(dir_flat.x * 0.4, 0.78, dir_flat.z * 0.4)
 
 	if _arma != null:
 		if _arma_tempo > 0.0:
@@ -486,7 +810,7 @@ func _atualizar_visual() -> void:
 			_anim.speed_scale = 1.0
 			_tocar_animacao_direcional("attack")
 		elif _movendo:
-			_anim.speed_scale = 1.3 if _correndo else 1.0
+			_anim.speed_scale = 0.72 if _passeio_ativo else (1.3 if _correndo else 1.0)
 			_tocar_animacao_direcional("run")
 		else:
 			_anim.speed_scale = 1.0

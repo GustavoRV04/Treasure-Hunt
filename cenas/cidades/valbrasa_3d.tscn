@@ -546,8 +546,8 @@ bottom_radius = 0.92
 height = 0.03
 
 [sub_resource type="CylinderShape3D" id="shape_npc"]
-radius = 0.38
-height = 1.4
+radius = 0.32
+height = 1.15
 
 [sub_resource type="BoxShape3D" id="shape_prop_peq"]
 size = Vector3(0.95, 1.2, 0.95)
@@ -4108,8 +4108,8 @@ nome_npc = "Gaspar"
 arquivo_dialogo = "res://dados/dialogos/gaspar_capitulo1.json"
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/Gaspar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4117,7 +4117,7 @@ texture_filter = 0
 texture = ExtResource("51")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/Gaspar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="MercadorElias" type="StaticBody3D" parent="NPCs"]
@@ -4129,8 +4129,8 @@ nome_npc = "Mercador Elias"
 falas_padrao = PackedStringArray("Mercador Elias: Suprimentos, cordas e provisões de viagem! O comércio está agitado desde que aumentaram a guarda lá em cima.", "Mercador Elias: Se forem testar a sorte na Trilha Sul, confiram antes o Quadro de Avisos aqui na Praça.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/MercadorElias"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4138,7 +4138,7 @@ texture_filter = 0
 texture = ExtResource("49")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/MercadorElias"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="FerreiroBreno" type="StaticBody3D" parent="NPCs"]
@@ -4150,9 +4150,9 @@ nome_npc = "Ferreiro Breno"
 falas_padrao = PackedStringArray("Ferreiro Breno: Martelo o dia inteiro e ainda falta aço para a Cidadela Alta. O Ancião Orsino mandou reforçar as grades do Calabouço.", "Ferreiro Breno: Dante, sua espada ainda tem bom equilíbrio. Cuide bem dela — a Academia fica no vale a leste, longe daqui por causa do barulho dos treinos.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/FerreiroBreno"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 flip_h = true
-pixel_size = 0.0055
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4160,7 +4160,7 @@ texture_filter = 0
 texture = ExtResource("56")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/FerreiroBreno"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="BardoSilvio" type="StaticBody3D" parent="NPCs"]
@@ -4172,9 +4172,9 @@ nome_npc = "Contador de Histórias"
 falas_padrao = PackedStringArray("Contador de Histórias: Dizem os antigos que Umbralis já foi um reino sombrio, quase sem sol e sem colheitas...", "Contador de Histórias: Só depois da derrota dos Pálidos, há mais de cem anos, a luz voltou a aquecer cidades como Valbrasa. Ninguém ousa questionar o preço dessa paz.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/BardoSilvio"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 flip_h = true
-pixel_size = 0.0055
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4182,7 +4182,7 @@ texture_filter = 0
 texture = ExtResource("52")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/BardoSilvio"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="MoradoraClara" type="StaticBody3D" parent="NPCs"]
@@ -4194,8 +4194,8 @@ nome_npc = "Moradora Clara"
 falas_padrao = PackedStringArray("Moradora Clara: É bom ver a praça movimentada, mas ouvi boatos de que prisioneiros escaparam durante um transporte noturno.", "Moradora Clara: Tomem cuidado se forem para o Portão Sul, rapazes.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/MoradoraClara"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4203,7 +4203,7 @@ texture_filter = 0
 texture = ExtResource("50")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/MoradoraClara"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="IrmaSolange" type="StaticBody3D" parent="NPCs"]
@@ -4215,9 +4215,9 @@ nome_npc = "Irmã Solange (Capela do Sol)"
 falas_padrao = PackedStringArray("Irmã Solange: Que a luz do sol proteja seus passos, Dante e Kael. A Capela está sempre aberta para quem busca paz longe do barulho da praça.", "Irmã Solange: Nossos avós viveram num Umbralis escuro e frio. Hoje agradecemos todos os dias pelo calor que sustenta Valbrasa — ainda que as rondas da Cidadela nos deixem inquietos.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/IrmaSolange"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 flip_h = true
-pixel_size = 0.0055
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4225,7 +4225,7 @@ texture_filter = 0
 texture = ExtResource("50")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/IrmaSolange"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="CriancaEsconde" type="StaticBody3D" parent="NPCs"]
@@ -4237,8 +4237,8 @@ nome_npc = "Sofia (Lar do Amanhecer)"
 falas_padrao = PackedStringArray("Sofia: Dante! Kael! Escondi 3 piões de madeira brilhantes pelos quintais e cantinhos aqui do bairro residencial!", "Sofia: Duvido vocês acharem todos os três! Procurem perto das cercas, bancos e das casas lá no fundo oeste!")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/CriancaEsconde"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+pixel_size = 0.0033
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4246,7 +4246,7 @@ texture_filter = 0
 texture = ExtResource("53")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/CriancaEsconde"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="CriancaLeo" type="StaticBody3D" parent="NPCs"]
@@ -4258,9 +4258,9 @@ nome_npc = "Léo (Lar do Amanhecer)"
 falas_padrao = PackedStringArray("Léo: O vovô Gaspar disse que vocês estão treinando duro na Academia lá no lado leste!", "Léo: Quando eu crescer quero atirar com arco igual ao Kael e defender com espada igual ao Dante!")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/CriancaLeo"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
 flip_h = true
-pixel_size = 0.0055
+pixel_size = 0.0033
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4268,7 +4268,7 @@ texture_filter = 0
 texture = ExtResource("53")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/CriancaLeo"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="VizinhaMarta" type="StaticBody3D" parent="NPCs"]
@@ -4280,8 +4280,8 @@ nome_npc = "Vizinha Marta"
 falas_padrao = PackedStringArray("Vizinha Marta: Ainda bem que mudaram a Academia para bem longe, lá para os lados leste. Aqui no bairro residencial a gente consegue ouvir até os passarinhos!", "Vizinha Marta: Vocês dois sempre foram órfãos diferentes dos outros meninos, mas têm bom coração. O Lar do Amanhecer se orgulha de vocês.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/VizinhaMarta"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4289,7 +4289,7 @@ texture_filter = 0
 texture = ExtResource("50")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/VizinhaMarta"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="MoradorHenrique" type="StaticBody3D" parent="NPCs"]
@@ -4301,9 +4301,9 @@ nome_npc = "Morador Henrique"
 falas_padrao = PackedStringArray("Morador Henrique: Lá em cima na Cidadela a movimentação de guardas não para. Todo mundo evita chegar perto do Calabouço dos Pálidos.", "Morador Henrique: Dizem que o Ancião Orsino quase nunca desce até a Praça; ele resolve quase tudo através de seu mensageiro de confiança.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/MoradorHenrique"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 flip_h = true
-pixel_size = 0.0055
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4311,7 +4311,7 @@ texture_filter = 0
 texture = ExtResource("56")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/MoradorHenrique"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="GuardaPortaoSul" type="StaticBody3D" parent="NPCs"]
@@ -4323,9 +4323,9 @@ nome_npc = "Guarda do Portão Sul"
 falas_padrao = PackedStringArray("Guarda do Portão Sul: Atenção, recrutas! Além deste portão fica a Trilha Sul e o Acampamento Abandonado.", "Guarda do Portão Sul: Feras como lobos, aranhas gigantes, morcegos, slimes e um cogumelo bruto tomaram a clareira. Só saiam se estiverem prontos para o combate!")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/GuardaPortaoSul"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 flip_h = true
-pixel_size = 0.0055
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4333,7 +4333,7 @@ texture_filter = 0
 texture = ExtResource("54")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/GuardaPortaoSul"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="ViajanteLunaris" type="StaticBody3D" parent="NPCs"]
@@ -4345,8 +4345,8 @@ nome_npc = "Viajante de Lunaris"
 falas_padrao = PackedStringArray("Viajante de Lunaris: Vim com uma caravana das estradas de Lunaris. Todas as três grandes cidades de Umbralis estão com os portões mais rígidos este ano.", "Viajante de Lunaris: Valbrasa é bem mais quente que Lunaris... e aquela cidadela lá no alto impõe respeito de longe!")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/ViajanteLunaris"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4354,7 +4354,7 @@ texture_filter = 0
 texture = ExtResource("52")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/ViajanteLunaris"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="MercadorCaravana" type="StaticBody3D" parent="NPCs"]
@@ -4366,8 +4366,8 @@ nome_npc = "Chefe da Caravana"
 falas_padrao = PackedStringArray("Chefe da Caravana: Estamos descarregando mantimentos aqui no Pouso antes de subir as escadas para a Praça Central.", "Chefe da Caravana: Se seguirem a estrada para leste daqui, chegam direto à Academia de Mercenários.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/MercadorCaravana"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4375,7 +4375,7 @@ texture_filter = 0
 texture = ExtResource("49")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/MercadorCaravana"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="InstrutorArena" type="StaticBody3D" parent="NPCs"]
@@ -4387,8 +4387,8 @@ nome_npc = "Instrutor da Arena"
 falas_padrao = PackedStringArray("Instrutor da Arena: Bem-vindos ao pátio da Academia! Aqui temos espaço para bater aço o dia todo sem perturbar as casas da cidade.", "Instrutor da Arena: Dante, fique no anel da arena e aperte [E] para iniciar o Treino de Espada de 25 segundos contra os bonecos — aproveite para testar sua defesa com o botão direito!")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/InstrutorArena"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4396,7 +4396,7 @@ texture_filter = 0
 texture = ExtResource("54")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/InstrutorArena"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="InstrutorArco" type="StaticBody3D" parent="NPCs"]
@@ -4408,8 +4408,8 @@ nome_npc = "Instrutor de Arco"
 falas_padrao = PackedStringArray("Instrutor de Arco: Ei, Kael! A linha de tiro está liberada lá no fundo leste do pátio.", "Instrutor de Arco: Aperte [E] no marco da linha de tiro para começar o Desafio de Arco de 25 segundos! Acertar o alvo iluminado em dourado vale o dobro!")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/InstrutorArco"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4417,7 +4417,7 @@ texture_filter = 0
 texture = ExtResource("55")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/InstrutorArco"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="RecrutaTomas" type="StaticBody3D" parent="NPCs"]
@@ -4429,9 +4429,9 @@ nome_npc = "Recruta Tomás"
 falas_padrao = PackedStringArray("Recruta Tomás: Ufa... três horas treinando bloqueio e ainda levo puxão de orelha! Mas ser mercenário é a melhor chance para quem veio de baixo como nós.", "Recruta Tomás: Lá dentro do Salão da Academia tem mais informações e mapas da Trilha Sul.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaTomas"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 flip_h = true
-pixel_size = 0.0055
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4439,7 +4439,7 @@ texture_filter = 0
 texture = ExtResource("55")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/RecrutaTomas"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="RecrutaJonas" type="StaticBody3D" parent="NPCs"]
@@ -4451,8 +4451,8 @@ nome_npc = "Recruta Jonas"
 falas_padrao = PackedStringArray("Recruta Jonas: Aquele barulho de espada batendo não para nunca, né? Ainda bem que isolaram a Academia neste vale a leste.", "Recruta Jonas: Dizem que o treino de arco do Kael já está melhor que o de muito veterano.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaJonas"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4460,7 +4460,7 @@ texture_filter = 0
 texture = ExtResource("55")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/RecrutaJonas"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="GuardaCidadelaEsq" type="StaticBody3D" parent="NPCs"]
@@ -4472,8 +4472,8 @@ nome_npc = "Sentinela da Cidadela"
 falas_padrao = PackedStringArray("Sentinela da Cidadela: Identifiquem-se, rapazes. Vocês estão na Cidadela Alta: Mansão do Ancião Orsino ao centro, Quartel Militar a oeste e o Calabouço a leste.", "Sentinela da Cidadela: Circulem apenas pelas áreas externas e não atrapalhem o serviço da guarnição.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/GuardaCidadelaEsq"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4481,7 +4481,7 @@ texture_filter = 0
 texture = ExtResource("54")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/GuardaCidadelaEsq"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="GuardaOrsinoEsq" type="StaticBody3D" parent="NPCs"]
@@ -4493,8 +4493,8 @@ nome_npc = "Guarda de Orsino"
 falas_padrao = PackedStringArray("Guarda de Orsino: A Mansão do Ancião está fechada ao público. O Ancião Orsino só recebe conselheiros e seu mensageiro principal.", "Guarda de Orsino: Mantenham distância das escadas da entrada.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/GuardaOrsinoEsq"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4502,7 +4502,7 @@ texture_filter = 0
 texture = ExtResource("54")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/GuardaOrsinoEsq"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="GuardaOrsinoDir" type="StaticBody3D" parent="NPCs"]
@@ -4514,9 +4514,9 @@ nome_npc = "Guarda de Orsino"
 falas_padrao = PackedStringArray("Guarda de Orsino: Dizem que a luz que protege Valbrasa exige vigilância constante. O Ancião tem trabalhado até tarde todos os dias.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/GuardaOrsinoDir"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 flip_h = true
-pixel_size = 0.0055
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4524,7 +4524,7 @@ texture_filter = 0
 texture = ExtResource("54")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/GuardaOrsinoDir"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="CapitaoVargas" type="StaticBody3D" parent="NPCs"]
@@ -4536,8 +4536,8 @@ nome_npc = "Capitão Vargas (Quartel)"
 falas_padrao = PackedStringArray("Capitão Vargas: Recrutas da Academia aqui em cima? Mantemos este quartel longe da praça para mobilizar tropas rápido caso haja emergência.", "Capitão Vargas: As estradas externas estão cheias de monstros, mas nossa prioridade hoje é manter o perímetro da Cidadela e da Prisão absolutamente impenetrável.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/CapitaoVargas"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4545,7 +4545,7 @@ texture_filter = 0
 texture = ExtResource("54")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/CapitaoVargas"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="CarcereiroChefe" type="StaticBody3D" parent="NPCs"]
@@ -4557,8 +4557,8 @@ nome_npc = "Carcereiro da Prisão"
 falas_padrao = PackedStringArray("Carcereiro da Prisão: Alto lá! Este é o Calabouço de Valbrasa — onde os Pálidos capturados permanecem sob guarda pesada.", "Carcereiro da Prisão: Não encostem no portão de ferro e não joguem nada pelas grades do fosso. Ordens diretas da Cidadela.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/CarcereiroChefe"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0055
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4566,7 +4566,7 @@ texture_filter = 0
 texture = ExtResource("54")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/CarcereiroChefe"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="GuardaPrisaoLeste" type="StaticBody3D" parent="NPCs"]
@@ -4578,9 +4578,9 @@ nome_npc = "Guarda do Calabouço"
 falas_padrao = PackedStringArray("Guarda do Calabouço: É sempre mais frio aqui perto do fosso, mesmo no meio do dia em Valbrasa...", "Guarda do Calabouço: Não me pagam para fazer perguntas sobre o que acontece lá embaixo. Só para manter as grades fechadas.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/GuardaPrisaoLeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 flip_h = true
-pixel_size = 0.0055
+pixel_size = 0.0041
 billboard = 2
 shaded = true
 alpha_cut = 1
@@ -4588,7 +4588,7 @@ texture_filter = 0
 texture = ExtResource("54")
 
 [node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/GuardaPrisaoLeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="Portais" type="Node3D" parent="."]
@@ -4632,10 +4632,10 @@ mesh = SubResource("mesh_portal_anel")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.05, 47.5)
 
 [node name="porta_lar" type="Marker3D" parent="MarcadoresSpawn"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -57, 2.05, -4.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57, 2.05, -3.8)
 
 [node name="porta_academia" type="Marker3D" parent="MarcadoresSpawn"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 55.5, 0.05, 26.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.5, 0.05, 27.4)
 
 [node name="LimitesMapa" type="Node3D" parent="."]
 

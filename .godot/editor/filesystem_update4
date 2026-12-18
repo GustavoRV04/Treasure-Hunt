@@ -4,3 +4,14 @@ res://cenas/cidades/valbrasa_3d.tscn
 res://cenas/construcoes/forja_valbrasa_3d.tscn
 res://cenas/construcoes/lar_do_amanhecer_3d.tscn
 res://cenas/construcoes/salao_academia_3d.tscn
+res://scripts/personagens/jogador_3d.gd
+res://scripts/sistemas/combate_treino_3d.gd
+res://cenas/personagens/dante_3d.tscn
+res://cenas/personagens/kael_3d.tscn
+res://cenas/personagens/monstro_aranha.tscn
+res://cenas/personagens/monstro_cogumelo.tscn
+res://cenas/personagens/monstro_lobo.tscn
+res://cenas/personagens/monstro_morcego.tscn
+res://cenas/personagens/monstro_slime.tscn
+res://scripts/sistemas/oclusao_camera.gd
+res://scripts/shaders/recorte_oclusao.gdshader

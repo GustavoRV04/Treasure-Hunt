@@ -6,11 +6,12 @@ extends Node3D
 ## busca de brinquedos no bairro residencial, quadro de avisos, poço e inspeções).
 
 const FlechaScript := preload("res://scripts/sistemas/flecha.gd")
+const OclusaoCameraScript := preload("res://scripts/sistemas/oclusao_camera.gd")
 
 @export var nome_area: String = "Valbrasa — Praça Central"
 @export var usar_distritos_valbrasa: bool = true
 @export var deslocamento_camera := Vector3(0.0, 7.2, 14.2)
-@export var altura_foco: float = 1.2
+@export var altura_foco: float = 0.95
 @export var suavidade_camera: float = 5.5
 @export var limite_camera_x := Vector2(-68.0, 68.0)
 @export var limite_camera_z := Vector2(-58.0, 46.0)
@@ -37,6 +38,7 @@ var _alvos_arco: Array[Node3D] = []
 var _aviso_banner_tempo: float = 0.0
 var _aviso_banner_texto: String = ""
 var _quadro_indice: int = 0
+var _oclusao: Node = null
 
 @onready var _dante: CharacterBody3D = $Dante
 @onready var _kael: CharacterBody3D = $Kael
@@ -76,12 +78,43 @@ func _ready() -> void:
 		_titulo_area.text = nome_area
 	if _painel_dialogo != null:
 		_painel_dialogo.visible = false
+		_painel_dialogo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_painel_dialogo.focus_mode = Control.FOCUS_NONE
 	if _aviso_interacao != null:
 		_aviso_interacao.visible = false
+	get_viewport().gui_release_focus()
 	_garantir_hud_atividade()
 	_registrar_alvos_treino()
+	_conectar_dialogue_manager()
 	_posicionar_camera_imediato()
 	_registrar_luzes_fogo()
+	_oclusao = OclusaoCameraScript.new()
+	add_child(_oclusao)
+	_oclusao.preparar(self)
+
+
+func _conectar_dialogue_manager() -> void:
+	var dm := get_node_or_null("/root/DialogueManager")
+	if dm == null:
+		return
+	if dm.has_signal("dialogue_started") and not dm.dialogue_started.is_connected(_ao_dialogo_plugin_iniciar):
+		dm.dialogue_started.connect(_ao_dialogo_plugin_iniciar)
+	if dm.has_signal("dialogue_ended") and not dm.dialogue_ended.is_connected(_ao_dialogo_plugin_encerrar):
+		dm.dialogue_ended.connect(_ao_dialogo_plugin_encerrar)
+
+
+func _ao_dialogo_plugin_iniciar(_resource = null) -> void:
+	_em_dialogo = true
+	if _aviso_interacao != null:
+		_aviso_interacao.visible = false
+	_aplicar_papeis()
+	_dante.velocity = Vector3.ZERO
+	_kael.velocity = Vector3.ZERO
+
+
+func _ao_dialogo_plugin_encerrar(_resource = null) -> void:
+	_em_dialogo = false
+	_aplicar_papeis()
 
 
 func _garantir_hud_atividade() -> void:
@@ -101,6 +134,7 @@ func _garantir_hud_atividade() -> void:
 		_rotulo_atividade.add_theme_constant_override("shadow_offset_x", 2)
 		_rotulo_atividade.add_theme_constant_override("shadow_offset_y", 2)
 		_rotulo_atividade.add_theme_font_size_override("font_size", 19)
+		_rotulo_atividade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_rotulo_atividade.visible = false
 		hud.add_child(_rotulo_atividade)
 
@@ -118,6 +152,20 @@ func _registrar_alvos_treino() -> void:
 			_alvos_arco.append(alvo)
 		else:
 			_alvos_espada.append(alvo)
+
+
+func _input(event: InputEvent) -> void:
+	# Trata Tab em _input (antes do sistema de foco GUI ui_focus_next) para nunca ser engolido após trocar de cena.
+	if _trocando_cena or _em_dialogo:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		var ke := event as InputEventKey
+		if ke.keycode == KEY_TAB or ke.physical_keycode == KEY_TAB:
+			_trocar_lider()
+			var vp := get_viewport()
+			if vp != null:
+				vp.gui_release_focus()
+				vp.set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -138,10 +186,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_encerrar_treino(true)
 		get_viewport().set_input_as_handled()
 		return
-	if tecla == KEY_TAB:
-		_trocar_lider()
-		get_viewport().set_input_as_handled()
-	elif tecla == KEY_E or tecla == KEY_ENTER or tecla == KEY_KP_ENTER:
+	if tecla == KEY_E or tecla == KEY_ENTER or tecla == KEY_KP_ENTER:
 		if _treino_ativo != "":
 			_encerrar_treino(true)
 			get_viewport().set_input_as_handled()
@@ -186,6 +231,8 @@ func _process(delta: float) -> void:
 		_atualizar_proximos()
 		_atualizar_treino(delta)
 	_atualizar_camera(delta)
+	if _oclusao != null:
+		_oclusao.atualizar(delta, _camera, _lider, _companheiro)
 	_animar_luzes_fogo()
 	_atualizar_distrito()
 	_atualizar_hud()
@@ -203,24 +250,26 @@ func _trocar_lider() -> void:
 
 func _aplicar_papeis() -> void:
 	var em_treino := _treino_ativo != ""
-	_dante.modo_exploracao = not (em_treino and _lider == _dante)
-	_kael.modo_exploracao = not (em_treino and _lider == _kael)
+	_dante.modo_exploracao = not em_treino
+	_kael.modo_exploracao = not em_treino
+	_dante.em_dialogo = _em_dialogo
+	_kael.em_dialogo = _em_dialogo
 	_lider.controlado = not _em_dialogo
 	_lider.deve_seguir = false
+	_lider.lider_referencia = null
 	_companheiro.controlado = false
 	_companheiro.deve_seguir = not _em_dialogo
+	_companheiro.lider_referencia = _lider
 
 
 func _atualizar_companheiro() -> void:
+	_companheiro.lider_referencia = _lider
 	var olhar: Vector3 = _lider.direcao_olhar
 	var lado := Vector3(-olhar.z, 0.0, olhar.x)
 	var sinal := 1.0
 	if (_companheiro.global_position - _lider.global_position).dot(lado) < 0.0:
 		sinal = -1.0
-	var alvo := _lider.global_position + lado * sinal * 1.15 - olhar * 0.35
-	if _companheiro.global_position.distance_to(alvo) > 9.5 or absf(_companheiro.global_position.y - _lider.global_position.y) > 3.6:
-		_companheiro.global_position = _lider.global_position - olhar * 0.95 + Vector3(0.0, 0.15, 0.0)
-	_companheiro.posicao_alvo_companheiro = alvo
+	_companheiro.posicao_alvo_companheiro = _lider.global_position + lado * sinal * 1.15 - olhar * 0.30
 
 
 func _atualizar_proximos() -> void:
@@ -538,6 +587,8 @@ func _iniciar_falas(falas: Array) -> void:
 	_falas_atuais = falas
 	_indice_fala = 0
 	_em_dialogo = true
+	_dante.em_dialogo = true
+	_kael.em_dialogo = true
 	_lider.controlado = false
 	_lider.velocity = Vector3.ZERO
 	_companheiro.deve_seguir = false

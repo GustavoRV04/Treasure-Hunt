@@ -4,8 +4,8 @@
 [ext_resource type="SpriteFrames" path="res://assets/personagens/kael/kael_frames.tres" id="2"]
 
 [sub_resource type="CapsuleShape3D" id="corpo_shape"]
-radius = 0.34
-height = 1.5
+radius = 0.28
+height = 1.22
 
 [sub_resource type="StandardMaterial3D" id="mat_indicador_kael"]
 transparency = 1
@@ -14,8 +14,8 @@ albedo_color = Color(0.22, 0.72, 0.35, 0.45)
 
 [sub_resource type="CylinderMesh" id="indicador_mesh"]
 material = SubResource("mat_indicador_kael")
-top_radius = 0.48
-bottom_radius = 0.48
+top_radius = 0.38
+bottom_radius = 0.38
 height = 0.02
 
 [node name="Kael" type="CharacterBody3D" unique_id=312198855]
@@ -27,7 +27,7 @@ dano = 9
 recarga_ataque = 0.55
 
 [node name="Colisao" type="CollisionShape3D" parent="." unique_id=805127004]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
 shape = SubResource("corpo_shape")
 
 [node name="IndicadorLider" type="MeshInstance3D" parent="." unique_id=1699196024]
@@ -38,8 +38,8 @@ mesh = SubResource("indicador_mesh")
 [node name="Visual" type="Node3D" parent="." unique_id=924444903]
 
 [node name="Animacao" type="AnimatedSprite3D" parent="Visual" unique_id=1769629233]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
-pixel_size = 0.027
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0)
+pixel_size = 0.0205
 billboard = 1
 shaded = true
 alpha_cut = 1
@@ -49,7 +49,7 @@ animation = &"idle_south"
 autoplay = "idle_south"
 
 [node name="Rotulo" type="Label3D" parent="." unique_id=280478560]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0)
 pixel_size = 0.008
 billboard = 1
 text = "Kael"

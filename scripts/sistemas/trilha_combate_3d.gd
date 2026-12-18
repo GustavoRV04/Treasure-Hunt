@@ -4,6 +4,7 @@ extends Node3D
 ## HUD sem barra de vida (retrato machucável + bordas vermelhas) e retorno pelo Portão Norte.
 
 const FlechaScript := preload("res://scripts/sistemas/flecha.gd")
+const OclusaoCameraScript := preload("res://scripts/sistemas/oclusao_camera.gd")
 
 @export var nome_area: String = "Trilha Sul de Valbrasa"
 @export var deslocamento_camera := Vector3(0.0, 11.2, 11.4)
@@ -21,6 +22,7 @@ var _total_monstros: int = 0
 var _mensagem: String = ""
 var _mensagem_tempo: float = 0.0
 var _trocando_cena: bool = false
+var _oclusao: Node = null
 
 @onready var _dante: CharacterBody3D = $Dante
 @onready var _kael: CharacterBody3D = $Kael
@@ -54,6 +56,9 @@ func _ready() -> void:
 		_aviso_interacao.visible = false
 
 	_posicionar_camera_imediato()
+	_oclusao = OclusaoCameraScript.new()
+	add_child(_oclusao)
+	_oclusao.preparar(self)
 	_mostrar_mensagem("Trilha Sul: avance com cuidado. Animais e monstros rondam a estrada.")
 
 
@@ -83,16 +88,26 @@ func _conectar_monstros() -> void:
 			no.morreu.connect(_ao_monstro_morrer)
 
 
+func _input(event: InputEvent) -> void:
+	if _trocando_cena:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		var ke := event as InputEventKey
+		if ke.keycode == KEY_TAB or ke.physical_keycode == KEY_TAB:
+			_trocar_lider()
+			var vp := get_viewport()
+			if vp != null:
+				vp.gui_release_focus()
+				vp.set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _trocando_cena:
 		return
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	var tecla := (event as InputEventKey).keycode
-	if tecla == KEY_TAB:
-		_trocar_lider()
-		get_viewport().set_input_as_handled()
-	elif (tecla == KEY_E or tecla == KEY_ENTER or tecla == KEY_KP_ENTER) and _portal_proximo != null:
+	if (tecla == KEY_E or tecla == KEY_ENTER or tecla == KEY_KP_ENTER) and _portal_proximo != null:
 		get_viewport().set_input_as_handled()
 		_ativar_portal(_portal_proximo)
 	elif tecla == KEY_R:
@@ -105,6 +120,8 @@ func _process(delta: float) -> void:
 	_atualizar_companheiro()
 	_atualizar_portal_proximo()
 	_atualizar_camera(delta)
+	if _oclusao != null:
+		_oclusao.atualizar(delta, _camera, _lider, _companheiro)
 	_animar_luzes_fogo()
 	_atualizar_zona()
 	_atualizar_hud()
@@ -122,20 +139,20 @@ func _trocar_lider() -> void:
 func _aplicar_papeis() -> void:
 	_lider.controlado = true
 	_lider.deve_seguir = false
+	_lider.lider_referencia = null
 	_companheiro.controlado = false
 	_companheiro.deve_seguir = true
+	_companheiro.lider_referencia = _lider
 
 
 func _atualizar_companheiro() -> void:
+	_companheiro.lider_referencia = _lider
 	var olhar: Vector3 = _lider.direcao_olhar
 	var lado := Vector3(-olhar.z, 0.0, olhar.x)
 	var sinal := 1.0
 	if (_companheiro.global_position - _lider.global_position).dot(lado) < 0.0:
 		sinal = -1.0
-	var alvo := _lider.global_position + lado * sinal * 1.15 - olhar * 0.35
-	if _companheiro.global_position.distance_to(alvo) > 9.0:
-		_companheiro.global_position = alvo
-	_companheiro.posicao_alvo_companheiro = alvo
+	_companheiro.posicao_alvo_companheiro = _lider.global_position + lado * sinal * 1.15 - olhar * 0.30
 
 
 func _atualizar_portal_proximo() -> void:

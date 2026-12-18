@@ -390,15 +390,15 @@ nome_npc = "Mestre Varek"
 falas_padrao = PackedStringArray("Mestre Varek: Dante, Kael. Chegaram na hora. As patrulhas reportaram lobos, aranhas e até um cogumelo bruto na Trilha Sul.", "Mestre Varek: Lembre-se da regra da Academia: recrutas lidam apenas com feras e monstros das redondezas. Assuntos da prisão de Pálidos pertencem à guarda do Ancião Orsino.", "Kael: Pode deixar com a gente, mestre! Vamos limpar a Trilha Sul.", "Mestre Varek: Se quiserem aquecer antes de sair, usem o círculo vermelho no tatame ao lado para entrar na arena de treino.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/MestreVarek"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
-pixel_size = 0.0056
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+pixel_size = 0.0041
 shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17")
 
 [node name="Colisao" type="CollisionShape3D" parent="NPCs/MestreVarek"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="RecrutaTadeu" type="StaticBody3D" parent="NPCs"]
@@ -410,15 +410,15 @@ nome_npc = "Recruta Tadeu"
 falas_padrao = PackedStringArray("Tadeu: Vocês ouviram? Dizem que dois Pálidos conseguiram fugir da escolta ontem à noite.", "Dante: Sério? E ninguém sabe para onde eles foram?", "Tadeu: A guarda fechou as estradas do norte. Só deixam a gente treinar aqui e limpar os monstros da Trilha Sul.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaTadeu"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
-pixel_size = 0.0054
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+pixel_size = 0.0041
 shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18")
 
 [node name="Colisao" type="CollisionShape3D" parent="NPCs/RecrutaTadeu"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="Portais" type="Node3D" parent="."]

@@ -5,6 +5,7 @@ extends Node3D
 ## Regra do capítulo 1: combate apenas contra animais/monstros.
 
 const FlechaScript := preload("res://scripts/sistemas/flecha.gd")
+const OclusaoCameraScript := preload("res://scripts/sistemas/oclusao_camera.gd")
 const MONSTROS_CAP1 := [
 	preload("res://cenas/personagens/monstro_lobo.tscn"),
 	preload("res://cenas/personagens/monstro_aranha.tscn"),
@@ -24,6 +25,7 @@ var _posicoes_iniciais := {}
 var _luzes_fogo: Array[Dictionary] = []
 var _portal_proximo: Node3D = null
 var _trocando_cena: bool = false
+var _oclusao: Node = null
 
 @onready var _dante: CharacterBody3D = $Dante
 @onready var _kael: CharacterBody3D = $Kael
@@ -51,9 +53,25 @@ func _ready() -> void:
 		_posicao_monstro = monstro.global_position
 		monstro.morreu.connect(_ao_monstro_morrer)
 	_registrar_luzes_fogo()
+	_oclusao = OclusaoCameraScript.new()
+	add_child(_oclusao)
+	_oclusao.preparar(self)
 	if _aviso_interacao != null:
 		_aviso_interacao.visible = false
 	_mostrar_mensagem("Acampamento Abandonado: enfrente os 5 monstros do Cap. 1 (teclas 1-5 trocam).")
+
+
+func _input(event: InputEvent) -> void:
+	if _trocando_cena:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		var ke := event as InputEventKey
+		if ke.keycode == KEY_TAB or ke.physical_keycode == KEY_TAB:
+			_trocar_lider()
+			var vp := get_viewport()
+			if vp != null:
+				vp.gui_release_focus()
+				vp.set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -61,10 +79,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var tecla := (event as InputEventKey).keycode
-		if tecla == KEY_TAB:
-			_trocar_lider()
-			get_viewport().set_input_as_handled()
-		elif tecla == KEY_R:
+		if tecla == KEY_R:
 			_reiniciar()
 		elif (tecla == KEY_E or tecla == KEY_ENTER or tecla == KEY_KP_ENTER) and _portal_proximo != null:
 			get_viewport().set_input_as_handled()
@@ -99,6 +114,8 @@ func _process(delta: float) -> void:
 	var alvo_camera := Vector3(fx, _lider.global_position.y, fz) + Vector3(0.0, 12.0, 10.6)
 	_camera.global_position = _camera.global_position.lerp(alvo_camera, minf(delta * 5.0, 1.0))
 	_camera.look_at(foco, Vector3.UP)
+	if _oclusao != null:
+		_oclusao.atualizar(delta, _camera, _lider, _companheiro)
 	_atualizar_hud()
 
 
@@ -160,6 +177,7 @@ func _trocar_lider() -> void:
 	var anterior := _lider
 	_lider = _companheiro
 	_companheiro = anterior
+	EstadoMundo.lider_ativo = _lider.nome_personagem
 	_aplicar_papeis()
 	_mostrar_mensagem("Líder agora: %s" % _lider.nome_personagem)
 
@@ -167,8 +185,10 @@ func _trocar_lider() -> void:
 func _aplicar_papeis() -> void:
 	_lider.controlado = true
 	_lider.deve_seguir = false
+	_lider.lider_referencia = null
 	_companheiro.controlado = false
 	_companheiro.deve_seguir = true
+	_companheiro.lider_referencia = _lider
 
 
 func _criar_flecha(origem: Vector3, direcao: Vector3, dano: int) -> void:

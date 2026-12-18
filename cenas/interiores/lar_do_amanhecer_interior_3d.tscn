@@ -455,15 +455,15 @@ nome_npc = "Marta"
 falas_padrao = PackedStringArray("Marta: Que bom que vocês voltaram para dentro, meninos. A lareira está acesa se precisarem descansar.", "Marta: O vovô Gaspar saiu cedo para a praça. Disse que o Ancião Orsino anda muito tenso com os boatos da prisão.", "Dante: Nós ouvimos os guardas comentando sobre monstros na Trilha Sul também.", "Marta: Se forem para fora do portão, fiquem juntos. Um protege o outro, sempre.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/MartaCuidadora"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
-pixel_size = 0.0054
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+pixel_size = 0.0041
 shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19")
 
 [node name="Colisao" type="CollisionShape3D" parent="NPCs/MartaCuidadora"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="CriancaLeo" type="StaticBody3D" parent="NPCs"]
@@ -475,16 +475,16 @@ nome_npc = "Leo"
 falas_padrao = PackedStringArray("Leo: Dante! Kael! Vocês já enfrentaram algum lobo de verdade na Academia?", "Kael: Pode apostar que sim! Com meu arco e a espada do Dante, nenhum monstro chega perto.", "Leo: Quando eu crescer quero treinar lá também!")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/CriancaLeo"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
 flip_h = true
-pixel_size = 0.0046
+pixel_size = 0.0033
 shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("20")
 
 [node name="Colisao" type="CollisionShape3D" parent="NPCs/CriancaLeo"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 [node name="Portais" type="Node3D" parent="."]
