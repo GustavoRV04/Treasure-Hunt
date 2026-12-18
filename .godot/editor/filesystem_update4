@@ -1,2 +1,6 @@
 res://scripts/sistemas/estado_mundo.gd
 res://scripts/sistemas/exploracao_3d.gd
+res://cenas/cidades/valbrasa_3d.tscn
+res://cenas/construcoes/forja_valbrasa_3d.tscn
+res://cenas/construcoes/lar_do_amanhecer_3d.tscn
+res://cenas/construcoes/salao_academia_3d.tscn

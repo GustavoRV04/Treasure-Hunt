@@ -56,6 +56,8 @@
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/guarda-alabarda.png" id="54"]
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/recruta.png" id="55"]
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/morador-verde.png" id="56"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/igreja_valbrasa_3d.tscn" id="57"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/posto_guarda_3d.tscn" id="58"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.3, 0.52, 0.78, 1)
@@ -295,6 +297,10 @@ size = Vector2(44.0, 5.0)
 [sub_resource type="PlaneMesh" id="mesh_patio_orfanato"]
 material = SubResource("mat_pedra_praca")
 size = Vector2(20.0, 15.5)
+
+[sub_resource type="PlaneMesh" id="mesh_largo_igreja"]
+material = SubResource("mat_pedra_praca")
+size = Vector2(18.0, 17.0)
 
 [sub_resource type="PlaneMesh" id="mesh_pracinha_res"]
 material = SubResource("mat_pedra_praca")
@@ -687,6 +693,10 @@ mesh = SubResource("mesh_av_residencial")
 [node name="PatioOrfanato" type="MeshInstance3D" parent="Terreno/EstradasECalcadas"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.0, 2.025, -6.25)
 mesh = SubResource("mesh_patio_orfanato")
+
+[node name="LargoIgreja" type="MeshInstance3D" parent="Terreno/EstradasECalcadas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.5, 2.025, -7.0)
+mesh = SubResource("mesh_largo_igreja")
 
 [node name="PracinhaResidencial" type="MeshInstance3D" parent="Terreno/EstradasECalcadas"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.0, 2.025, 11.0)
@@ -1555,8 +1565,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1, 6, -56.5)
 [node name="QuartelGuarda" parent="Construcoes" instance=ExtResource("29")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -39, 6, -57.5)
 
-[node name="ArmariaQuartel" parent="Construcoes" instance=ExtResource("19")]
-transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -55.5, 6, -47)
+[node name="PostoGuardaCidadela" parent="Construcoes" instance=ExtResource("58")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -56, 6, -47)
 
 [node name="PrisaoPalidos" parent="Construcoes" instance=ExtResource("30")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 37, 6, -56)
@@ -1565,7 +1575,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 37, 6, -56)
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 2, 1.5)
 
 [node name="ForjaValbrasa" parent="Construcoes" instance=ExtResource("18")]
-transform = Transform3D(0.951057, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.951057, 18.8, 2, -5)
+transform = Transform3D(0.951057, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.951057, 19.2, 2, -5.5)
 
 [node name="SobradoPracaOeste" parent="Construcoes" instance=ExtResource("19")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.5, 2, -11.5)
@@ -1585,32 +1595,32 @@ transform = Transform3D(0.990268, 0, -0.139173, 0, 1, 0, 0.139173, 0, 0.990268, 
 [node name="BarracaAzulLeste" parent="Construcoes" instance=ExtResource("22")]
 transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 14.5, 2, 1.2)
 
+[node name="IgrejaValbrasa" parent="Construcoes" instance=ExtResource("57")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -34.5, 2, -12.2)
+
 [node name="LarDoAmanhecer" parent="Construcoes" instance=ExtResource("23")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -57, 2, -11)
 
-[node name="CasaResidencialNorte1" parent="Construcoes" instance=ExtResource("19")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -30.5, 2, -10.5)
-
-[node name="CasaResidencialNorte2" parent="Construcoes" instance=ExtResource("26")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -42.5, 2, -11)
-
 [node name="CasaResidencialSul1" parent="Construcoes" instance=ExtResource("19")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -28, 2, 11.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -27, 2, 12)
 
 [node name="CasaResidencialSul2" parent="Construcoes" instance=ExtResource("26")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -48, 2, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -48.5, 2, 12)
 
 [node name="CasaResidencialOeste" parent="Construcoes" instance=ExtResource("19")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -63.5, 2, 10.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -64, 2, 10.5)
+
+[node name="CasaResidencialNorteOeste" parent="Construcoes" instance=ExtResource("26")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -68.5, 2, -4.5)
 
 [node name="EstalagemViajantes" parent="Construcoes" instance=ExtResource("19")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18.5, 0, 31.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -19.5, 0, 31.5)
 
-[node name="PostoGuardaSulOeste" parent="Construcoes" instance=ExtResource("26")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14, 0, 44.5)
+[node name="PostoGuardaSulOeste" parent="Construcoes" instance=ExtResource("58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15.5, 0, 44.5)
 
-[node name="PostoGuardaSulLeste" parent="Construcoes" instance=ExtResource("26")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14, 0, 44.5)
+[node name="PostoGuardaSulLeste" parent="Construcoes" instance=ExtResource("58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15.5, 0, 44.5)
 
 [node name="SalaoAcademia" parent="Construcoes" instance=ExtResource("24")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 55.5, 0, 20)
@@ -2095,6 +2105,19 @@ falas_kael = PackedStringArray()
 [node name="Anel" type="MeshInstance3D" parent="AtividadesCidade/AtividadePocoDesejos"]
 mesh = SubResource("mesh_atividade_anel")
 
+[node name="AtividadeCapelaSol" type="Node3D" parent="AtividadesCidade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -34.5, 2.04, -4.6)
+script = ExtResource("5")
+id_atividade = "capela_sol"
+tipo_atividade = "capela_sol"
+texto_acao = "Contemplar a Capela do Sol de Valbrasa"
+raio_interacao = 2.8
+falas_dante = PackedStringArray()
+falas_kael = PackedStringArray()
+
+[node name="Anel" type="MeshInstance3D" parent="AtividadesCidade/AtividadeCapelaSol"]
+mesh = SubResource("mesh_atividade_anel")
+
 [node name="AtividadeTreinoEspada" type="Node3D" parent="AtividadesCidade"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 47.8, 0.04, 34.5)
 script = ExtResource("5")
@@ -2187,7 +2210,7 @@ falas_kael = PackedStringArray("Ordens da Guarnição: Recrutas da Academia pode
 mesh = SubResource("mesh_atividade_anel")
 
 [node name="BrinquedoJardimNorte" type="Node3D" parent="AtividadesCidade"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -36.5, 2.42, -13.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -44.2, 2.42, -13.5)
 script = ExtResource("5")
 id_atividade = "piao_jardim"
 tipo_atividade = "brinquedo_orfanato"
@@ -2221,7 +2244,7 @@ light_energy = 1.4
 omni_range = 3.2
 
 [node name="BrinquedoQuintalOeste" type="Node3D" parent="AtividadesCidade"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -70, 2.42, 6.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -70.5, 2.42, 6.5)
 script = ExtResource("5")
 id_atividade = "piao_oeste"
 tipo_atividade = "brinquedo_orfanato"
@@ -3417,7 +3440,7 @@ pixel_size = 0.0058
 billboard = 2
 modulate = Color(0.98, 0.92, 0.76, 1)
 outline_modulate = Color(0.08, 0.06, 0.04, 1)
-text = "← Bairro Residencial\n& Orfanato Lar do Amanhecer"
+text = "← Capela do Sol, Bairro\n& Orfanato Lar do Amanhecer"
 font_size = 38
 outline_size = 10
 
@@ -3442,7 +3465,7 @@ font_size = 38
 outline_size = 10
 
 [node name="CercaRes1" type="Sprite3D" parent="PropsEIluminacao"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -36.5, 2.72, -11.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -44.5, 2.72, -11.5)
 pixel_size = 0.0078
 shaded = true
 alpha_cut = 1
@@ -3450,7 +3473,7 @@ texture_filter = 0
 texture = ExtResource("47")
 
 [node name="CercaRes2" type="Sprite3D" parent="PropsEIluminacao"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -46.5, 2.72, -5.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -47.2, 2.72, -4.5)
 pixel_size = 0.0078
 shaded = true
 alpha_cut = 1
@@ -3526,7 +3549,7 @@ texture_filter = 0
 texture = ExtResource("38")
 
 [node name="CarvalhoRes3" type="Sprite3D" parent="NaturezaEDetalhes"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -36.5, 4.35, -6.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -44.8, 4.35, -6.5)
 pixel_size = 0.011
 billboard = 2
 shaded = true
@@ -3535,7 +3558,7 @@ texture_filter = 0
 texture = ExtResource("38")
 
 [node name="CarvalhoRes4" type="Sprite3D" parent="NaturezaEDetalhes"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -47, 4.45, -14.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -46.5, 4.45, -16)
 pixel_size = 0.0115
 billboard = 2
 shaded = true
@@ -4183,6 +4206,28 @@ texture = ExtResource("50")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("shape_npc")
 
+[node name="IrmaSolange" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -30.5, 2, -4.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Irmã Solange (Capela do Sol)"
+falas_padrao = PackedStringArray("Irmã Solange: Que a luz do sol proteja seus passos, Dante e Kael. A Capela está sempre aberta para quem busca paz longe do barulho da praça.", "Irmã Solange: Nossos avós viveram num Umbralis escuro e frio. Hoje agradecemos todos os dias pelo calor que sustenta Valbrasa — ainda que as rondas da Cidadela nos deixem inquietos.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/IrmaSolange"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+flip_h = true
+pixel_size = 0.0055
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("50")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/IrmaSolange"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
 [node name="CriancaEsconde" type="StaticBody3D" parent="NPCs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -51.5, 2, -4.5)
 collision_layer = 1
@@ -4227,7 +4272,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("shape_npc")
 
 [node name="VizinhaMarta" type="StaticBody3D" parent="NPCs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -33.5, 2, -5.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26.5, 2, -1.5)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
@@ -4560,7 +4605,7 @@ raio_interacao = 2.9
 mesh = SubResource("mesh_portal_anel")
 
 [node name="PortalLarDoAmanhecer" type="Node3D" parent="Portais"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -55, 2.04, -7.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -57, 2.04, -6.7)
 script = ExtResource("4")
 texto_acao = "Entrar no Orfanato Lar do Amanhecer"
 cena_destino = "res://cenas/interiores/lar_do_amanhecer_interior_3d.tscn"
@@ -4571,7 +4616,7 @@ raio_interacao = 2.5
 mesh = SubResource("mesh_portal_anel")
 
 [node name="PortalAcademia" type="Node3D" parent="Portais"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 55.5, 0.04, 24.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 55.5, 0.04, 24.5)
 script = ExtResource("4")
 texto_acao = "Entrar no Salão da Academia de Mercenários"
 cena_destino = "res://cenas/interiores/academia_interior_3d.tscn"
@@ -4587,10 +4632,10 @@ mesh = SubResource("mesh_portal_anel")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.05, 47.5)
 
 [node name="porta_lar" type="Marker3D" parent="MarcadoresSpawn"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -55, 2.05, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -57, 2.05, -4.8)
 
 [node name="porta_academia" type="Marker3D" parent="MarcadoresSpawn"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 55.5, 0.05, 26.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 55.5, 0.05, 26.5)
 
 [node name="LimitesMapa" type="Node3D" parent="."]
 

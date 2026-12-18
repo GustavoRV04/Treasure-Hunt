@@ -1,0 +1,246 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/forja_guarda/guarda_parede_pedra.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/forja_guarda/guarda_canto_pedra.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/forja_guarda/guarda_porta_dupla_ferro.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/forja_guarda/guarda_janela_grade_1.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/forja_guarda/guarda_estandarte_sol.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/forja_guarda/guarda_suporte_lancas.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/forja_guarda/guarda_telhado_ardosia.png" id="7"]
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra"]
+albedo_texture = ExtResource("1")
+roughness = 0.92
+uv1_scale = Vector3(0.38, 0.38, 0.38)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_canto"]
+albedo_texture = ExtResource("2")
+roughness = 0.93
+uv1_scale = Vector3(0.42, 0.42, 0.42)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_teto"]
+albedo_texture = ExtResource("7")
+roughness = 0.92
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_porta"]
+albedo_texture = ExtResource("3")
+roughness = 0.85
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_janela"]
+albedo_texture = ExtResource("4")
+roughness = 0.88
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_estandarte"]
+albedo_texture = ExtResource("5")
+roughness = 0.88
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_lancas"]
+albedo_texture = ExtResource("6")
+roughness = 0.88
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_lanterna"]
+albedo_color = Color(1, 0.78, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.62, 0.16, 1)
+emission_energy_multiplier = 2.8
+
+[sub_resource type="BoxMesh" id="mesh_corpo"]
+material = SubResource("mat_pedra")
+size = Vector3(8.6, 4.4, 5.8)
+
+[sub_resource type="BoxMesh" id="mesh_cornija"]
+material = SubResource("mat_canto")
+size = Vector3(9.0, 0.34, 6.2)
+
+[sub_resource type="BoxMesh" id="mesh_piso_topo"]
+material = SubResource("mat_teto")
+size = Vector3(8.2, 0.16, 5.4)
+
+[sub_resource type="BoxMesh" id="mesh_ameia"]
+material = SubResource("mat_pedra")
+size = Vector3(0.88, 0.72, 0.56)
+
+[sub_resource type="BoxMesh" id="mesh_ameia_lat"]
+material = SubResource("mat_pedra")
+size = Vector3(0.56, 0.72, 0.88)
+
+[sub_resource type="BoxMesh" id="mesh_pilastra"]
+material = SubResource("mat_canto")
+size = Vector3(0.7, 4.45, 0.7)
+
+[sub_resource type="BoxMesh" id="mesh_porta"]
+material = SubResource("mat_porta")
+size = Vector3(2.2, 2.35, 0.16)
+
+[sub_resource type="BoxMesh" id="mesh_janela"]
+material = SubResource("mat_janela")
+size = Vector3(1.25, 1.25, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_estandarte"]
+material = SubResource("mat_estandarte")
+size = Vector3(1.35, 1.95, 0.1)
+
+[sub_resource type="BoxMesh" id="mesh_lancas"]
+material = SubResource("mat_lancas")
+size = Vector3(1.75, 1.85, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh_lanterna"]
+material = SubResource("mat_lanterna")
+size = Vector3(0.24, 0.38, 0.24)
+
+[sub_resource type="BoxShape3D" id="shape_posto"]
+size = Vector3(8.8, 5.2, 6.0)
+
+[node name="PostoGuarda3D" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Colisao" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("shape_posto")
+
+[node name="CorpoForte" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_corpo")
+
+[node name="Cornija" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+mesh = SubResource("mesh_cornija")
+
+[node name="TetoPlano" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.52, 0)
+mesh = SubResource("mesh_piso_topo")
+
+[node name="CantoSO" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 2.2, 2.7)
+mesh = SubResource("mesh_pilastra")
+
+[node name="CantoSE" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 2.2, 2.7)
+mesh = SubResource("mesh_pilastra")
+
+[node name="CantoNO" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 2.2, -2.7)
+mesh = SubResource("mesh_pilastra")
+
+[node name="CantoNE" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 2.2, -2.7)
+mesh = SubResource("mesh_pilastra")
+
+
+[node name="AmeiaFrente1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.60, 4.88, 2.65)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaFundo1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.60, 4.88, -2.65)
+mesh = SubResource("mesh_ameia")
+[node name="AmeiaFrente2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 4.88, 2.65)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaFundo2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 4.88, -2.65)
+mesh = SubResource("mesh_ameia")
+[node name="AmeiaFrente3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 4.88, 2.65)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaFundo3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 4.88, -2.65)
+mesh = SubResource("mesh_ameia")
+[node name="AmeiaFrente4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 4.88, 2.65)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaFundo4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 4.88, -2.65)
+mesh = SubResource("mesh_ameia")
+[node name="AmeiaFrente5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 4.88, 2.65)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaFundo5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 4.88, -2.65)
+mesh = SubResource("mesh_ameia")
+[node name="AmeiaFrente6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.60, 4.88, 2.65)
+mesh = SubResource("mesh_ameia")
+
+[node name="AmeiaFundo6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.60, 4.88, -2.65)
+mesh = SubResource("mesh_ameia")
+[node name="AmeiaOeste1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 4.88, -1.40)
+mesh = SubResource("mesh_ameia_lat")
+
+[node name="AmeiaLeste1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 4.88, -1.40)
+mesh = SubResource("mesh_ameia_lat")
+[node name="AmeiaOeste2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 4.88, 0.00)
+mesh = SubResource("mesh_ameia_lat")
+
+[node name="AmeiaLeste2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 4.88, 0.00)
+mesh = SubResource("mesh_ameia_lat")
+[node name="AmeiaOeste3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 4.88, 1.40)
+mesh = SubResource("mesh_ameia_lat")
+
+[node name="AmeiaLeste3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 4.88, 1.40)
+mesh = SubResource("mesh_ameia_lat")
+
+[node name="PortaFerro" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.18, 2.94)
+mesh = SubResource("mesh_porta")
+
+[node name="JanelaSuperior" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 3.2, 2.94)
+mesh = SubResource("mesh_janela")
+
+[node name="JanelaOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 3.0, 2.94)
+mesh = SubResource("mesh_janela")
+
+[node name="EstandarteEsq" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.15, 2.96)
+mesh = SubResource("mesh_estandarte")
+
+[node name="EstandarteDir" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 3.15, 2.96)
+mesh = SubResource("mesh_estandarte")
+
+[node name="SuporteLancas" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1.0, 2.96)
+mesh = SubResource("mesh_lancas")
+
+[node name="LanternaEsq" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.85, 3.04)
+mesh = SubResource("mesh_lanterna")
+
+[node name="LanternaDir" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.85, 3.04)
+mesh = SubResource("mesh_lanterna")
+
+[node name="LuzPosto" type="OmniLight3D" parent="." groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 2.2, 4.1)
+light_color = Color(1, 0.65, 0.24, 1)
+light_energy = 2.4
+omni_range = 9.5

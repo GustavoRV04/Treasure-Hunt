@@ -361,6 +361,19 @@ func _executar_atividade(atv: Node3D) -> void:
 			{"nome": "Instrutor da Academia", "texto": "Ei! Se tocou o sino, é porque quer treinar! Escolha a arena de espadas ou a linha de arco!"}
 		])
 		return
+	elif tipo == "capela_sol":
+		_mostrar_banner("Um toque suave do sino da Capela do Sol ecoa sobre Valbrasa...", 3.8)
+		if _lider == _dante:
+			_iniciar_falas([
+				{"nome": "Dante", "texto": "O vitral do Sol brilha mais forte aqui do que em qualquer outro lugar da cidade..."},
+				{"nome": "Kael", "texto": "As preces agradecem pelo sol ter voltado a Umbralis. Só queria saber por que quase ninguém comenta como isso aconteceu."}
+			])
+		else:
+			_iniciar_falas([
+				{"nome": "Kael", "texto": "Dizem que a Capela foi erguida logo depois da grande guerra, quando o sol voltou a nascer forte sobre Valbrasa."},
+				{"nome": "Dante", "texto": "Vamos respeitar o silêncio daqui, Kael. A Irmã Solange está observando."}
+			])
+		return
 
 	if atv.has_method("obter_falas"):
 		var falas: Array = atv.obter_falas(_lider.nome_personagem)
@@ -581,8 +594,10 @@ func _atualizar_distrito() -> void:
 	elif pos.z >= 21.5:
 		novo_titulo = "Valbrasa — Portão Sul e Avenida dos Viajantes"
 	elif pos.x <= -22.5:
-		if pos.x <= -45.0 and pos.z <= 2.0:
+		if pos.x <= -46.5 and pos.z <= 2.5:
 			novo_titulo = "Valbrasa — Orfanato Lar do Amanhecer"
+		elif pos.x >= -44.5 and pos.x <= -24.5 and pos.z <= 2.5:
+			novo_titulo = "Valbrasa — Capela do Sol"
 		else:
 			novo_titulo = "Valbrasa — Bairro Residencial"
 	if novo_titulo != nome_area:
