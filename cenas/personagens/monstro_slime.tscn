@@ -1,12 +1,126 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=20 format=3]
+
 [ext_resource type="Script" path="res://scripts/sistemas/monstro.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_01.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_02.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_03.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_04.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_05.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_06.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_07.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_08.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_09.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_10.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_11.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_12.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_13.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_14.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_15.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pixel_fantasy_monsters/slime/frame_16.png" id="17"]
+
+[sub_resource type="SpriteFrames" id="frames_slime"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 7.5
+}]
+
+[sub_resource type="CapsuleShape3D" id="shape_slime"]
+radius = 0.42
+height = 0.92
+
 [node name="MonstroSlime" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
 script = ExtResource("1")
-nome_monstro = "slime"
-vida = 55
+nome_monstro = "Slime"
+vida_maxima = 50
 dano = 6
-velocidade = 1.6
+velocidade = 2.0
+alcance = 1.35
+recarga_ataque = 1.1
+
 [node name="Sprite" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+pixel_size = 0.024
 billboard = 1
-pixel_size = 0.01
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("frames_slime")
+animation = &"idle"
+autoplay = "idle"
+
 [node name="Colisao" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+shape = SubResource("shape_slime")
+
+[node name="Rotulo" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+billboard = 1
+pixel_size = 0.008
+modulate = Color(1, 0.9, 0.85, 1)
+outline_modulate = Color(0, 0, 0, 1)
+text = "Slime
+50"
+font_size = 64
+outline_size = 14

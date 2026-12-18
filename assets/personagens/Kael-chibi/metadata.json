@@ -1,0 +1,49 @@
+{
+  "group_id": "0397b49d-5f8a-449c-b309-be1db33b979e",
+  "states": [
+    {
+      "character": {
+        "id": "9a1cf496-db91-447a-af4c-8dc98aa2c5bb",
+        "name": "Young adult male twin brother, about 19 years old, tall slender proportions, realistic RPG proportions, long legs, not chibi, medieval fantasy pixel art RPG character, low top-down view, full body idle pose facing south, brave and impulsive archer, confident slight smirk, determined expression, dark messy windswept hair with a large ash-gray streak covering about one third of the front hair, clearly visible, one bright red eye and one brown eye, heterochromia clearly visible, light freckles, short green cloak with gold trim over simple earthy brown mercenary trainee clothes, wrapped forearms, leather belt and pouches, worn brown boots, standing upright holding a long wooden bow at his side, limited color palette, clean readable silhouette, detailed HD-2D pixel art, transparent background.",
+        "prompt": "Young adult male twin brother, about 19 years old, medieval fantasy pixel art RPG character, low top-down view, full body idle pose facing south, impulsive and brave archer, big cheerful confident grin, energetic and playful expression, dark messy windswept hair with a large ash-gray streak covering about one third of the front hair, clearly visible, one bright red eye and one brown eye, heterochromia clearly visible, light freckles, short green cloak with gold trim over simple earthy mercenary trainee clothes, wrapped forearms, leather belt and pouches, worn brown boots, holding a long wooden bow, open energetic silhouette, limited color palette, clean readable silhouette, detailed HD-2D pixel art, transparent background.",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-15T21:59:20.712115+00:00"
+      },
+      "folder": "Young_adult_male_twin_brother_about_19_years_old_t",
+      "frames": {
+        "rotations": {
+          "south": "Young_adult_male_twin_brother_about_19_years_old_t/rotations/south.png",
+          "south-east": "Young_adult_male_twin_brother_about_19_years_old_t/rotations/south-east.png",
+          "east": "Young_adult_male_twin_brother_about_19_years_old_t/rotations/east.png",
+          "north-east": "Young_adult_male_twin_brother_about_19_years_old_t/rotations/north-east.png",
+          "north": "Young_adult_male_twin_brother_about_19_years_old_t/rotations/north.png",
+          "north-west": "Young_adult_male_twin_brother_about_19_years_old_t/rotations/north-west.png",
+          "west": "Young_adult_male_twin_brother_about_19_years_old_t/rotations/west.png",
+          "south-west": "Young_adult_male_twin_brother_about_19_years_old_t/rotations/south-west.png"
+        },
+        "animations": {
+          "Running": {
+            "south": [
+              "Young_adult_male_twin_brother_about_19_years_old_t/animations/Running/south/frame_000.png",
+              "Young_adult_male_twin_brother_about_19_years_old_t/animations/Running/south/frame_001.png",
+              "Young_adult_male_twin_brother_about_19_years_old_t/animations/Running/south/frame_002.png",
+              "Young_adult_male_twin_brother_about_19_years_old_t/animations/Running/south/frame_003.png",
+              "Young_adult_male_twin_brother_about_19_years_old_t/animations/Running/south/frame_004.png",
+              "Young_adult_male_twin_brother_about_19_years_old_t/animations/Running/south/frame_005.png",
+              "Young_adult_male_twin_brother_about_19_years_old_t/animations/Running/south/frame_006.png",
+              "Young_adult_male_twin_brother_about_19_years_old_t/animations/Running/south/frame_007.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-18T02:30:51.421419"
+}

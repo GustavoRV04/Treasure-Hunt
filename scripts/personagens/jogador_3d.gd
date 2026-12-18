@@ -1,26 +1,25 @@
 extends CharacterBody3D
-## Irmão jogável em 3D/HD-2D com Sprite3D, colisão real e combate.
-## Para trocar pelo sprite definitivo com ciclos de animação, substitua
-## Visual/Sprite mantendo Colisao e este script. Os pontos de animação
-## estão marcados com "ANIMAÇÃO" abaixo.
+## Irmão jogável em 3D/HD-2D com AnimatedSprite3D direcional (ou Sprite3D),
+## colisão real e suporte a modo exploração e combate.
 ##
-## Controles do líder: WASD ou setas andam, Espaço ou J ataca,
-## Shift ou K esquiva. Tab (no controlador da cena) troca o líder.
+## Controles do líder: WASD ou setas andam, Shift corre (exploração) ou esquiva
+## (combate), Espaço ou J ataca (combate). Tab troca o líder.
 
 signal disparar_flecha(origem: Vector3, direcao: Vector3, dano: int)
 signal caiu(nome: String)
 
 @export var nome_personagem: String = "Dante"
 @export var eh_arqueiro: bool = false
+@export var modo_exploracao: bool = false
 @export var velocidade: float = 4.4
 @export var vida_maxima: int = 100
 @export var dano: int = 14
 @export var alcance_espada: float = 2.0
-@export var recarga_ataque: float = 0.42
+@export var recarga_ataque: float = 0.45
 
 var vida: int
 var controlado: bool = false
-var direcao_olhar: Vector3 = Vector3(0.0, 0.0, -1.0)
+var direcao_olhar: Vector3 = Vector3(0.0, 0.0, 1.0)
 var posicao_alvo_companheiro: Vector3 = Vector3.ZERO
 var deve_seguir: bool = false
 
@@ -33,9 +32,12 @@ var _empurrao: Vector3 = Vector3.ZERO
 var _flash: float = 0.0
 var _arma_tempo: float = 0.0
 var _passo_tempo: float = 0.0
+var _movendo: bool = false
+var _correndo: bool = false
 var _sprite_y_base: float = 0.86
 
 @onready var _visual: Node3D = $Visual
+@onready var _anim: AnimatedSprite3D = get_node_or_null("Visual/Animacao") as AnimatedSprite3D
 @onready var _sprite: Sprite3D = get_node_or_null("Visual/Sprite") as Sprite3D
 @onready var _arma_pivo: Node3D = get_node_or_null("Visual/ArmaPivo") as Node3D
 @onready var _arma: Node3D = get_node_or_null("Visual/ArmaPivo/Arma") as Node3D
@@ -45,13 +47,14 @@ var _sprite_y_base: float = 0.86
 
 func _ready() -> void:
 	vida = vida_maxima
+	floor_snap_length = 0.28
 	add_to_group("irmaos")
 	if _sprite != null:
 		_sprite_y_base = _sprite.position.y
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not controlado:
+	if not controlado or modo_exploracao:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var tecla := (event as InputEventKey).keycode
@@ -69,14 +72,20 @@ func _physics_process(delta: float) -> void:
 	_arma_tempo = maxf(_arma_tempo - delta, 0.0)
 
 	var movimento := Vector3.ZERO
+	_correndo = false
 	if _esquiva_tempo > 0.0:
 		_esquiva_tempo -= delta
 		movimento = _esquiva_direcao * velocidade * 2.6
+		_correndo = true
 	elif controlado:
 		var entrada := _ler_entrada()
 		if entrada != Vector3.ZERO:
 			direcao_olhar = entrada
-			movimento = entrada * velocidade
+			var vel_atual := velocidade
+			if modo_exploracao and Input.is_key_pressed(KEY_SHIFT):
+				vel_atual *= 1.55
+				_correndo = true
+			movimento = entrada * vel_atual
 	elif deve_seguir:
 		var diferenca := posicao_alvo_companheiro - global_position
 		diferenca.y = 0.0
@@ -95,15 +104,16 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= 22.0 * delta
 	move_and_slide()
 
-	if movimento.length_squared() > 0.05:
-		_passo_tempo += delta * 11.0
+	_movendo = movimento.length_squared() > 0.05
+	if _movendo:
+		_passo_tempo += delta * (14.0 if _correndo else 11.0)
 	else:
 		_passo_tempo = 0.0
 
 	var angulo_alvo := atan2(-direcao_olhar.x, -direcao_olhar.z)
 	if _arma_pivo != null:
 		_arma_pivo.rotation.y = lerp_angle(_arma_pivo.rotation.y, angulo_alvo, minf(delta * 14.0, 1.0))
-	elif _visual != null and _sprite == null:
+	elif _visual != null and _sprite == null and _anim == null:
 		_visual.rotation.y = lerp_angle(_visual.rotation.y, angulo_alvo, minf(delta * 14.0, 1.0))
 
 	_atualizar_visual()
@@ -128,8 +138,7 @@ func atacar() -> void:
 	if _recarga > 0.0 or _esquiva_tempo > 0.0:
 		return
 	_recarga = recarga_ataque
-	_arma_tempo = 0.24
-	# ANIMAÇÃO: tocar aqui o golpe de espada (Dante) ou o tiro de arco (Kael).
+	_arma_tempo = 0.45 if _anim != null else 0.24
 	if eh_arqueiro:
 		var direcao := direcao_olhar
 		var alvo := _inimigo_mais_proximo(14.0)
@@ -149,6 +158,8 @@ func atacar() -> void:
 				direcao_olhar = para_alvo.normalized()
 			if alvo.has_method("receber_dano"):
 				alvo.receber_dano(dano, global_position)
+	if _anim != null:
+		_tocar_animacao_direcional("attack", true)
 
 
 func esquivar() -> void:
@@ -160,7 +171,6 @@ func esquivar() -> void:
 	_esquiva_tempo = 0.22
 	_esquiva_recarga = 0.55
 	_invulneravel = maxf(_invulneravel, 0.32)
-	# ANIMAÇÃO: tocar aqui a esquiva/rolamento.
 
 
 func receber_dano(valor: int, origem: Vector3) -> void:
@@ -173,7 +183,6 @@ func receber_dano(valor: int, origem: Vector3) -> void:
 	afastar.y = 0.0
 	if afastar != Vector3.ZERO:
 		_empurrao = afastar.normalized() * 5.0
-	# ANIMAÇÃO: tocar aqui o "hurt".
 	if vida <= 0:
 		caiu.emit(nome_personagem)
 
@@ -206,6 +215,26 @@ func _inimigo_mais_proximo(alcance: float) -> Node3D:
 	return melhor
 
 
+func _direcao_cardeal() -> Dictionary:
+	if absf(direcao_olhar.x) >= absf(direcao_olhar.z):
+		return {"sufixo": "east", "flip_h": direcao_olhar.x < 0.0}
+	elif direcao_olhar.z < 0.0:
+		return {"sufixo": "north", "flip_h": false}
+	return {"sufixo": "south", "flip_h": false}
+
+
+func _tocar_animacao_direcional(prefixo: String, reiniciar: bool = false) -> void:
+	if _anim == null or _anim.sprite_frames == null:
+		return
+	var dir := _direcao_cardeal()
+	_anim.flip_h = dir["flip_h"]
+	var nome := "%s_%s" % [prefixo, dir["sufixo"]]
+	if not _anim.sprite_frames.has_animation(nome):
+		return
+	if reiniciar or _anim.animation != nome or not _anim.is_playing():
+		_anim.play(nome)
+
+
 func _atualizar_visual() -> void:
 	if _indicador_lider != null:
 		_indicador_lider.visible = controlado
@@ -219,7 +248,25 @@ func _atualizar_visual() -> void:
 			_arma.visible = false
 			_arma.rotation.x = 0.0
 
-	if _sprite != null:
+	if _anim != null:
+		if _arma_tempo > 0.0:
+			_anim.speed_scale = 1.0
+			_tocar_animacao_direcional("attack")
+		elif _movendo:
+			_anim.speed_scale = 1.3 if _correndo else 1.0
+			_tocar_animacao_direcional("run")
+		else:
+			_anim.speed_scale = 1.0
+			_tocar_animacao_direcional("idle")
+		if _flash > 0.0:
+			_anim.modulate = Color(1.0, 0.3, 0.25)
+		elif _esquiva_tempo > 0.0:
+			_anim.modulate = Color(0.75, 0.9, 1.0, 0.8)
+		elif controlado:
+			_anim.modulate = Color(1.0, 1.0, 1.0)
+		else:
+			_anim.modulate = Color(0.84, 0.86, 0.9)
+	elif _sprite != null:
 		if absf(direcao_olhar.x) > 0.08:
 			_sprite.flip_h = direcao_olhar.x < 0.0
 		var salto := absf(sin(_passo_tempo)) * 0.06 if _passo_tempo > 0.0 else 0.0

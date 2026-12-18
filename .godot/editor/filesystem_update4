@@ -1,4 +1,9 @@
-res://cenas/personagens/dante_3d.tscn
 res://cenas/personagens/kael_3d.tscn
-res://cenas/personagens/monstro_lobo.tscn
+res://assets/blocos_3d/mesh_library.tres
+res://cenas/cidades/combate_treino_3d.tscn
+res://cenas/cidades/valbrasa_3d.tscn
+res://cenas/construcoes/mansao_orsino_3d.tscn
+res://assets/personagens/kael/kael_frames.tres
+res://scripts/sistemas/combate_treino_3d.gd
+res://scripts/sistemas/exploracao_3d.gd
 res://scripts/personagens/jogador_3d.gd

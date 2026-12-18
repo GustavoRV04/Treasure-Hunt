@@ -5,15 +5,25 @@ extends Node3D
 ## Regra do capítulo 1: combate apenas contra animais/monstros.
 
 const FlechaScript := preload("res://scripts/sistemas/flecha.gd")
-const LoboScene := preload("res://cenas/personagens/monstro_lobo.tscn")
+const MONSTROS_CAP1 := [
+	preload("res://cenas/personagens/monstro_lobo.tscn"),
+	preload("res://cenas/personagens/monstro_aranha.tscn"),
+	preload("res://cenas/personagens/monstro_slime.tscn"),
+	preload("res://cenas/personagens/monstro_morcego.tscn"),
+	preload("res://cenas/personagens/monstro_cogumelo.tscn"),
+]
 
 var _lider: CharacterBody3D
 var _companheiro: CharacterBody3D
 var _derrotados: int = 0
+var _indice_monstro: int = 0
 var _mensagem: String = ""
 var _mensagem_tempo: float = 0.0
-var _posicao_monstro := Vector3(4.5, 0.1, -3.0)
+var _posicao_monstro := Vector3(5.5, 0.1, -2.5)
 var _posicoes_iniciais := {}
+var _luzes_fogo: Array[Dictionary] = []
+var _portal_proximo: Node3D = null
+var _trocando_cena: bool = false
 
 @onready var _dante: CharacterBody3D = $Dante
 @onready var _kael: CharacterBody3D = $Kael
@@ -22,6 +32,7 @@ var _posicoes_iniciais := {}
 @onready var _retrato = $HUD/RetratoAtivo
 @onready var _nome_ativo: Label = $HUD/NomeAtivo
 @onready var _bordas = $HUD/BordasVermelhas
+@onready var _aviso_interacao: Label = get_node_or_null("HUD/AvisoInteracao") as Label
 
 
 func _ready() -> void:
@@ -37,10 +48,15 @@ func _ready() -> void:
 	if monstro != null:
 		_posicao_monstro = monstro.global_position
 		monstro.morreu.connect(_ao_monstro_morrer)
-	_mostrar_mensagem("Treino de combate: derrote o lobo. Ele renasce para testar de novo.")
+	_registrar_luzes_fogo()
+	if _aviso_interacao != null:
+		_aviso_interacao.visible = false
+	_mostrar_mensagem("Acampamento Abandonado: enfrente os 5 monstros do Cap. 1 (teclas 1-5 trocam).")
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _trocando_cena:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var tecla := (event as InputEventKey).keycode
 		if tecla == KEY_TAB:
@@ -48,6 +64,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		elif tecla == KEY_R:
 			_reiniciar()
+		elif (tecla == KEY_E or tecla == KEY_ENTER or tecla == KEY_KP_ENTER) and _portal_proximo != null:
+			_ativar_portal(_portal_proximo)
+			get_viewport().set_input_as_handled()
+		elif tecla == KEY_ESCAPE:
+			_trocando_cena = true
+			EstadoMundo.spawn_destino = "portao_sul"
+			EstadoMundo.lider_ativo = _lider.nome_personagem
+			get_tree().change_scene_to_file("res://cenas/cidades/valbrasa_3d.tscn")
+		elif tecla >= KEY_1 and tecla <= KEY_5:
+			_trocar_monstro_treino(tecla - KEY_1)
 
 
 func _process(delta: float) -> void:
@@ -61,11 +87,70 @@ func _process(delta: float) -> void:
 	_companheiro.posicao_alvo_companheiro = (
 		_lider.global_position + lado * sinal * 1.15 - olhar * 0.35
 	)
-	# Câmera alta de combate acompanhando o líder com suavidade.
-	var alvo_camera := _lider.global_position + Vector3(0.0, 13.0, 9.5)
+	_atualizar_portal_proximo()
+	_animar_luzes_fogo()
+	# Câmera alta de combate acompanhando o líder com suavidade dentro da clareira.
+	var fx := clampf(_lider.global_position.x, -8.5, 8.5)
+	var fz := clampf(_lider.global_position.z, -7.5, 7.5)
+	var foco := Vector3(fx, _lider.global_position.y + 0.7, fz)
+	var alvo_camera := Vector3(fx, _lider.global_position.y, fz) + Vector3(0.0, 12.0, 10.6)
 	_camera.global_position = _camera.global_position.lerp(alvo_camera, minf(delta * 5.0, 1.0))
-	_camera.look_at(_lider.global_position + Vector3(0.0, 0.6, 0.0), Vector3.UP)
+	_camera.look_at(foco, Vector3.UP)
 	_atualizar_hud()
+
+
+func _atualizar_portal_proximo() -> void:
+	var melhor: Node3D = null
+	var melhor_dist := INF
+	for no in get_tree().get_nodes_in_group("portais_cena"):
+		var portal := no as Node3D
+		if portal == null:
+			continue
+		var raio: float = float(portal.get("raio_interacao"))
+		var d := _lider.global_position.distance_to(portal.global_position)
+		if d <= raio and d < melhor_dist:
+			melhor = portal
+			melhor_dist = d
+	_portal_proximo = melhor
+	if _aviso_interacao != null:
+		if _portal_proximo != null:
+			_aviso_interacao.text = "[E] %s" % String(_portal_proximo.get("texto_acao"))
+			_aviso_interacao.visible = true
+		else:
+			_aviso_interacao.visible = false
+
+
+func _ativar_portal(portal: Node3D) -> void:
+	var destino := String(portal.get("cena_destino"))
+	if destino == "":
+		return
+	_trocando_cena = true
+	EstadoMundo.spawn_destino = String(portal.get("spawn_destino"))
+	EstadoMundo.lider_ativo = _lider.nome_personagem
+	get_tree().change_scene_to_file(destino)
+
+
+func _registrar_luzes_fogo() -> void:
+	var idx := 0
+	for no in get_tree().get_nodes_in_group("luz_fogo"):
+		var luz := no as OmniLight3D
+		if luz != null:
+			_luzes_fogo.append({
+				"luz": luz,
+				"energia": luz.light_energy,
+				"fase": float(idx) * 1.9
+			})
+			idx += 1
+
+
+func _animar_luzes_fogo() -> void:
+	if _luzes_fogo.is_empty():
+		return
+	var t := Time.get_ticks_msec() * 0.005
+	for item in _luzes_fogo:
+		var luz: OmniLight3D = item["luz"]
+		if is_instance_valid(luz):
+			luz.light_energy = float(item["energia"]) * (0.91 + 0.09 * sin(t + float(item["fase"])) + 0.05 * sin(t * 2.4 + float(item["fase"])))
 
 
 func _trocar_lider() -> void:
@@ -111,16 +196,29 @@ func _criar_flecha(origem: Vector3, direcao: Vector3, dano: int) -> void:
 
 func _ao_monstro_morrer() -> void:
 	_derrotados += 1
-	_mostrar_mensagem("Lobo derrotado (%d). Outro já vem aí..." % _derrotados)
-	await get_tree().create_timer(2.0).timeout
+	_indice_monstro = (_indice_monstro + 1) % MONSTROS_CAP1.size()
+	_mostrar_mensagem("Monstro derrotado (%d). Próximo adversário chegando..." % _derrotados)
+	await get_tree().create_timer(1.8).timeout
 	if get_tree().get_nodes_in_group("inimigos").size() > 0:
 		return
-	_instanciar_lobo()
+	_instanciar_monstro(_indice_monstro)
 
 
-func _instanciar_lobo() -> void:
-	var novo := LoboScene.instantiate()
-	novo.name = "LoboInimigo"
+func _trocar_monstro_treino(indice: int) -> void:
+	_indice_monstro = clampi(indice, 0, MONSTROS_CAP1.size() - 1)
+	for no in get_tree().get_nodes_in_group("inimigos"):
+		no.queue_free()
+	await get_tree().process_frame
+	_instanciar_monstro(_indice_monstro)
+	var atual := get_tree().get_first_node_in_group("inimigos")
+	if atual != null:
+		_mostrar_mensagem("Adversário de treino: %s" % atual.nome_monstro)
+
+
+func _instanciar_monstro(indice: int) -> void:
+	var cena: PackedScene = MONSTROS_CAP1[indice % MONSTROS_CAP1.size()]
+	var novo := cena.instantiate()
+	novo.name = "MonstroInimigo"
 	add_child(novo)
 	novo.global_position = _posicao_monstro
 	novo.morreu.connect(_ao_monstro_morrer)
@@ -142,10 +240,10 @@ func _reiniciar_posicoes() -> void:
 		irmao.restaurar(_posicoes_iniciais[irmao])
 	for no in get_tree().get_nodes_in_group("inimigos"):
 		no.queue_free()
-	# Renasce um lobo limpo no próximo quadro.
+	# Renasce um monstro limpo no próximo quadro.
 	await get_tree().process_frame
 	if get_tree().get_nodes_in_group("inimigos").is_empty():
-		_instanciar_lobo()
+		_instanciar_monstro(_indice_monstro)
 
 
 func _mostrar_mensagem(texto: String) -> void:
@@ -166,7 +264,7 @@ func _atualizar_hud() -> void:
 	var material := _bordas.material as ShaderMaterial
 	if material != null:
 		material.set_shader_parameter("intensidade", intensidade)
-	var texto := "Lobos derrotados: %d" % _derrotados
+	var texto := "Monstros derrotados: %d  |  1-5: trocar monstro  |  Esc: voltar a Valbrasa" % _derrotados
 	if _mensagem_tempo > 0.0:
 		texto += "\n" + _mensagem
 	_rotulo_estado.text = texto

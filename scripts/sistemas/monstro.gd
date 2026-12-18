@@ -10,9 +10,11 @@ signal morreu
 @export var velocidade: float = 2.6
 @export var alcance: float = 1.55
 @export var recarga_ataque: float = 1.05
+@export var raio_deteccao: float = 0.0
 
 var vida: int
 var alvo: Node3D
+var _alerta: bool = false
 var _recarga: float = 0.0
 var _empurrao: Vector3 = Vector3.ZERO
 var _flash: float = 0.0
@@ -49,6 +51,15 @@ func _physics_process(delta: float) -> void:
 		var diferenca := perseguido.global_position - global_position
 		diferenca.y = 0.0
 		var distancia := diferenca.length()
+		if raio_deteccao > 0.0 and not _alerta:
+			if distancia <= raio_deteccao:
+				_alerta = true
+			else:
+				perseguido = null
+	if perseguido != null:
+		var diferenca := perseguido.global_position - global_position
+		diferenca.y = 0.0
+		var distancia := diferenca.length()
 		if distancia > 0.01:
 			var direcao := diferenca.normalized()
 			if _sprite != null and absf(direcao.x) > 0.05:
@@ -80,6 +91,7 @@ func _physics_process(delta: float) -> void:
 func receber_dano(valor: int, origem: Vector3 = Vector3.ZERO) -> void:
 	if _morto:
 		return
+	_alerta = true
 	vida -= valor
 	_flash = 0.16
 	if origem != Vector3.ZERO:

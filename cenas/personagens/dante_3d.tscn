@@ -1,20 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://dkkacnhd36127"]
 
-[ext_resource type="Script" path="res://scripts/personagens/jogador_3d.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/recruta.png" id="2"]
+[ext_resource type="Script" uid="uid://bcnitewbua1u8" path="res://scripts/personagens/jogador_3d.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/personagens/dante/dante_frames.tres" id="2"]
 
 [sub_resource type="CapsuleShape3D" id="corpo_shape"]
 radius = 0.34
 height = 1.5
-
-[sub_resource type="StandardMaterial3D" id="mat_aco"]
-albedo_color = Color(0.82, 0.85, 0.9, 1)
-metallic = 0.65
-roughness = 0.3
-
-[sub_resource type="BoxMesh" id="espada_mesh"]
-material = SubResource("mat_aco")
-size = Vector3(0.07, 0.07, 0.95)
 
 [sub_resource type="StandardMaterial3D" id="mat_indicador_dante"]
 transparency = 1
@@ -27,50 +18,35 @@ top_radius = 0.48
 bottom_radius = 0.48
 height = 0.02
 
-[node name="Dante" type="CharacterBody3D"]
+[node name="Dante" type="CharacterBody3D" unique_id=1514040278]
 collision_layer = 2
-collision_mask = 1
 script = ExtResource("1")
-nome_personagem = "Dante"
-dano = 14
-alcance_espada = 2.0
-recarga_ataque = 0.42
 
-[node name="Colisao" type="CollisionShape3D" parent="."]
+[node name="Colisao" type="CollisionShape3D" parent="." unique_id=1519059686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 shape = SubResource("corpo_shape")
 
-[node name="IndicadorLider" type="MeshInstance3D" parent="."]
+[node name="IndicadorLider" type="MeshInstance3D" parent="." unique_id=2142245298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 mesh = SubResource("indicador_mesh")
 
-[node name="Visual" type="Node3D" parent="."]
+[node name="Visual" type="Node3D" parent="." unique_id=1020832175]
 
-[node name="Sprite" type="Sprite3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
-pixel_size = 0.0055
+[node name="Animacao" type="AnimatedSprite3D" parent="Visual" unique_id=491506606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+pixel_size = 0.027
 billboard = 1
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("2")
+sprite_frames = ExtResource("2")
+animation = &"idle_south"
+autoplay = "idle_south"
 
-[node name="ArmaPivo" type="Node3D" parent="Visual"]
-
-[node name="Arma" type="Node3D" parent="Visual/ArmaPivo"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.95, -0.15)
-visible = false
-
-[node name="Lamina" type="MeshInstance3D" parent="Visual/ArmaPivo/Arma"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
-mesh = SubResource("espada_mesh")
-
-[node name="Rotulo" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
-billboard = 1
+[node name="Rotulo" type="Label3D" parent="." unique_id=1448076361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 pixel_size = 0.008
-modulate = Color(1, 1, 1, 1)
-outline_modulate = Color(0, 0, 0, 1)
+billboard = 1
 text = "Dante"
 font_size = 64
 outline_size = 14

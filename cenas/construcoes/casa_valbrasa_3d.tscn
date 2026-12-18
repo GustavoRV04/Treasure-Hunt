@@ -1,0 +1,188 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/pedra_parede.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/enxaimel_x.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/enxaimel_vertical.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/telhado_ardosia.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/madeira_viga.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/porta_medieval.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/janela_iluminada.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/pedra_escura.png" id="8"]
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra"]
+albedo_texture = ExtResource("1")
+roughness = 0.92
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_enxaimel_x"]
+albedo_color = Color(0.88, 0.84, 0.76, 1)
+albedo_texture = ExtResource("2")
+roughness = 0.9
+uv1_scale = Vector3(0.42, 0.44, 0.42)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_enxaimel_v"]
+albedo_color = Color(0.88, 0.84, 0.76, 1)
+albedo_texture = ExtResource("3")
+roughness = 0.9
+uv1_scale = Vector3(0.42, 0.44, 0.42)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_telhado"]
+albedo_texture = ExtResource("4")
+roughness = 0.88
+uv1_scale = Vector3(0.55, 0.55, 0.55)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_viga"]
+albedo_texture = ExtResource("5")
+roughness = 0.9
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_porta"]
+albedo_texture = ExtResource("6")
+roughness = 0.88
+texture_filter = 0
+
+uv1_scale = Vector3(3, 2, 1)
+[sub_resource type="StandardMaterial3D" id="mat_janela"]
+albedo_texture = ExtResource("7")
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.65, 0.22, 1)
+emission_energy_multiplier = 0.72
+emission_texture = ExtResource("7")
+texture_filter = 0
+
+uv1_scale = Vector3(3, 2, 1)
+[sub_resource type="StandardMaterial3D" id="mat_chamine"]
+albedo_texture = ExtResource("8")
+roughness = 0.95
+uv1_scale = Vector3(0.55, 0.55, 0.55)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="mesh_terreo"]
+material = SubResource("mat_pedra")
+size = Vector3(5.2, 2.4, 4.4)
+
+[sub_resource type="BoxMesh" id="mesh_superior"]
+material = SubResource("mat_enxaimel_x")
+size = Vector3(5.6, 2.3, 4.8)
+
+[sub_resource type="BoxMesh" id="mesh_cinta"]
+material = SubResource("mat_viga")
+size = Vector3(5.75, 0.24, 4.95)
+
+[sub_resource type="PrismMesh" id="mesh_empena"]
+material = SubResource("mat_enxaimel_v")
+size = Vector3(5.6, 2.1, 4.8)
+
+[sub_resource type="BoxMesh" id="mesh_aba_telhado"]
+material = SubResource("mat_telhado")
+size = Vector3(4.15, 0.22, 5.7)
+
+[sub_resource type="BoxMesh" id="mesh_cumeeira"]
+material = SubResource("mat_viga")
+size = Vector3(0.32, 0.32, 5.85)
+
+[sub_resource type="BoxMesh" id="mesh_porta"]
+material = SubResource("mat_porta")
+size = Vector3(1.25, 1.85, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_janela"]
+material = SubResource("mat_janela")
+size = Vector3(0.95, 1.05, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_chamine"]
+material = SubResource("mat_chamine")
+size = Vector3(0.85, 2.6, 0.85)
+
+[sub_resource type="BoxMesh" id="mesh_degrau"]
+material = SubResource("mat_pedra")
+size = Vector3(1.6, 0.22, 0.7)
+
+[sub_resource type="BoxShape3D" id="shape_casa"]
+size = Vector3(5.4, 4.8, 4.6)
+
+[node name="CasaValbrasa3D" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Colisao" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+shape = SubResource("shape_casa")
+
+[node name="AndarTerreo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("mesh_terreo")
+
+[node name="CintaMadeira" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.42, 0)
+mesh = SubResource("mesh_cinta")
+
+[node name="AndarSuperior" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+mesh = SubResource("mesh_superior")
+
+[node name="EmpenaTelhado" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.8, 0)
+mesh = SubResource("mesh_empena")
+
+[node name="TelhadoEsq" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.798636, -0.601815, 0, 0.601815, 0.798636, 0, 0, 0, 1, -1.62, 5.65, 0)
+mesh = SubResource("mesh_aba_telhado")
+
+[node name="TelhadoDir" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.798636, 0.601815, 0, -0.601815, 0.798636, 0, 0, 0, 1, 1.62, 5.65, 0)
+mesh = SubResource("mesh_aba_telhado")
+
+[node name="Cumeeira" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9, 0)
+mesh = SubResource("mesh_cumeeira")
+
+[node name="Chamine" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 6.4, -1.2)
+mesh = SubResource("mesh_chamine")
+
+[node name="PortaFrente" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.95, 2.2)
+mesh = SubResource("mesh_porta")
+
+[node name="DegrauPorta" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.11, 2.5)
+mesh = SubResource("mesh_degrau")
+
+[node name="JanelaTerreo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1.25, 2.2)
+mesh = SubResource("mesh_janela")
+
+[node name="JanelaSupEsq" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 3.65, 2.4)
+mesh = SubResource("mesh_janela")
+
+[node name="JanelaSupDir" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 3.65, 2.4)
+mesh = SubResource("mesh_janela")
+
+[node name="JanelaLateral1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2.8, 3.65, 0.8)
+mesh = SubResource("mesh_janela")
+
+[node name="JanelaLateral2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2.8, 3.65, -0.9)
+mesh = SubResource("mesh_janela")
+
+[node name="LuzFachada" type="OmniLight3D" parent="." groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 2.4, 3.1)
+light_color = Color(1, 0.66, 0.28, 1)
+light_energy = 1.75
+omni_range = 7.5
+omni_attenuation = 1.4

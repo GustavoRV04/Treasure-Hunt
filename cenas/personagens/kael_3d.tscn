@@ -1,18 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://cap1r15bbi7pu"]
 
-[ext_resource type="Script" path="res://scripts/personagens/jogador_3d.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/morador-verde.png" id="2"]
+[ext_resource type="Script" uid="uid://bcnitewbua1u8" path="res://scripts/personagens/jogador_3d.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/personagens/kael/kael_frames.tres" id="2"]
 
 [sub_resource type="CapsuleShape3D" id="corpo_shape"]
 radius = 0.34
 height = 1.5
-
-[sub_resource type="StandardMaterial3D" id="mat_madeira"]
-albedo_color = Color(0.42, 0.26, 0.14, 1)
-
-[sub_resource type="BoxMesh" id="arco_mesh"]
-material = SubResource("mat_madeira")
-size = Vector3(0.06, 0.95, 0.06)
 
 [sub_resource type="StandardMaterial3D" id="mat_indicador_kael"]
 transparency = 1
@@ -25,51 +18,40 @@ top_radius = 0.48
 bottom_radius = 0.48
 height = 0.02
 
-[node name="Kael" type="CharacterBody3D"]
+[node name="Kael" type="CharacterBody3D" unique_id=312198855]
 collision_layer = 2
-collision_mask = 1
 script = ExtResource("1")
 nome_personagem = "Kael"
 eh_arqueiro = true
 dano = 9
 recarga_ataque = 0.55
 
-[node name="Colisao" type="CollisionShape3D" parent="."]
+[node name="Colisao" type="CollisionShape3D" parent="." unique_id=805127004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 shape = SubResource("corpo_shape")
 
-[node name="IndicadorLider" type="MeshInstance3D" parent="."]
+[node name="IndicadorLider" type="MeshInstance3D" parent="." unique_id=1699196024]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 visible = false
 mesh = SubResource("indicador_mesh")
 
-[node name="Visual" type="Node3D" parent="."]
+[node name="Visual" type="Node3D" parent="." unique_id=924444903]
 
-[node name="Sprite" type="Sprite3D" parent="Visual"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
-pixel_size = 0.0055
+[node name="Animacao" type="AnimatedSprite3D" parent="Visual" unique_id=1769629233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+pixel_size = 0.027
 billboard = 1
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("2")
+sprite_frames = ExtResource("2")
+animation = &"idle_south"
+autoplay = "idle_south"
 
-[node name="ArmaPivo" type="Node3D" parent="Visual"]
-
-[node name="Arma" type="Node3D" parent="Visual/ArmaPivo"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.98, -0.15)
-visible = false
-
-[node name="Arco" type="MeshInstance3D" parent="Visual/ArmaPivo/Arma"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.25)
-mesh = SubResource("arco_mesh")
-
-[node name="Rotulo" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
-billboard = 1
+[node name="Rotulo" type="Label3D" parent="." unique_id=280478560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 pixel_size = 0.008
-modulate = Color(1, 1, 1, 1)
-outline_modulate = Color(0, 0, 0, 1)
+billboard = 1
 text = "Kael"
 font_size = 64
 outline_size = 14

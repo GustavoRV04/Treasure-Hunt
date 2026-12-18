@@ -1,8 +1,106 @@
-[gd_scene load_steps=4 format=3]
-[ext_resource type="Texture2D" path="res://assets/cenarios/valbrasa/stitch/grama-stitch.png" id="1"]
-[ext_resource type="Texture2D" path="res://assets/cenarios/valbrasa/stitch/pedra-praca-stitch.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/cenarios/valbrasa/stitch/terra-stitch.png" id="3"]
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/grama-stitch.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/pedra-praca-stitch.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/terra-stitch.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/muro/muro-trecho.png" id="4"]
+
+[sub_resource type="StandardMaterial3D" id="mat_grama"]
+albedo_texture = ExtResource("1")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="mesh_grama"]
+material = SubResource("mat_grama")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxShape3D" id="shape_bloco_2x1"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra"]
+albedo_texture = ExtResource("2")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="mesh_pedra"]
+material = SubResource("mat_pedra")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="StandardMaterial3D" id="mat_terra"]
+albedo_texture = ExtResource("3")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="mesh_terra"]
+material = SubResource("mat_terra")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="StandardMaterial3D" id="mat_muro"]
+albedo_color = Color(0.76, 0.72, 0.66, 1)
+albedo_texture = ExtResource("4")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="mesh_muro"]
+material = SubResource("mat_muro")
+size = Vector3(2, 2, 1.2)
+
+[sub_resource type="BoxShape3D" id="shape_muro"]
+size = Vector3(2, 2, 1.2)
+
+[sub_resource type="BoxMesh" id="mesh_degrau"]
+material = SubResource("mat_pedra")
+size = Vector3(2, 0.45, 2)
+
+[sub_resource type="BoxShape3D" id="shape_degrau"]
+size = Vector3(2, 0.45, 2)
+
 [node name="BlocosMesh" type="Node3D"]
+
 [node name="bloco_grama" type="MeshInstance3D" parent="."]
+mesh = SubResource("mesh_grama")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="bloco_grama"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bloco_grama/StaticBody3D"]
+shape = SubResource("shape_bloco_2x1")
+
 [node name="bloco_pedra_praca" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+mesh = SubResource("mesh_pedra")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="bloco_pedra_praca"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bloco_pedra_praca/StaticBody3D"]
+shape = SubResource("shape_bloco_2x1")
+
 [node name="bloco_terra" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+mesh = SubResource("mesh_terra")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="bloco_terra"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bloco_terra/StaticBody3D"]
+shape = SubResource("shape_bloco_2x1")
+
+[node name="bloco_muro_pedra" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5, 0)
+mesh = SubResource("mesh_muro")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="bloco_muro_pedra"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bloco_muro_pedra/StaticBody3D"]
+shape = SubResource("shape_muro")
+
+[node name="bloco_degrau_pedra" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.275, 0)
+mesh = SubResource("mesh_degrau")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="bloco_degrau_pedra"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bloco_degrau_pedra/StaticBody3D"]
+shape = SubResource("shape_degrau")

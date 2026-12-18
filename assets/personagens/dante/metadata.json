@@ -1,0 +1,142 @@
+{
+  "group_id": "d737cda4-3c14-46a2-814b-3644859666e2",
+  "states": [
+    {
+      "character": {
+        "id": "3be048bb-aa50-44d4-942e-8efd07d34196",
+        "name": "Dante-Idle",
+        "prompt": "Young adult male twin brother, about 19 years old, medieval fantasy pixel art RPG character, low top-down view, full body idle pose facing south, contained and slightly fearful swordsman, soft worried expression, raised eyebrows, small closed mouth, gentle and anxious, not angry, not frowning, dark messy hair with a large ash-gray streak covering about one third of the front hair, clearly visible, one bright red eye and one brown eye, heterochromia clearly visible, light freckles, long deep blue cloak over simple earthy brown mercenary trainee clothes, wrapped forearms, leather belt and pouches, worn brown boots, holding a simple steel sword low in a defensive stance, limited color palette, clean readable silhouette, detailed HD-2D pixel art, transparent background.",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-15T22:11:57.465992+00:00"
+      },
+      "folder": "Dante-Idle",
+      "frames": {
+        "rotations": {
+          "south": "Dante-Idle/rotations/south.png",
+          "south-east": "Dante-Idle/rotations/south-east.png",
+          "east": "Dante-Idle/rotations/east.png",
+          "north-east": "Dante-Idle/rotations/north-east.png",
+          "north": "Dante-Idle/rotations/north.png",
+          "north-west": "Dante-Idle/rotations/north-west.png",
+          "west": "Dante-Idle/rotations/west.png",
+          "south-west": "Dante-Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "Run": {
+            "north": [
+              "Dante-Idle/animations/Run/north/frame_000.png",
+              "Dante-Idle/animations/Run/north/frame_001.png",
+              "Dante-Idle/animations/Run/north/frame_002.png",
+              "Dante-Idle/animations/Run/north/frame_003.png",
+              "Dante-Idle/animations/Run/north/frame_004.png",
+              "Dante-Idle/animations/Run/north/frame_005.png",
+              "Dante-Idle/animations/Run/north/frame_006.png",
+              "Dante-Idle/animations/Run/north/frame_007.png",
+              "Dante-Idle/animations/Run/north/frame_008.png"
+            ],
+            "south": [
+              "Dante-Idle/animations/Run/south/frame_000.png",
+              "Dante-Idle/animations/Run/south/frame_001.png",
+              "Dante-Idle/animations/Run/south/frame_002.png",
+              "Dante-Idle/animations/Run/south/frame_003.png",
+              "Dante-Idle/animations/Run/south/frame_004.png",
+              "Dante-Idle/animations/Run/south/frame_005.png",
+              "Dante-Idle/animations/Run/south/frame_006.png",
+              "Dante-Idle/animations/Run/south/frame_007.png",
+              "Dante-Idle/animations/Run/south/frame_008.png"
+            ],
+            "east": [
+              "Dante-Idle/animations/Run/east/frame_000.png",
+              "Dante-Idle/animations/Run/east/frame_001.png",
+              "Dante-Idle/animations/Run/east/frame_002.png",
+              "Dante-Idle/animations/Run/east/frame_003.png",
+              "Dante-Idle/animations/Run/east/frame_004.png",
+              "Dante-Idle/animations/Run/east/frame_005.png",
+              "Dante-Idle/animations/Run/east/frame_006.png",
+              "Dante-Idle/animations/Run/east/frame_007.png",
+              "Dante-Idle/animations/Run/east/frame_008.png"
+            ]
+          },
+          "Ataque1": {
+            "east": [
+              "Dante-Idle/animations/Ataque1/east/frame_000.png",
+              "Dante-Idle/animations/Ataque1/east/frame_001.png",
+              "Dante-Idle/animations/Ataque1/east/frame_002.png",
+              "Dante-Idle/animations/Ataque1/east/frame_003.png",
+              "Dante-Idle/animations/Ataque1/east/frame_004.png",
+              "Dante-Idle/animations/Ataque1/east/frame_005.png",
+              "Dante-Idle/animations/Ataque1/east/frame_006.png",
+              "Dante-Idle/animations/Ataque1/east/frame_007.png",
+              "Dante-Idle/animations/Ataque1/east/frame_008.png"
+            ],
+            "north": [
+              "Dante-Idle/animations/Ataque1/north/frame_000.png",
+              "Dante-Idle/animations/Ataque1/north/frame_001.png",
+              "Dante-Idle/animations/Ataque1/north/frame_002.png",
+              "Dante-Idle/animations/Ataque1/north/frame_003.png",
+              "Dante-Idle/animations/Ataque1/north/frame_004.png",
+              "Dante-Idle/animations/Ataque1/north/frame_005.png",
+              "Dante-Idle/animations/Ataque1/north/frame_006.png",
+              "Dante-Idle/animations/Ataque1/north/frame_007.png",
+              "Dante-Idle/animations/Ataque1/north/frame_008.png"
+            ],
+            "south": [
+              "Dante-Idle/animations/Ataque1/south/frame_000.png",
+              "Dante-Idle/animations/Ataque1/south/frame_001.png",
+              "Dante-Idle/animations/Ataque1/south/frame_002.png",
+              "Dante-Idle/animations/Ataque1/south/frame_003.png",
+              "Dante-Idle/animations/Ataque1/south/frame_004.png",
+              "Dante-Idle/animations/Ataque1/south/frame_005.png",
+              "Dante-Idle/animations/Ataque1/south/frame_006.png",
+              "Dante-Idle/animations/Ataque1/south/frame_007.png",
+              "Dante-Idle/animations/Ataque1/south/frame_008.png"
+            ]
+          },
+          "Idle": {
+            "north": [
+              "Dante-Idle/animations/Idle/north/frame_000.png",
+              "Dante-Idle/animations/Idle/north/frame_001.png",
+              "Dante-Idle/animations/Idle/north/frame_002.png",
+              "Dante-Idle/animations/Idle/north/frame_003.png",
+              "Dante-Idle/animations/Idle/north/frame_004.png",
+              "Dante-Idle/animations/Idle/north/frame_005.png",
+              "Dante-Idle/animations/Idle/north/frame_006.png",
+              "Dante-Idle/animations/Idle/north/frame_007.png",
+              "Dante-Idle/animations/Idle/north/frame_008.png"
+            ],
+            "east": [
+              "Dante-Idle/animations/Idle/east/frame_000.png",
+              "Dante-Idle/animations/Idle/east/frame_001.png",
+              "Dante-Idle/animations/Idle/east/frame_002.png",
+              "Dante-Idle/animations/Idle/east/frame_003.png",
+              "Dante-Idle/animations/Idle/east/frame_004.png",
+              "Dante-Idle/animations/Idle/east/frame_005.png",
+              "Dante-Idle/animations/Idle/east/frame_006.png",
+              "Dante-Idle/animations/Idle/east/frame_007.png",
+              "Dante-Idle/animations/Idle/east/frame_008.png"
+            ],
+            "south": [
+              "Dante-Idle/animations/Idle/south/frame_000.png",
+              "Dante-Idle/animations/Idle/south/frame_001.png",
+              "Dante-Idle/animations/Idle/south/frame_002.png",
+              "Dante-Idle/animations/Idle/south/frame_003.png",
+              "Dante-Idle/animations/Idle/south/frame_004.png",
+              "Dante-Idle/animations/Idle/south/frame_005.png",
+              "Dante-Idle/animations/Idle/south/frame_006.png",
+              "Dante-Idle/animations/Idle/south/frame_007.png",
+              "Dante-Idle/animations/Idle/south/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-17T12:43:43.794296"
+}

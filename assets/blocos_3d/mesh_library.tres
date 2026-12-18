@@ -1,0 +1,79 @@
+[gd_resource type="MeshLibrary" format=3 uid="uid://braroxw0kg4y1"]
+
+[ext_resource type="Texture2D" uid="uid://ctprago8sb50f" path="res://assets/blocos_3d/texturas/grama-stitch.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://crrb53whidyea" path="res://assets/blocos_3d/texturas/pedra-praca-stitch.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://ca8gy4n82mxjo" path="res://assets/blocos_3d/texturas/terra-stitch.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://b3pfplu5u8hmu" path="res://assets/props_sprite3d/recortados/muro/muro-trecho.png" id="4"]
+
+[sub_resource type="StandardMaterial3D" id="mat_grama"]
+albedo_texture = ExtResource("1")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="mesh_grama"]
+material = SubResource("mat_grama")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxShape3D" id="shape_bloco_2x1"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra"]
+albedo_texture = ExtResource("2")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="mesh_pedra"]
+material = SubResource("mat_pedra")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="StandardMaterial3D" id="mat_terra"]
+albedo_texture = ExtResource("3")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="mesh_terra"]
+material = SubResource("mat_terra")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="StandardMaterial3D" id="mat_muro"]
+albedo_color = Color(0.76, 0.72, 0.66, 1)
+albedo_texture = ExtResource("4")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="mesh_muro"]
+material = SubResource("mat_muro")
+size = Vector3(2, 2, 1.2)
+
+[sub_resource type="BoxShape3D" id="shape_muro"]
+size = Vector3(2, 2, 1.2)
+
+[sub_resource type="BoxMesh" id="mesh_degrau"]
+material = SubResource("mat_pedra")
+size = Vector3(2, 0.45, 2)
+
+[sub_resource type="BoxShape3D" id="shape_degrau"]
+size = Vector3(2, 0.45, 2)
+
+[resource]
+item/0/name = "bloco_grama"
+item/0/mesh = SubResource("mesh_grama")
+item/0/shapes = [SubResource("shape_bloco_2x1"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/1/name = "bloco_pedra_praca"
+item/1/mesh = SubResource("mesh_pedra")
+item/1/shapes = [SubResource("shape_bloco_2x1"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/2/name = "bloco_terra"
+item/2/mesh = SubResource("mesh_terra")
+item/2/shapes = [SubResource("shape_bloco_2x1"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/3/name = "bloco_muro_pedra"
+item/3/mesh = SubResource("mesh_muro")
+item/3/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+item/3/shapes = [SubResource("shape_muro"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)]
+item/4/name = "bloco_degrau_pedra"
+item/4/mesh = SubResource("mesh_degrau")
+item/4/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.275, 0)
+item/4/shapes = [SubResource("shape_degrau"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.275, 0)]

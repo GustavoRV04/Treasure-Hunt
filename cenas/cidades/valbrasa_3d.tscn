@@ -1,15 +1,2793 @@
-[gd_scene format=3 uid="uid://treasurehuntvalbrasa3d"]
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/sistemas/exploracao_3d.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/hud_retrato.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/personagens/npc_dialogo.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/sistemas/portal_cena.gd" id="4"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/dante_3d.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/kael_3d.tscn" id="6"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/grama-stitch.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/pedra-praca-stitch.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/terra-stitch.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/pedra_parede.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/pedra_escura.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/penhasco_musgo.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/madeira_viga.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/palisada.png" id="14"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/muralha_norte_3d.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/forja_valbrasa_3d.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/casa_valbrasa_3d.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/poco_central_3d.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/barraca_vermelha_3d.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/barraca_azul_3d.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/lar_do_amanhecer_3d.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/academia_3d.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/mansao_orsino_3d.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/casa_simples_3d.tscn" id="24"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/poste-lanterna.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/estandarte-sol.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/carroca.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/barris.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/caixas.png" id="29"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/banco.png" id="30"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/placas-direcao.png" id="31"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/natureza/carvalho.png" id="32"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/natureza/pinheiro.png" id="33"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/natureza/arvore-jovem.png" id="34"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/natureza/arbusto-1.png" id="35"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/natureza/arbusto-2.png" id="36"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/natureza/rocha-musgo.png" id="37"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/natureza/tufinho-1.png" id="38"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/natureza/tufinho-2.png" id="39"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/natureza/tufinho-3.png" id="40"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/relevo/cerca_madeira.png" id="41"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/relevo/muro_quebrado.png" id="42"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/mercador.png" id="43"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/moradora.png" id="44"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/morador-casaco.png" id="45"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/viajante.png" id="46"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/crianca.png" id="47"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/guarda-alabarda.png" id="48"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/recruta.png" id="49"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/morador-verde.png" id="50"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.32, 0.54, 0.80, 1)
+sky_horizon_color = Color(0.86, 0.78, 0.64, 1)
+ground_bottom_color = Color(0.28, 0.34, 0.22, 1)
+ground_horizon_color = Color(0.68, 0.66, 0.54, 1)
+
+[sub_resource type="Sky" id="sky_valbrasa"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env_valbrasa"]
+background_mode = 2
+sky = SubResource("sky_valbrasa")
+ambient_light_source = 3
+ambient_light_color = Color(0.95, 0.90, 0.78, 1)
+ambient_light_energy = 0.68
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.14
+fog_enabled = true
+fog_light_color = Color(0.82, 0.78, 0.68, 1)
+fog_density = 0.0038
+
+[sub_resource type="CameraAttributesPractical" id="cam_attr_hd2d"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 44.0
+dof_blur_far_transition = 16.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 6.5
+dof_blur_near_transition = 2.8
+dof_blur_amount = 0.055
+
+[sub_resource type="StandardMaterial3D" id="mat_grama_geral"]
+albedo_texture = ExtResource("7")
+roughness = 0.96
+uv1_scale = Vector3(26, 18, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_grama_plato"]
+albedo_texture = ExtResource("7")
+roughness = 0.96
+uv1_triplanar = true
+uv1_scale = Vector3(0.22, 0.22, 0.22)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra_praca"]
+albedo_texture = ExtResource("8")
+roughness = 0.93
+uv1_scale = Vector3(7, 5, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra_patio"]
+albedo_texture = ExtResource("8")
+roughness = 0.93
+uv1_scale = Vector3(4, 3.5, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_terra_estrada"]
+albedo_texture = ExtResource("9")
+roughness = 0.95
+uv1_scale = Vector3(2.5, 7, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_terra_h"]
+albedo_texture = ExtResource("9")
+roughness = 0.95
+uv1_scale = Vector3(6, 1.5, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra_muro"]
+albedo_texture = ExtResource("10")
+roughness = 0.92
+uv1_triplanar = true
+uv1_scale = Vector3(0.38, 0.38, 0.38)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra_escura"]
+albedo_texture = ExtResource("11")
+roughness = 0.94
+uv1_triplanar = true
+uv1_scale = Vector3(0.42, 0.42, 0.42)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_penhasco"]
+albedo_texture = ExtResource("12")
+roughness = 0.95
+uv1_triplanar = true
+uv1_scale = Vector3(0.34, 0.34, 0.34)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_viga"]
+albedo_texture = ExtResource("13")
+roughness = 0.88
+uv1_triplanar = true
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_palisada"]
+albedo_texture = ExtResource("14")
+roughness = 0.92
+uv1_scale = Vector3(5, 1, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_portal_anel"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.82, 0.32, 0.3)
+
+[sub_resource type="PlaneMesh" id="mesh_chao_baixo"]
+material = SubResource("mat_grama_geral")
+size = Vector2(140, 100)
+
+[sub_resource type="BoxShape3D" id="shape_chao_baixo"]
+size = Vector3(140, 1, 100)
+
+[sub_resource type="BoxMesh" id="mesh_plato1_topo"]
+material = SubResource("mat_grama_plato")
+size = Vector3(76, 0.35, 31)
+
+[sub_resource type="BoxMesh" id="mesh_plato1_base"]
+material = SubResource("mat_penhasco")
+size = Vector3(76.2, 1.7, 31.2)
+
+[sub_resource type="BoxShape3D" id="shape_plato1"]
+size = Vector3(76, 2.0, 31)
+
+[sub_resource type="BoxMesh" id="mesh_plato2_topo"]
+material = SubResource("mat_grama_plato")
+size = Vector3(32, 0.4, 34)
+
+[sub_resource type="BoxMesh" id="mesh_plato2_muro"]
+material = SubResource("mat_pedra_muro")
+size = Vector3(32.2, 2.2, 34.2)
+
+[sub_resource type="BoxMesh" id="mesh_plato2_penhasco"]
+material = SubResource("mat_penhasco")
+size = Vector3(32.8, 2.9, 34.8)
+
+[sub_resource type="BoxShape3D" id="shape_plato2"]
+size = Vector3(32, 5.2, 34)
+
+[sub_resource type="PlaneMesh" id="mesh_praca_calca"]
+material = SubResource("mat_pedra_praca")
+size = Vector2(30, 21)
+
+[sub_resource type="PlaneMesh" id="mesh_patio_lar"]
+material = SubResource("mat_pedra_patio")
+size = Vector2(16, 13)
+
+[sub_resource type="PlaneMesh" id="mesh_patio_academia"]
+material = SubResource("mat_pedra_patio")
+size = Vector2(16, 12.5)
+
+[sub_resource type="PlaneMesh" id="mesh_patio_mansao"]
+material = SubResource("mat_pedra_patio")
+size = Vector2(20, 15)
+
+[sub_resource type="PlaneMesh" id="mesh_estrada_sul"]
+material = SubResource("mat_terra_estrada")
+size = Vector2(6.8, 24)
+
+[sub_resource type="PlaneMesh" id="mesh_estrada_oeste"]
+material = SubResource("mat_terra_h")
+size = Vector2(22, 4.4)
+
+[sub_resource type="PlaneMesh" id="mesh_estrada_academia"]
+material = SubResource("mat_terra_h")
+size = Vector2(24, 4.2)
+
+[sub_resource type="PlaneMesh" id="mesh_estrada_viajantes"]
+material = SubResource("mat_terra_h")
+size = Vector2(24, 3.8)
+
+[sub_resource type="BoxMesh" id="mesh_degrau_sul"]
+material = SubResource("mat_pedra_escura")
+size = Vector3(5.8, 0.28, 0.72)
+
+[sub_resource type="BoxMesh" id="mesh_corrimao_sul"]
+material = SubResource("mat_pedra_muro")
+size = Vector3(0.55, 0.95, 5.6)
+
+[sub_resource type="BoxShape3D" id="shape_rampa_sul"]
+size = Vector3(5.6, 0.35, 5.65)
+
+[sub_resource type="BoxMesh" id="mesh_degrau_alto"]
+material = SubResource("mat_pedra_escura")
+size = Vector3(0.95, 0.28, 5.2)
+
+[sub_resource type="BoxMesh" id="mesh_corrimao_alto_bloco"]
+material = SubResource("mat_pedra_muro")
+size = Vector3(1.1, 1.15, 0.65)
+
+[sub_resource type="BoxShape3D" id="shape_rampa_alta"]
+size = Vector3(12.6, 0.38, 5.0)
+
+[sub_resource type="BoxShape3D" id="shape_corrimao_alto"]
+size = Vector3(12.4, 2.2, 0.7)
+
+[sub_resource type="BoxMesh" id="mesh_parapeito_h"]
+material = SubResource("mat_pedra_muro")
+size = Vector3(14, 0.85, 0.65)
+
+[sub_resource type="BoxShape3D" id="shape_parapeito_h"]
+size = Vector3(14, 1.6, 0.65)
+
+[sub_resource type="BoxMesh" id="mesh_parapeito_v"]
+material = SubResource("mat_pedra_muro")
+size = Vector3(0.65, 0.9, 12)
+
+[sub_resource type="BoxShape3D" id="shape_parapeito_v"]
+size = Vector3(0.65, 1.6, 12)
+
+[sub_resource type="BoxMesh" id="mesh_meiofio_h"]
+material = SubResource("mat_pedra_escura")
+size = Vector3(12, 0.22, 0.42)
+
+[sub_resource type="BoxMesh" id="mesh_meiofio_v"]
+material = SubResource("mat_pedra_escura")
+size = Vector3(0.42, 0.22, 10)
+
+[sub_resource type="BoxMesh" id="mesh_canteiro"]
+material = SubResource("mat_pedra_muro")
+size = Vector3(3.4, 0.55, 1.6)
+
+[sub_resource type="BoxShape3D" id="shape_canteiro"]
+size = Vector3(3.4, 0.9, 1.6)
+
+[sub_resource type="BoxMesh" id="mesh_rocha_3d"]
+material = SubResource("mat_penhasco")
+size = Vector3(2.8, 1.45, 2.2)
+
+[sub_resource type="BoxShape3D" id="shape_rocha_3d"]
+size = Vector3(2.8, 1.45, 2.2)
+
+[sub_resource type="BoxMesh" id="mesh_torre_sul"]
+material = SubResource("mat_pedra_muro")
+size = Vector3(2.8, 4.6, 2.8)
+
+[sub_resource type="BoxMesh" id="mesh_topo_torre"]
+material = SubResource("mat_pedra_escura")
+size = Vector3(3.15, 0.55, 3.15)
+
+[sub_resource type="BoxMesh" id="mesh_viga_portao"]
+material = SubResource("mat_viga")
+size = Vector3(8.2, 0.72, 1.4)
+
+[sub_resource type="BoxShape3D" id="shape_torre_sul"]
+size = Vector3(2.8, 4.6, 2.8)
+
+[sub_resource type="BoxMesh" id="mesh_palisada_sul"]
+material = SubResource("mat_palisada")
+size = Vector3(16, 2.4, 0.6)
+
+[sub_resource type="BoxShape3D" id="shape_palisada_sul"]
+size = Vector3(16, 2.4, 0.6)
+
+[sub_resource type="CylinderMesh" id="mesh_portal_anel"]
+material = SubResource("mat_portal_anel")
+top_radius = 0.95
+bottom_radius = 0.95
+height = 0.03
+
+[sub_resource type="CylinderShape3D" id="shape_poste"]
+radius = 0.30
+height = 1.2
+
+[sub_resource type="CapsuleShape3D" id="shape_npc"]
+radius = 0.35
+height = 1.4
+
+[sub_resource type="BoxShape3D" id="shape_carroca"]
+size = Vector3(2.4, 1.2, 1.35)
+
+[sub_resource type="BoxShape3D" id="shape_prop_peq"]
+size = Vector3(1.3, 0.9, 1.1)
+
+[sub_resource type="BoxShape3D" id="shape_cerca"]
+size = Vector3(3.6, 1.1, 0.45)
+
+[sub_resource type="BoxShape3D" id="shape_limite_h"]
+size = Vector3(124, 9, 1.2)
+
+[sub_resource type="BoxShape3D" id="shape_limite_v"]
+size = Vector3(1.2, 9, 64)
+
+[sub_resource type="StyleBoxFlat" id="style_dialogo"]
+bg_color = Color(0.08, 0.07, 0.06, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.82, 0.68, 0.4, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [node name="Valbrasa3D" type="Node3D"]
+script = ExtResource("1")
+nome_area = "Valbrasa — Praça Central"
+usar_distritos_valbrasa = true
+deslocamento_camera = Vector3(0, 7.6, 14.8)
+altura_foco = 1.25
+suavidade_camera = 5.5
+limite_camera_x = Vector2(-46, 50)
+limite_camera_z = Vector2(-8, 34)
+
 [node name="Sol" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 12, 0)
+transform = Transform3D(0.836463, 0.386327, -0.388692, 0, 0.709218, 0.704989, 0.548023, -0.589697, 0.593235, 0, 28, 8)
+light_color = Color(1, 0.91, 0.74, 1)
+light_energy = 1.42
 shadow_enabled = true
+
 [node name="Ambiente" type="WorldEnvironment" parent="."]
-[node name="Chao" type="MeshInstance3D" parent="."]
-[node name="Blocos" type="GridMap" parent="."]
-cell_size = Vector3(1, 1, 1)
-[node name="Predios" type="Node3D" parent="."]
-[node name="ArvoresEProps" type="Node3D" parent="."]
+environment = SubResource("env_valbrasa")
+
+[node name="TerrenoENiveis" type="Node3D" parent="."]
+
+[node name="ChaoNivel0" type="StaticBody3D" parent="TerrenoENiveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 12)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="TerrenoENiveis/ChaoNivel0"]
+mesh = SubResource("mesh_chao_baixo")
+
+[node name="Colisao" type="CollisionShape3D" parent="TerrenoENiveis/ChaoNivel0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("shape_chao_baixo")
+
+[node name="PlataformaNivel1" type="StaticBody3D" parent="TerrenoENiveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -3)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Topo" type="MeshInstance3D" parent="TerrenoENiveis/PlataformaNivel1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.825, 0)
+mesh = SubResource("mesh_plato1_topo")
+
+[node name="BasePenhasco" type="MeshInstance3D" parent="TerrenoENiveis/PlataformaNivel1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("mesh_plato1_base")
+
+[node name="Colisao" type="CollisionShape3D" parent="TerrenoENiveis/PlataformaNivel1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("shape_plato1")
+
+[node name="PlataformaNivel2Orsino" type="StaticBody3D" parent="TerrenoENiveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, -1)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Topo" type="MeshInstance3D" parent="TerrenoENiveis/PlataformaNivel2Orsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.0, 0)
+mesh = SubResource("mesh_plato2_topo")
+
+[node name="MuroSuperior" type="MeshInstance3D" parent="TerrenoENiveis/PlataformaNivel2Orsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
+mesh = SubResource("mesh_plato2_muro")
+
+[node name="PenhascoBase" type="MeshInstance3D" parent="TerrenoENiveis/PlataformaNivel2Orsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+mesh = SubResource("mesh_plato2_penhasco")
+
+[node name="Colisao" type="CollisionShape3D" parent="TerrenoENiveis/PlataformaNivel2Orsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("shape_plato2")
+
+[node name="ChaoPracaCentral" type="MeshInstance3D" parent="TerrenoENiveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, -0.5)
+mesh = SubResource("mesh_praca_calca")
+
+[node name="ChaoLarDoAmanhecer" type="MeshInstance3D" parent="TerrenoENiveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 2.02, 0.5)
+mesh = SubResource("mesh_patio_lar")
+
+[node name="ChaoMansaoOrsino" type="MeshInstance3D" parent="TerrenoENiveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 5.22, 0.5)
+mesh = SubResource("mesh_patio_mansao")
+
+[node name="ChaoAcademia" type="MeshInstance3D" parent="TerrenoENiveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.02, 23.5)
+mesh = SubResource("mesh_patio_academia")
+
+[node name="EstradaSul" type="MeshInstance3D" parent="TerrenoENiveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 28)
+mesh = SubResource("mesh_estrada_sul")
+
+[node name="EstradaOeste" type="MeshInstance3D" parent="TerrenoENiveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2.015, 2.2)
+mesh = SubResource("mesh_estrada_oeste")
+
+[node name="EstradaAcademia" type="MeshInstance3D" parent="TerrenoENiveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.015, 24.5)
+mesh = SubResource("mesh_estrada_academia")
+
+[node name="EstradaViajantes" type="MeshInstance3D" parent="TerrenoENiveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.015, 25.5)
+mesh = SubResource("mesh_estrada_viajantes")
+
+
+[node name="EscadariaSulPraca" type="StaticBody3D" parent="TerrenoENiveis"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Degrau1" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaSulPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.140, 17.200)
+mesh = SubResource("mesh_degrau_sul")
+
+[node name="Degrau2" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaSulPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.390, 16.575)
+mesh = SubResource("mesh_degrau_sul")
+
+[node name="Degrau3" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaSulPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.640, 15.950)
+mesh = SubResource("mesh_degrau_sul")
+
+[node name="Degrau4" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaSulPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.890, 15.325)
+mesh = SubResource("mesh_degrau_sul")
+
+[node name="Degrau5" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaSulPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.140, 14.700)
+mesh = SubResource("mesh_degrau_sul")
+
+[node name="Degrau6" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaSulPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.390, 14.075)
+mesh = SubResource("mesh_degrau_sul")
+
+[node name="Degrau7" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaSulPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.640, 13.450)
+mesh = SubResource("mesh_degrau_sul")
+
+[node name="Degrau8" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaSulPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.890, 12.825)
+mesh = SubResource("mesh_degrau_sul")
+
+[node name="CorrimaoEsq" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaSulPraca"]
+transform = Transform3D(1, 0, 0, 0, 0.93335, -0.35898, 0, 0.35898, 0.93335, -3.15, 1.38, 15.0)
+mesh = SubResource("mesh_corrimao_sul")
+
+[node name="CorrimaoDir" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaSulPraca"]
+transform = Transform3D(1, 0, 0, 0, 0.93335, -0.35898, 0, 0.35898, 0.93335, 3.15, 1.38, 15.0)
+mesh = SubResource("mesh_corrimao_sul")
+
+[node name="ColisaoRampaSul" type="CollisionShape3D" parent="TerrenoENiveis/EscadariaSulPraca"]
+transform = Transform3D(1, 0, 0, 0, 0.93335, -0.35898, 0, 0.35898, 0.93335, 0, 0.84, 15.0)
+shape = SubResource("shape_rampa_sul")
+
+[node name="EscadariaAltaOrsino" type="StaticBody3D" parent="TerrenoENiveis"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="DegrauAlto1" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.400, 2.120, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="MuretaNorte1" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.400, 2.670, -1.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="MuretaSul1" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.400, 2.670, 4.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="DegrauAlto2" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.259, 2.351, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="DegrauAlto3" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.119, 2.582, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="MuretaNorte3" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.119, 3.132, -1.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="MuretaSul3" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.119, 3.132, 4.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="DegrauAlto4" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.978, 2.813, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="DegrauAlto5" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.837, 3.044, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="MuretaNorte5" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.837, 3.594, -1.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="MuretaSul5" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.837, 3.594, 4.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="DegrauAlto6" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.696, 3.276, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="DegrauAlto7" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.556, 3.507, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="MuretaNorte7" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.556, 4.057, -1.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="MuretaSul7" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.556, 4.057, 4.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="DegrauAlto8" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.415, 3.738, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="DegrauAlto9" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.274, 3.969, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="MuretaNorte9" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.274, 4.519, -1.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="MuretaSul9" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.274, 4.519, 4.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="DegrauAlto10" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.133, 4.200, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="DegrauAlto11" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.993, 4.431, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="MuretaNorte11" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.993, 4.981, -1.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="MuretaSul11" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.993, 4.981, 4.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="DegrauAlto12" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.852, 4.662, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="DegrauAlto13" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.711, 4.893, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="MuretaNorte13" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.711, 5.443, -1.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="MuretaSul13" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.711, 5.443, 4.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="DegrauAlto14" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.570, 5.124, 1.5)
+mesh = SubResource("mesh_degrau_alto")
+
+[node name="MuretaNorte14" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.570, 5.674, -1.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="MuretaSul14" type="MeshInstance3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.570, 5.674, 4.35)
+mesh = SubResource("mesh_corrimao_alto_bloco")
+
+[node name="ColisaoRampaAlta" type="CollisionShape3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(0.96623, -0.25766, 0, 0.25766, 0.96623, 0, 0, 0, 1, 26.0, 3.42, 1.5)
+shape = SubResource("shape_rampa_alta")
+
+[node name="ColisaoCorrimaoNorte" type="CollisionShape3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(0.96623, -0.25766, 0, 0.25766, 0.96623, 0, 0, 0, 1, 26.0, 4.3, -1.35)
+shape = SubResource("shape_corrimao_alto")
+
+[node name="ColisaoCorrimaoSul" type="CollisionShape3D" parent="TerrenoENiveis/EscadariaAltaOrsino"]
+transform = Transform3D(0.96623, -0.25766, 0, 0.25766, 0.96623, 0, 0, 0, 1, 26.0, 4.3, 4.35)
+shape = SubResource("shape_corrimao_alto")
+
+[node name="RelevoEParapeitos" type="Node3D" parent="."]
+
+[node name="ParapeitoPracaEsq" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2.42, 12.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/ParapeitoPracaEsq"]
+mesh = SubResource("mesh_parapeito_h")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/ParapeitoPracaEsq"]
+shape = SubResource("shape_parapeito_h")
+
+[node name="ParapeitoPracaDir" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 2.42, 12.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/ParapeitoPracaDir"]
+mesh = SubResource("mesh_parapeito_h")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/ParapeitoPracaDir"]
+shape = SubResource("shape_parapeito_h")
+
+[node name="ParapeitoLar1" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.0, 2.42, 12.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/ParapeitoLar1"]
+mesh = SubResource("mesh_parapeito_h")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/ParapeitoLar1"]
+shape = SubResource("shape_parapeito_h")
+
+[node name="ParapeitoLar2" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.5, 2.42, 12.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/ParapeitoLar2"]
+mesh = SubResource("mesh_parapeito_h")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/ParapeitoLar2"]
+shape = SubResource("shape_parapeito_h")
+
+[node name="ParapeitoOrsinoSul1" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.0, 5.62, 15.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/ParapeitoOrsinoSul1"]
+mesh = SubResource("mesh_parapeito_h")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/ParapeitoOrsinoSul1"]
+shape = SubResource("shape_parapeito_h")
+
+[node name="ParapeitoOrsinoSul2" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.0, 5.62, 15.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/ParapeitoOrsinoSul2"]
+mesh = SubResource("mesh_parapeito_h")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/ParapeitoOrsinoSul2"]
+shape = SubResource("shape_parapeito_h")
+
+[node name="ParapeitoOrsinoOesteN" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.3, 5.65, -8.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/ParapeitoOrsinoOesteN"]
+mesh = SubResource("mesh_parapeito_v")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/ParapeitoOrsinoOesteN"]
+shape = SubResource("shape_parapeito_v")
+
+[node name="ParapeitoOrsinoOesteS" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.3, 5.65, 10.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/ParapeitoOrsinoOesteS"]
+mesh = SubResource("mesh_parapeito_v")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/ParapeitoOrsinoOesteS"]
+shape = SubResource("shape_parapeito_v")
+
+[node name="ParapeitoPracaLesteS" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 2.42, 8.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/ParapeitoPracaLesteS"]
+mesh = SubResource("mesh_parapeito_v")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/ParapeitoPracaLesteS"]
+shape = SubResource("shape_parapeito_v")
+
+[node name="ParapeitoPracaLesteN" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 2.42, -8.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/ParapeitoPracaLesteN"]
+mesh = SubResource("mesh_parapeito_v")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/ParapeitoPracaLesteN"]
+shape = SubResource("shape_parapeito_v")
+
+[node name="MeioFioSulEsq" type="MeshInstance3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.11, 24.5)
+mesh = SubResource("mesh_meiofio_v")
+
+[node name="MeioFioSulDir" type="MeshInstance3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.11, 24.5)
+mesh = SubResource("mesh_meiofio_v")
+
+[node name="MeioFioOesteN" type="MeshInstance3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.0, 2.11, -0.1)
+mesh = SubResource("mesh_meiofio_h")
+
+[node name="MeioFioOesteS" type="MeshInstance3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.0, 2.11, 4.5)
+mesh = SubResource("mesh_meiofio_h")
+
+[node name="CanteiroPracaEsq" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 2.0, 9.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/CanteiroPracaEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+mesh = SubResource("mesh_canteiro")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/CanteiroPracaEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_canteiro")
+
+[node name="CanteiroPracaDir" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2.0, 9.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/CanteiroPracaDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+mesh = SubResource("mesh_canteiro")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/CanteiroPracaDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_canteiro")
+
+[node name="CanteiroOrsinoEsq" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 5.2, 6.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/CanteiroOrsinoEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+mesh = SubResource("mesh_canteiro")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/CanteiroOrsinoEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_canteiro")
+
+[node name="CanteiroOrsinoDir" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.5, 5.2, 6.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/CanteiroOrsinoDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+mesh = SubResource("mesh_canteiro")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/CanteiroOrsinoDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_canteiro")
+
+[node name="Rocha3DBaixo1" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0.0, 16.5)
+rotation = Vector3(0, 0.3, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/Rocha3DBaixo1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("mesh_rocha_3d")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/Rocha3DBaixo1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+shape = SubResource("shape_rocha_3d")
+
+[node name="Rocha3DBaixo2" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0.0, 16.0)
+rotation = Vector3(0, -0.4, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/Rocha3DBaixo2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("mesh_rocha_3d")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/Rocha3DBaixo2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+shape = SubResource("shape_rocha_3d")
+
+[node name="Rocha3DBaixo3" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0.0, 19.5)
+rotation = Vector3(0, 0.2, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/Rocha3DBaixo3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("mesh_rocha_3d")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/Rocha3DBaixo3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+shape = SubResource("shape_rocha_3d")
+
+[node name="Rocha3DLar1" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.0, 2.0, 6.5)
+rotation = Vector3(0, 0.5, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/Rocha3DLar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("mesh_rocha_3d")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/Rocha3DLar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+shape = SubResource("shape_rocha_3d")
+
+[node name="Rocha3DOrsino1" type="StaticBody3D" parent="RelevoEParapeitos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.0, 5.2, 10.5)
+rotation = Vector3(0, -0.3, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="RelevoEParapeitos/Rocha3DOrsino1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("mesh_rocha_3d")
+
+[node name="Colisao" type="CollisionShape3D" parent="RelevoEParapeitos/Rocha3DOrsino1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+shape = SubResource("shape_rocha_3d")
+
+[node name="MuralhaNorte3D" parent="." instance=ExtResource("15")]
+transform = Transform3D(1.35, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.0, -14.5)
+
+[node name="DistritoPracaCentral" type="Node3D" parent="."]
+
+[node name="ForjaValbrasa" parent="DistritoPracaCentral" instance=ExtResource("16")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -14.8, 2.0, -4.2)
+
+[node name="CasaTavernaPraca" parent="DistritoPracaCentral" instance=ExtResource("17")]
+transform = Transform3D(0.9703, 0, -0.2419, 0, 1, 0, 0.2419, 0, 0.9703, 13.8, 2.0, -4.5)
+
+[node name="CasaPracaSulOeste" parent="DistritoPracaCentral" instance=ExtResource("24")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -14.8, 2.0, 6.2)
+
+[node name="PocoCentral" parent="DistritoPracaCentral" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, -0.8)
+
+[node name="BarracaVermelhaNO" parent="DistritoPracaCentral" instance=ExtResource("19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 2.0, -6.8)
+
+[node name="BarracaVermelhaO" parent="DistritoPracaCentral" instance=ExtResource("19")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -8.2, 2.0, 0.8)
+
+[node name="BarracaAzulNE" parent="DistritoPracaCentral" instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 2.0, -6.8)
+
+[node name="BarracaAzulL" parent="DistritoPracaCentral" instance=ExtResource("20")]
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, 8.2, 2.0, 0.8)
+
+[node name="DistritoLarDoAmanhecer" type="Node3D" parent="."]
+
+[node name="LarDoAmanhecer3D" parent="DistritoLarDoAmanhecer" instance=ExtResource("21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.5, 2.0, -4.5)
+
+[node name="CasaVizinhaOesteN" parent="DistritoLarDoAmanhecer" instance=ExtResource("24")]
+transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, -24.5, 2.0, -6.5)
+
+[node name="CasaVizinhaOesteS" parent="DistritoLarDoAmanhecer" instance=ExtResource("24")]
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, -26.8, 2.0, 6.8)
+
+[node name="PocoOrfanato" parent="DistritoLarDoAmanhecer" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5, 2.0, 2.2)
+
+[node name="DistritoMansaoOrsino" type="Node3D" parent="."]
+
+[node name="MansaoOrsino3D" parent="DistritoMansaoOrsino" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.0, 5.2, -3.8)
+
+[node name="CasaGuardaNobre" parent="DistritoMansaoOrsino" instance=ExtResource("24")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 36.2, 5.2, -9.2)
+
+[node name="DistritoBaixoAcademiaESul" type="Node3D" parent="."]
+
+[node name="Academia3D" parent="DistritoBaixoAcademiaESul" instance=ExtResource("22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.0, 0.0, 23.0)
+
+[node name="CasaViajantes1" parent="DistritoBaixoAcademiaESul" instance=ExtResource("24")]
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, 13.5, 0.0, 19.5)
+
+[node name="CasaViajantes2" parent="DistritoBaixoAcademiaESul" instance=ExtResource("24")]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 25.0, 0.0, 22.8)
+
+[node name="CasaSulOeste" parent="DistritoBaixoAcademiaESul" instance=ExtResource("24")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -11.5, 0.0, 29.8)
+
+[node name="PortaoSulConstrucao" type="Node3D" parent="DistritoBaixoAcademiaESul"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 35.8)
+
+[node name="TorreEsq" type="StaticBody3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Corpo" type="MeshInstance3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/TorreEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+mesh = SubResource("mesh_torre_sul")
+
+[node name="Topo" type="MeshInstance3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/TorreEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, 0)
+mesh = SubResource("mesh_topo_torre")
+
+[node name="Colisao" type="CollisionShape3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/TorreEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+shape = SubResource("shape_torre_sul")
+
+[node name="TorreDir" type="StaticBody3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Corpo" type="MeshInstance3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/TorreDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+mesh = SubResource("mesh_torre_sul")
+
+[node name="Topo" type="MeshInstance3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/TorreDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, 0)
+mesh = SubResource("mesh_topo_torre")
+
+[node name="Colisao" type="CollisionShape3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/TorreDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+shape = SubResource("shape_torre_sul")
+
+[node name="Viga" type="MeshInstance3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
+mesh = SubResource("mesh_viga_portao")
+
+[node name="PalisadaOeste" type="StaticBody3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/PalisadaOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("mesh_palisada_sul")
+
+[node name="Colisao" type="CollisionShape3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/PalisadaOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("shape_palisada_sul")
+
+[node name="PalisadaLeste" type="StaticBody3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/PalisadaLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("mesh_palisada_sul")
+
+[node name="Colisao" type="CollisionShape3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/PalisadaLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("shape_palisada_sul")
+
+
+[node name="PostesEProps" type="Node3D" parent="."]
+
+[node name="PostePracaSO" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 2.0, 9.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PostePracaSO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PostePracaSO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PostePracaSO" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PostePracaSE" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2.0, 9.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PostePracaSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+flip_h = true
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PostePracaSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PostePracaSE" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PostePracaNO" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 2.0, -4.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PostePracaNO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PostePracaNO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PostePracaNO" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PostePracaNE" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 2.0, -4.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PostePracaNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+flip_h = true
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PostePracaNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PostePracaNE" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteEscadaSulBaseE" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.0, 18.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteEscadaSulBaseE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteEscadaSulBaseE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteEscadaSulBaseE" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteEscadaSulBaseD" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.0, 18.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteEscadaSulBaseD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+flip_h = true
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteEscadaSulBaseD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteEscadaSulBaseD" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteEscadaAltaBaseN" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6, 2.0, -1.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteEscadaAltaBaseN"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteEscadaAltaBaseN"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteEscadaAltaBaseN" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteEscadaAltaBaseS" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6, 2.0, 4.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteEscadaAltaBaseS"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteEscadaAltaBaseS"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteEscadaAltaBaseS" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteEscadaAltaTopoN" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.8, 5.2, -1.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteEscadaAltaTopoN"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+flip_h = true
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteEscadaAltaTopoN"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteEscadaAltaTopoN" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteEscadaAltaTopoS" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.8, 5.2, 4.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteEscadaAltaTopoS"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+flip_h = true
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteEscadaAltaTopoS"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteEscadaAltaTopoS" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteMansaoEsq" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.0, 5.2, 6.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteMansaoEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteMansaoEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteMansaoEsq" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteMansaoDir" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.0, 5.2, 6.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteMansaoDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+flip_h = true
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteMansaoDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteMansaoDir" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteLarEntrada" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.5, 2.0, 4.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteLarEntrada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteLarEntrada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteLarEntrada" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteLarOeste" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.2, 2.0, -1.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteLarOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+flip_h = true
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteLarOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteLarOeste" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteEstradaOeste" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5, 2.0, 4.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteEstradaOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteEstradaOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteEstradaOeste" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PostePortaoEsq" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.0, 32.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PostePortaoEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PostePortaoEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PostePortaoEsq" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PostePortaoDir" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.0, 32.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PostePortaoDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+flip_h = true
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PostePortaoDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PostePortaoDir" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteAcademia" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0.0, 26.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteAcademia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteAcademia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteAcademia" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="PosteViajantes" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0.0, 27.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PosteViajantes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+flip_h = true
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PosteViajantes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="Luz" type="OmniLight3D" parent="PostesEProps/PosteViajantes" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 2.6, 0.35)
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.9
+omni_range = 7.2
+
+[node name="CarrocaPraca" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 2.0, 5.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/CarrocaPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+pixel_size = 0.0075
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("27")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/CarrocaPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_carroca")
+
+[node name="CarrocaSul" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0.0, 29.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/CarrocaSul"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+flip_h = true
+pixel_size = 0.0075
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("27")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/CarrocaSul"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_carroca")
+
+[node name="CarrocaLar" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.5, 2.0, -3.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/CarrocaLar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+pixel_size = 0.0075
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("27")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/CarrocaLar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_carroca")
+
+[node name="BarrisPraca1" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 2.0, 3.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/BarrisPraca1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+pixel_size = 0.0065
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("28")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/BarrisPraca1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_prop_peq")
+
+[node name="BarrisForja" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.8, 2.0, -1.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/BarrisForja"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+flip_h = true
+pixel_size = 0.0065
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("28")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/BarrisForja"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_prop_peq")
+
+[node name="CaixasPraca" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 2.0, -1.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/CaixasPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+pixel_size = 0.0065
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("29")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/CaixasPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_prop_peq")
+
+[node name="CaixasViajantes" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0.0, 21.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/CaixasViajantes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+pixel_size = 0.0065
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("29")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/CaixasViajantes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_prop_peq")
+
+[node name="BarrisAcademia" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0.0, 21.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/BarrisAcademia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+pixel_size = 0.0065
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("28")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/BarrisAcademia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_prop_peq")
+
+[node name="CaixasLar" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.2, 2.0, -4.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/CaixasLar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+flip_h = true
+pixel_size = 0.0065
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("29")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/CaixasLar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_prop_peq")
+
+[node name="BancoPracaE" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 2.0, 7.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/BancoPracaE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("30")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/BancoPracaE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_prop_peq")
+
+[node name="BancoPracaD" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 2.0, 7.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/BancoPracaD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+flip_h = true
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("30")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/BancoPracaD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_prop_peq")
+
+[node name="BancoLar" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.0, 2.0, 5.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/BancoLar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("30")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/BancoLar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_prop_peq")
+
+[node name="BancoOrsino1" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.8, 5.2, 8.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/BancoOrsino1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("30")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/BancoOrsino1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_prop_peq")
+
+[node name="BancoOrsino2" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.8, 5.2, 8.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/BancoOrsino2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+flip_h = true
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("30")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/BancoOrsino2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_prop_peq")
+
+[node name="PlacaPraca" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.0, 8.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PlacaPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0)
+pixel_size = 0.007
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("31")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PlacaPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="PlacaSul" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.0, 25.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PlacaSul"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0)
+flip_h = true
+pixel_size = 0.007
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("31")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PlacaSul"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="PlacaAcademia" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0.0, 21.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PlacaAcademia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0)
+pixel_size = 0.007
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("31")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PlacaAcademia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="PlacaEscadaAlta" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8, 2.0, 5.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/PlacaEscadaAlta"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0)
+pixel_size = 0.007
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("31")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/PlacaEscadaAlta"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_poste")
+
+[node name="CercaLar1" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.5, 2.0, 7.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/CercaLar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("41")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/CercaLar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cerca")
+
+[node name="CercaLar2" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.5, 2.0, 7.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/CercaLar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+flip_h = true
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("41")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/CercaLar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cerca")
+
+[node name="CercaViajantes1" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0.0, 29.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/CercaViajantes1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("41")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/CercaViajantes1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cerca")
+
+[node name="CercaViajantes2" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0.0, 29.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/CercaViajantes2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+flip_h = true
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("41")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/CercaViajantes2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cerca")
+
+[node name="CercaSulOeste" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.0, 29.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/CercaSulOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("41")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/CercaSulOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cerca")
+
+[node name="MuroQuebradoBaixo1" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0.0, 17.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/MuroQuebradoBaixo1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("42")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/MuroQuebradoBaixo1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cerca")
+
+[node name="MuroQuebradoBaixo2" type="StaticBody3D" parent="PostesEProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0.0, 17.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="PostesEProps/MuroQuebradoBaixo2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+flip_h = true
+pixel_size = 0.0085
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("42")
+
+[node name="Colisao" type="CollisionShape3D" parent="PostesEProps/MuroQuebradoBaixo2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_cerca")
+
+[node name="NaturezaEDetalhes" type="Node3D" parent="."]
+
+[node name="CarvalhoN1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0, 4.700, -16.8)
+pixel_size = 0.011
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("32")
+
+[node name="PinheiroN1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 4.950, -17.2)
+flip_h = true
+pixel_size = 0.0115
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("33")
+
+[node name="CarvalhoN2" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 4.700, -16.8)
+flip_h = true
+pixel_size = 0.011
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("32")
+
+[node name="PinheiroN2" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 4.950, -16.2)
+pixel_size = 0.0115
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("33")
+
+[node name="PinheiroLar1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.5, 4.950, -9.0)
+pixel_size = 0.0115
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("33")
+
+[node name="CarvalhoLar1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.0, 4.700, -1.0)
+flip_h = true
+pixel_size = 0.011
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("32")
+
+[node name="ArvoreJovemLar" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.2, 4.000, -8.8)
+pixel_size = 0.0095
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("34")
+
+[node name="PinheiroLar2" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.5, 4.950, 9.8)
+flip_h = true
+pixel_size = 0.0115
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("33")
+
+[node name="CarvalhoLar2" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 4.700, 9.5)
+pixel_size = 0.011
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("32")
+
+[node name="PinheiroOrsino1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 8.150, -13.5)
+pixel_size = 0.0115
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("33")
+
+[node name="CarvalhoOrsino1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.5, 7.900, -13.8)
+flip_h = true
+pixel_size = 0.011
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("32")
+
+[node name="PinheiroOrsino2" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.5, 8.150, -11.5)
+flip_h = true
+pixel_size = 0.0115
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("33")
+
+[node name="CarvalhoOrsino2" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.5, 7.900, -2.5)
+pixel_size = 0.011
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("32")
+
+[node name="ArvoreJovemOrsino" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.0, 7.200, 6.2)
+flip_h = true
+pixel_size = 0.0095
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("34")
+
+[node name="PinheiroOrsinoS" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 8.150, 13.5)
+pixel_size = 0.0115
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("33")
+
+[node name="CarvalhoAcad1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.0, 2.700, 17.0)
+pixel_size = 0.011
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("32")
+
+[node name="PinheiroAcad1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.5, 2.950, 27.5)
+flip_h = true
+pixel_size = 0.0115
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("33")
+
+[node name="CarvalhoSul1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 2.700, 34.5)
+pixel_size = 0.011
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("32")
+
+[node name="PinheiroSul1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 2.950, 34.8)
+flip_h = true
+pixel_size = 0.0115
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("33")
+
+[node name="CarvalhoViaj1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5, 2.700, 21.5)
+pixel_size = 0.011
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("32")
+
+[node name="PinheiroViaj1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 2.950, 30.5)
+pixel_size = 0.0115
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("33")
+
+[node name="ArvoreJovemSul" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 2.000, 22.8)
+flip_h = true
+pixel_size = 0.0095
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("34")
+
+[node name="Arbusto1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 2.950, 9.5)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("35")
+
+[node name="Arbusto2" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2.950, 9.5)
+flip_h = true
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("36")
+
+[node name="Arbusto3" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 6.150, 6.2)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("35")
+
+[node name="Arbusto4" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.5, 6.150, 6.2)
+flip_h = true
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("36")
+
+[node name="Arbusto5" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.0, 2.550, -1.5)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("35")
+
+[node name="Arbusto6" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.0, 2.550, 5.5)
+flip_h = true
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("36")
+
+[node name="Arbusto7" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.0, 0.550, 17.5)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("35")
+
+[node name="Arbusto8" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 0.550, 17.8)
+flip_h = true
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("36")
+
+[node name="Arbusto9" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.550, 21.2)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("35")
+
+[node name="Arbusto10" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.550, 22.0)
+flip_h = true
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("36")
+
+[node name="Arbusto11" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.0, 5.750, 11.8)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("35")
+
+[node name="Arbusto12" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.0, 5.750, 12.2)
+flip_h = true
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("36")
+
+[node name="RochaMusgo1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 2.520, 10.5)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("37")
+
+[node name="RochaMusgo2" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 2.520, 9.5)
+flip_h = true
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("37")
+
+[node name="RochaMusgo3" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.0, 0.580, 17.2)
+pixel_size = 0.0072
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("37")
+
+[node name="RochaMusgo4" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.0, 0.580, 31.5)
+flip_h = true
+pixel_size = 0.0072
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("37")
+
+[node name="RochaMusgo5" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.8, 5.720, -3.5)
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("37")
+
+[node name="RochaMusgo6" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.5, 2.520, 4.2)
+flip_h = true
+pixel_size = 0.0068
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("37")
+
+[node name="Tufo1" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0.280, 19.5)
+pixel_size = 0.006
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("38")
+
+[node name="Tufo2" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.280, 20.4)
+flip_h = true
+pixel_size = 0.006
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("39")
+
+[node name="Tufo3" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.280, 27.5)
+pixel_size = 0.006
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("40")
+
+[node name="Tufo4" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.280, 31.2)
+flip_h = true
+pixel_size = 0.006
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("38")
+
+[node name="Tufo5" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 2.280, 5.5)
+pixel_size = 0.006
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("39")
+
+[node name="Tufo6" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.5, 2.280, 5.8)
+flip_h = true
+pixel_size = 0.006
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("40")
+
+[node name="Tufo7" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.2, 5.480, 3.8)
+pixel_size = 0.006
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("38")
+
+[node name="Tufo8" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.2, 5.480, 3.5)
+flip_h = true
+pixel_size = 0.006
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("39")
+
+[node name="Tufo9" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0.280, 29.8)
+pixel_size = 0.006
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("40")
+
+[node name="Tufo10" type="Sprite3D" parent="NaturezaEDetalhes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0.280, 29.5)
+flip_h = true
+pixel_size = 0.006
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("38")
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="Mercador" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.0, -4.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Mercador da Praça"
+falas_padrao = PackedStringArray("Mercador: Dia agitado em Valbrasa, rapazes. As rotas do norte foram fechadas depois dos boatos da fuga.", "Mercador: Se forem descer a Trilha Sul até o acampamento abandonado, cuidado com os lobos e o cogumelo bruto.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/Mercador"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+pixel_size = 0.0055
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("43")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/Mercador"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="Moradora" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.0, -3.8)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Moradora da Praça"
+falas_padrao = PackedStringArray("Moradora: Olha lá para cima, na colina da mansão... Os guardas do Ancião Orsino não param de vigiar desde ontem.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/Moradora"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+flip_h = true
+pixel_size = 0.0055
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("44")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/Moradora"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="MoradorCasaco" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 2.0, 1.4)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Morador"
+falas_padrao = PackedStringArray("Morador: Subir aquela escadaria até a mansão cansa só de olhar, mas a vista de Valbrasa lá de cima é a mais bonita da região.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/MoradorCasaco"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+flip_h = true
+pixel_size = 0.0055
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("45")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/MoradorCasaco"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="Viajante" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0.0, 24.8)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Viajante"
+falas_padrao = PackedStringArray("Viajante: Vim pela Trilha Sul antes do anoitecer. O acampamento fora dos muros está tomado por monstros — nem cheguei perto!")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/Viajante"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+flip_h = true
+pixel_size = 0.0055
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("46")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/Viajante"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="CriancaPraca" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.0, 5.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Criança"
+falas_padrao = PackedStringArray("Criança: Ei! Vocês dois são da Academia de Mercenários, né? Que legal!")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/CriancaPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+pixel_size = 0.0046
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("47")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/CriancaPraca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="Gaspar" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.2, 2.0, -0.5)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Gaspar"
+arquivo_dialogo = "res://dados/dialogos/gaspar_capitulo1.json"
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/Gaspar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+pixel_size = 0.0056
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("46")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/Gaspar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="CriancaOrfanato1" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.0, 2.0, 3.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Criança do Lar"
+falas_padrao = PackedStringArray("Criança: Dante! Kael! A Marta deixou a lareira acesa lá dentro do Lar do Amanhecer.", "Criança: O vovô Gaspar estava esperando vocês ali perto da porta.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/CriancaOrfanato1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+pixel_size = 0.0046
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("47")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/CriancaOrfanato1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="InstrutorAcademia" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.4, 0.0, 23.0)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Instrutor da Academia"
+falas_padrao = PackedStringArray("Instrutor: Bom ver vocês por aqui, irmãos. O Mestre Varek está no salão interno passando as ordens de hoje.", "Instrutor: Entrem pela porta da Academia se quiserem falar com ele ou ir para o treino de combate.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/InstrutorAcademia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+flip_h = true
+pixel_size = 0.0056
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("48")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/InstrutorAcademia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="RecrutaAcademia" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, 0.0, 25.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Recruta"
+falas_padrao = PackedStringArray("Recruta: Dizem que o acampamento abandonado depois da Trilha Sul ainda tem destroços da última patrulha.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaAcademia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+pixel_size = 0.0054
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("49")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/RecrutaAcademia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="GuardaOrsinoEsq" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.5, 5.2, 1.6)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Guarda de Orsino"
+falas_padrao = PackedStringArray("Guarda de Orsino: A mansão do Ancião Orsino está fechada para visitas hoje.", "Guarda de Orsino: Ordens diretas do conselho após os incidentes recentes com os prisioneiros.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/GuardaOrsinoEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+pixel_size = 0.0055
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("48")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/GuardaOrsinoEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="GuardaOrsinoDir" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.5, 5.2, 1.6)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Guarda de Orsino"
+falas_padrao = PackedStringArray("Guarda de Orsino: Mantenham distância da entrada, jovens. Apenas mensageiros autorizados como o senhor Gaspar podem entrar.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/GuardaOrsinoDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+flip_h = true
+pixel_size = 0.0055
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("48")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/GuardaOrsinoDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="GuardaPortaoSul" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.0, 33.0)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Guarda do Portão Sul"
+falas_padrao = PackedStringArray("Guarda do Portão Sul: Atenção, recrutas! Além deste portão fica a Trilha Sul e o Acampamento Abandonado.", "Guarda do Portão Sul: Há slimes, lobos, aranhas, morcegos e um cogumelo bruto por lá. Só saiam se estiverem prontos para lutar!")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/GuardaPortaoSul"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+flip_h = true
+pixel_size = 0.0055
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("48")
+
+[node name="ColisaoBase" type="CollisionShape3D" parent="NPCs/GuardaPortaoSul"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="Portais" type="Node3D" parent="."]
+
+[node name="PortalTrilhaSul" type="Node3D" parent="Portais"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 34.4)
+script = ExtResource("4")
+texto_acao = "Sair para a Trilha Sul (Combate)"
+cena_destino = "res://cenas/cidades/trilha_sul_3d.tscn"
+spawn_destino = "entrada_norte"
+raio_interacao = 2.8
+
+[node name="Anel" type="MeshInstance3D" parent="Portais/PortalTrilhaSul"]
+mesh = SubResource("mesh_portal_anel")
+
+[node name="PortalLarDoAmanhecer" type="Node3D" parent="Portais"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.5, 2.04, -1.2)
+script = ExtResource("4")
+texto_acao = "Entrar no Lar do Amanhecer"
+cena_destino = "res://cenas/interiores/lar_do_amanhecer_interior_3d.tscn"
+spawn_destino = "entrada_porta"
+raio_interacao = 2.4
+
+[node name="Anel" type="MeshInstance3D" parent="Portais/PortalLarDoAmanhecer"]
+mesh = SubResource("mesh_portal_anel")
+
+[node name="PortalAcademia" type="Node3D" parent="Portais"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.0, 0.04, 21.3)
+script = ExtResource("4")
+texto_acao = "Entrar na Academia de Mercenários"
+cena_destino = "res://cenas/interiores/academia_interior_3d.tscn"
+spawn_destino = "entrada_porta"
+raio_interacao = 2.4
+
+[node name="Anel" type="MeshInstance3D" parent="Portais/PortalAcademia"]
+mesh = SubResource("mesh_portal_anel")
+
+[node name="MarcadoresSpawn" type="Node3D" parent="."]
+
+[node name="portao_sul" type="Marker3D" parent="MarcadoresSpawn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 31.8)
+
+[node name="porta_lar" type="Marker3D" parent="MarcadoresSpawn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.5, 2.05, 0.0)
+
+[node name="porta_academia" type="Marker3D" parent="MarcadoresSpawn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.0, 0.05, 22.8)
+
+[node name="LimitesMapa" type="Node3D" parent="."]
+
+[node name="LimiteNorte" type="StaticBody3D" parent="LimitesMapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.5, -13.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Colisao" type="CollisionShape3D" parent="LimitesMapa/LimiteNorte"]
+shape = SubResource("shape_limite_h")
+
+[node name="LimiteSul" type="StaticBody3D" parent="LimitesMapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.5, 36.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Colisao" type="CollisionShape3D" parent="LimitesMapa/LimiteSul"]
+shape = SubResource("shape_limite_h")
+
+[node name="LimiteOeste" type="StaticBody3D" parent="LimitesMapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.0, 4.5, 11)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Colisao" type="CollisionShape3D" parent="LimitesMapa/LimiteOeste"]
+shape = SubResource("shape_limite_v")
+
+[node name="LimiteLeste" type="StaticBody3D" parent="LimitesMapa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.5, 4.5, 11)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Colisao" type="CollisionShape3D" parent="LimitesMapa/LimiteLeste"]
+shape = SubResource("shape_limite_v")
+
+[node name="Dante" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 2.05, 4.5)
+modo_exploracao = true
+
+[node name="Kael" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 2.05, 4.8)
+modo_exploracao = true
+
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, 0, 14, 14)
-projection = 1
-size = 18.0
+transform = Transform3D(1, 0, 0, 0, 0.90, 0.43, 0, -0.43, 0.90, 0, 9.6, 19.3)
+attributes = SubResource("cam_attr_hd2d")
+current = true
+fov = 35.0
+far = 180.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TituloArea" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 760.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.96, 0.91, 0.78, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 26
+text = "Valbrasa — Praça Central"
+
+[node name="DicaControles" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 52.0
+offset_right = 900.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.88, 0.85, 0.78, 0.9)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 17
+text = "WASD/Setas: andar   Shift: correr   Tab: trocar irmão   E: conversar / entrar"
+
+[node name="AvisoInteracao" type="Label" parent="HUD"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -132.0
+offset_right = 240.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 22
+text = "[E] Conversar"
+horizontal_alignment = 1
+
+[node name="PainelDialogo" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -158.0
+offset_right = 460.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("style_dialogo")
+
+[node name="Margem" type="MarginContainer" parent="HUD/PainelDialogo"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="Caixa" type="VBoxContainer" parent="HUD/PainelDialogo/Margem"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NomeFala" type="Label" parent="HUD/PainelDialogo/Margem/Caixa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.8, 0.45, 1)
+theme_override_font_sizes/font_size = 22
+text = "Gaspar"
+
+[node name="TextoFala" type="Label" parent="HUD/PainelDialogo/Margem/Caixa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 19
+text = "..."
+autowrap_mode = 3
+
+[node name="DicaAvancar" type="Label" parent="HUD/PainelDialogo/Margem/Caixa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.68, 0.6, 0.85)
+theme_override_font_sizes/font_size = 14
+text = "[E] ou [Espaço] continuar"
+horizontal_alignment = 2
+
+[node name="RetratoAtivo" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -196.0
+offset_right = 168.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="NomeAtivo" type="Label" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_top = -62.0
+offset_right = 420.0
+offset_bottom = -22.0
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 26
+text = "Dante"
+
