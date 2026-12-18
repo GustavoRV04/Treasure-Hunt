@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=82 format=3]
+[gd_resource type="SpriteFrames" load_steps=94 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Ataque1/east/frame_000.png" id="1"]
 [ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Ataque1/east/frame_001.png" id="2"]
@@ -81,6 +81,18 @@
 [ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Run/south/frame_006.png" id="79"]
 [ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Run/south/frame_007.png" id="80"]
 [ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Run/south/frame_008.png" id="81"]
+[ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Defesa/east/frame_000.png" id="82"]
+[ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Defesa/east/frame_001.png" id="83"]
+[ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Defesa/east/frame_002.png" id="84"]
+[ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Defesa/east/frame_003.png" id="85"]
+[ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Defesa/north/frame_000.png" id="86"]
+[ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Defesa/north/frame_001.png" id="87"]
+[ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Defesa/north/frame_002.png" id="88"]
+[ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Defesa/north/frame_003.png" id="89"]
+[ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Defesa/south/frame_000.png" id="90"]
+[ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Defesa/south/frame_001.png" id="91"]
+[ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Defesa/south/frame_002.png" id="92"]
+[ext_resource type="Texture2D" path="res://assets/personagens/dante/animations/Defesa/south/frame_003.png" id="93"]
 
 [resource]
 animations = [{
@@ -371,4 +383,55 @@ animations = [{
 "loop": true,
 "name": &"run_south",
 "speed": 11
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("82")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85")
+}],
+"loop": true,
+"name": &"guard_east",
+"speed": 6
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("86")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89")
+}],
+"loop": true,
+"name": &"guard_north",
+"speed": 6
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("90")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92")
+}, {
+"duration": 1.0,
+"texture": ExtResource("93")
+}],
+"loop": true,
+"name": &"guard_south",
+"speed": 6
 }]

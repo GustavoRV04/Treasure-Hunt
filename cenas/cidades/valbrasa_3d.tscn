@@ -50,6 +50,7 @@
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/guarda-alabarda.png" id="48"]
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/recruta.png" id="49"]
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/morador-verde.png" id="50"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/palicada_3d.tscn" id="51"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.32, 0.54, 0.80, 1)
@@ -210,19 +211,19 @@ size = Vector2(20, 15)
 
 [sub_resource type="PlaneMesh" id="mesh_estrada_sul"]
 material = SubResource("mat_terra_estrada")
-size = Vector2(6.8, 24)
+size = Vector2(6.8, 21)
 
 [sub_resource type="PlaneMesh" id="mesh_estrada_oeste"]
 material = SubResource("mat_terra_h")
-size = Vector2(22, 4.4)
+size = Vector2(16, 4.4)
 
 [sub_resource type="PlaneMesh" id="mesh_estrada_academia"]
 material = SubResource("mat_terra_h")
-size = Vector2(24, 4.2)
+size = Vector2(15.6, 4.2)
 
 [sub_resource type="PlaneMesh" id="mesh_estrada_viajantes"]
 material = SubResource("mat_terra_h")
-size = Vector2(24, 3.8)
+size = Vector2(22.6, 3.8)
 
 [sub_resource type="BoxMesh" id="mesh_degrau_sul"]
 material = SubResource("mat_pedra_escura")
@@ -420,35 +421,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 shape = SubResource("shape_plato2")
 
 [node name="ChaoPracaCentral" type="MeshInstance3D" parent="TerrenoENiveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.028, -0.5)
 mesh = SubResource("mesh_praca_calca")
 
 [node name="ChaoLarDoAmanhecer" type="MeshInstance3D" parent="TerrenoENiveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 2.02, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 2.028, 0.5)
 mesh = SubResource("mesh_patio_lar")
 
 [node name="ChaoMansaoOrsino" type="MeshInstance3D" parent="TerrenoENiveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 5.22, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 5.228, 0.5)
 mesh = SubResource("mesh_patio_mansao")
 
 [node name="ChaoAcademia" type="MeshInstance3D" parent="TerrenoENiveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.02, 23.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.028, 23.5)
 mesh = SubResource("mesh_patio_academia")
 
 [node name="EstradaSul" type="MeshInstance3D" parent="TerrenoENiveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 28)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024, 26.5)
 mesh = SubResource("mesh_estrada_sul")
 
 [node name="EstradaOeste" type="MeshInstance3D" parent="TerrenoENiveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2.015, 2.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 2.018, 2.2)
 mesh = SubResource("mesh_estrada_oeste")
 
 [node name="EstradaAcademia" type="MeshInstance3D" parent="TerrenoENiveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.015, 24.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 0.018, 24.5)
 mesh = SubResource("mesh_estrada_academia")
 
 [node name="EstradaViajantes" type="MeshInstance3D" parent="TerrenoENiveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.015, 25.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 0.018, 25.5)
 mesh = SubResource("mesh_estrada_viajantes")
 
 
@@ -992,31 +993,29 @@ shape = SubResource("shape_torre_sul")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
 mesh = SubResource("mesh_viga_portao")
 
-[node name="PalisadaOeste" type="StaticBody3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 0, 0)
-collision_layer = 1
-collision_mask = 0
+[node name="PalicadaOeste1" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao" instance=ExtResource("51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0, 0)
 
-[node name="Malha" type="MeshInstance3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/PalisadaOeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-mesh = SubResource("mesh_palisada_sul")
+[node name="PalicadaOeste2" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao" instance=ExtResource("51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.2, 0, 0)
 
-[node name="Colisao" type="CollisionShape3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/PalisadaOeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-shape = SubResource("shape_palisada_sul")
+[node name="PalicadaOeste3" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao" instance=ExtResource("51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 0, 0)
 
-[node name="PalisadaLeste" type="StaticBody3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 0, 0)
-collision_layer = 1
-collision_mask = 0
+[node name="PalicadaOeste4" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao" instance=ExtResource("51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.2, 0, 0)
 
-[node name="Malha" type="MeshInstance3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/PalisadaLeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-mesh = SubResource("mesh_palisada_sul")
+[node name="PalicadaLeste1" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao" instance=ExtResource("51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 0, 0)
 
-[node name="Colisao" type="CollisionShape3D" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao/PalisadaLeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-shape = SubResource("shape_palisada_sul")
+[node name="PalicadaLeste2" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao" instance=ExtResource("51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, 0)
+
+[node name="PalicadaLeste3" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao" instance=ExtResource("51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0, 0)
+
+[node name="PalicadaLeste4" parent="DistritoBaixoAcademiaESul/PortaoSulConstrucao" instance=ExtResource("51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, 0, 0)
 
 
 [node name="PostesEProps" type="Node3D" parent="."]

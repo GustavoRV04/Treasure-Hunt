@@ -38,6 +38,8 @@ func _ready() -> void:
 		irmao.modo_exploracao = false
 		irmao.disparar_flecha.connect(_criar_flecha)
 		irmao.caiu.connect(_ao_irmao_cair)
+		if irmao.has_signal("bloqueou_ataque"):
+			irmao.bloqueou_ataque.connect(_ao_dante_bloquear)
 		var rotulo := irmao.get_node_or_null("Rotulo") as Node3D
 		if rotulo != null:
 			rotulo.visible = false
@@ -91,11 +93,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		_trocar_lider()
 		get_viewport().set_input_as_handled()
 	elif (tecla == KEY_E or tecla == KEY_ENTER or tecla == KEY_KP_ENTER) and _portal_proximo != null:
+		get_viewport().set_input_as_handled()
 		_ativar_portal(_portal_proximo)
-		get_viewport().set_input_as_handled()
 	elif tecla == KEY_R:
-		_recarregar_trilha()
 		get_viewport().set_input_as_handled()
+		_recarregar_trilha()
 
 
 func _process(delta: float) -> void:
@@ -165,7 +167,7 @@ func _ativar_portal(portal: Node3D) -> void:
 	_trocando_cena = true
 	EstadoMundo.spawn_destino = String(portal.get("spawn_destino"))
 	EstadoMundo.lider_ativo = _lider.nome_personagem
-	get_tree().change_scene_to_file(destino)
+	get_tree().call_deferred("change_scene_to_file", destino)
 
 
 func _criar_flecha(origem: Vector3, direcao: Vector3, dano: int) -> void:
@@ -202,6 +204,13 @@ func _ao_monstro_morrer() -> void:
 		_mostrar_mensagem("Monstro derrotado! Restam %d na trilha." % restantes)
 
 
+func _ao_dante_bloquear(perfeito: bool) -> void:
+	if perfeito:
+		_mostrar_mensagem("Defesa perfeita! Dante bloqueou e repeliu o ataque!")
+	else:
+		_mostrar_mensagem("Dante defendeu o ataque!")
+
+
 func _ao_irmao_cair(nome: String) -> void:
 	_mostrar_mensagem("%s caiu! Recuando para a entrada da trilha..." % nome)
 	var marcador := get_node_or_null("MarcadoresSpawn/entrada_norte") as Node3D
@@ -214,7 +223,7 @@ func _recarregar_trilha() -> void:
 	_trocando_cena = true
 	EstadoMundo.spawn_destino = "entrada_norte"
 	EstadoMundo.lider_ativo = _lider.nome_personagem
-	get_tree().reload_current_scene()
+	get_tree().call_deferred("reload_current_scene")
 
 
 func _atualizar_zona() -> void:

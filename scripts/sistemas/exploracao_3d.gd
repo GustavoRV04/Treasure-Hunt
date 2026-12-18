@@ -82,14 +82,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif tecla == KEY_E or tecla == KEY_ENTER or tecla == KEY_KP_ENTER:
 		if _portal_proximo != null and (_npc_proximo == null or _lider.global_position.distance_to(_portal_proximo.global_position) < _lider.global_position.distance_to(_npc_proximo.global_position)):
-			_ativar_portal(_portal_proximo)
 			get_viewport().set_input_as_handled()
+			_ativar_portal(_portal_proximo)
 		elif _npc_proximo != null:
+			get_viewport().set_input_as_handled()
 			_iniciar_dialogo(_npc_proximo)
-			get_viewport().set_input_as_handled()
 		elif _portal_proximo != null:
-			_ativar_portal(_portal_proximo)
 			get_viewport().set_input_as_handled()
+			_ativar_portal(_portal_proximo)
 
 
 func _process(delta: float) -> void:
@@ -177,7 +177,7 @@ func _ativar_portal(portal: Node3D) -> void:
 	_trocando_cena = true
 	EstadoMundo.spawn_destino = String(portal.get("spawn_destino"))
 	EstadoMundo.lider_ativo = _lider.nome_personagem
-	get_tree().change_scene_to_file(destino)
+	get_tree().call_deferred("change_scene_to_file", destino)
 
 
 func _iniciar_dialogo(npc: Node3D) -> void:

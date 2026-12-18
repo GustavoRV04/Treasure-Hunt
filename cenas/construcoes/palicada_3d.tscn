@@ -1,0 +1,205 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/madeira_vertical.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/madeira_viga.png" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat_tronco"]
+albedo_color = Color(0.86, 0.78, 0.68, 1)
+albedo_texture = ExtResource("1")
+roughness = 0.92
+uv1_triplanar = true
+uv1_scale = Vector3(0.75, 0.75, 0.75)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_ponta"]
+albedo_color = Color(1.0, 0.91, 0.76, 1)
+albedo_texture = ExtResource("1")
+roughness = 0.88
+uv1_triplanar = true
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_travessa"]
+albedo_color = Color(0.76, 0.66, 0.56, 1)
+albedo_texture = ExtResource("2")
+roughness = 0.9
+uv1_triplanar = true
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_corda"]
+albedo_color = Color(0.32, 0.25, 0.18, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="mesh_tronco_a"]
+material = SubResource("mat_tronco")
+top_radius = 0.175
+bottom_radius = 0.195
+height = 1.95
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="mesh_tronco_b"]
+material = SubResource("mat_tronco")
+top_radius = 0.17
+bottom_radius = 0.19
+height = 1.78
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="mesh_tronco_c"]
+material = SubResource("mat_tronco")
+top_radius = 0.18
+bottom_radius = 0.20
+height = 2.08
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="mesh_ponta"]
+material = SubResource("mat_ponta")
+top_radius = 0.014
+bottom_radius = 0.175
+height = 0.56
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="mesh_travessa"]
+material = SubResource("mat_travessa")
+size = Vector3(4.02, 0.17, 0.15)
+
+[sub_resource type="BoxMesh" id="mesh_corda"]
+material = SubResource("mat_corda")
+size = Vector3(4.04, 0.09, 0.42)
+
+[sub_resource type="BoxShape3D" id="shape_palicada"]
+size = Vector3(4.0, 2.4, 0.48)
+
+[node name="Palicada3D" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Colisao" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("shape_palicada")
+
+[node name="TravessaInf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, -0.18)
+mesh = SubResource("mesh_travessa")
+
+[node name="TravessaSup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, -0.18)
+mesh = SubResource("mesh_travessa")
+
+[node name="AmarracaoInf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0.0)
+mesh = SubResource("mesh_corda")
+
+[node name="AmarracaoSup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, 0.0)
+mesh = SubResource("mesh_corda")
+
+[node name="Estaca1" type="Node3D" parent="."]
+transform = Transform3D(0.99980, -0.02000, 0, 0.02000, 0.99980, 0, 0, 0, 1, -1.80, 0, 0)
+
+[node name="Tronco" type="MeshInstance3D" parent="Estaca1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+mesh = SubResource("mesh_tronco_a")
+
+[node name="Ponta" type="MeshInstance3D" parent="Estaca1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.220, 0)
+mesh = SubResource("mesh_ponta")
+
+[node name="Estaca2" type="Node3D" parent="."]
+transform = Transform3D(0.99969, 0.02500, 0, -0.02500, 0.99969, 0, 0, 0, 1, -1.40, 0, 0)
+
+[node name="Tronco" type="MeshInstance3D" parent="Estaca2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.040, 0)
+mesh = SubResource("mesh_tronco_c")
+
+[node name="Ponta" type="MeshInstance3D" parent="Estaca2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.350, 0)
+mesh = SubResource("mesh_ponta")
+
+[node name="Estaca3" type="Node3D" parent="."]
+transform = Transform3D(0.99989, -0.01500, 0, 0.01500, 0.99989, 0, 0, 0, 1, -1.00, 0, 0)
+
+[node name="Tronco" type="MeshInstance3D" parent="Estaca3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.890, 0)
+mesh = SubResource("mesh_tronco_b")
+
+[node name="Ponta" type="MeshInstance3D" parent="Estaca3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.050, 0)
+mesh = SubResource("mesh_ponta")
+
+[node name="Estaca4" type="Node3D" parent="."]
+transform = Transform3D(0.99989, 0.01500, 0, -0.01500, 0.99989, 0, 0, 0, 1, -0.60, 0, 0)
+
+[node name="Tronco" type="MeshInstance3D" parent="Estaca4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+mesh = SubResource("mesh_tronco_a")
+
+[node name="Ponta" type="MeshInstance3D" parent="Estaca4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.220, 0)
+mesh = SubResource("mesh_ponta")
+
+[node name="Estaca5" type="Node3D" parent="."]
+transform = Transform3D(0.99980, -0.02000, 0, 0.02000, 0.99980, 0, 0, 0, 1, -0.20, 0, 0)
+
+[node name="Tronco" type="MeshInstance3D" parent="Estaca5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.040, 0)
+mesh = SubResource("mesh_tronco_c")
+
+[node name="Ponta" type="MeshInstance3D" parent="Estaca5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.350, 0)
+mesh = SubResource("mesh_ponta")
+
+[node name="Estaca6" type="Node3D" parent="."]
+transform = Transform3D(0.99980, 0.02000, 0, -0.02000, 0.99980, 0, 0, 0, 1, 0.20, 0, 0)
+
+[node name="Tronco" type="MeshInstance3D" parent="Estaca6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.890, 0)
+mesh = SubResource("mesh_tronco_b")
+
+[node name="Ponta" type="MeshInstance3D" parent="Estaca6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.050, 0)
+mesh = SubResource("mesh_ponta")
+
+[node name="Estaca7" type="Node3D" parent="."]
+transform = Transform3D(0.99984, -0.01800, 0, 0.01800, 0.99984, 0, 0, 0, 1, 0.60, 0, 0)
+
+[node name="Tronco" type="MeshInstance3D" parent="Estaca7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+mesh = SubResource("mesh_tronco_a")
+
+[node name="Ponta" type="MeshInstance3D" parent="Estaca7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.220, 0)
+mesh = SubResource("mesh_ponta")
+
+[node name="Estaca8" type="Node3D" parent="."]
+transform = Transform3D(0.99993, 0.01200, 0, -0.01200, 0.99993, 0, 0, 0, 1, 1.00, 0, 0)
+
+[node name="Tronco" type="MeshInstance3D" parent="Estaca8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.040, 0)
+mesh = SubResource("mesh_tronco_c")
+
+[node name="Ponta" type="MeshInstance3D" parent="Estaca8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.350, 0)
+mesh = SubResource("mesh_ponta")
+
+[node name="Estaca9" type="Node3D" parent="."]
+transform = Transform3D(0.99976, -0.02200, 0, 0.02200, 0.99976, 0, 0, 0, 1, 1.40, 0, 0)
+
+[node name="Tronco" type="MeshInstance3D" parent="Estaca9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+mesh = SubResource("mesh_tronco_a")
+
+[node name="Ponta" type="MeshInstance3D" parent="Estaca9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.220, 0)
+mesh = SubResource("mesh_ponta")
+
+[node name="Estaca10" type="Node3D" parent="."]
+transform = Transform3D(0.99984, 0.01800, 0, -0.01800, 0.99984, 0, 0, 0, 1, 1.80, 0, 0)
+
+[node name="Tronco" type="MeshInstance3D" parent="Estaca10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.890, 0)
+mesh = SubResource("mesh_tronco_b")
+
+[node name="Ponta" type="MeshInstance3D" parent="Estaca10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.050, 0)
+mesh = SubResource("mesh_ponta")

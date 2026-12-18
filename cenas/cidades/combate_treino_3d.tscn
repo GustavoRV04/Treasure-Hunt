@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/natureza/arbusto-2.png" id="28"]
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/natureza/rocha-musgo.png" id="29"]
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/poste-lanterna.png" id="30"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/palicada_3d.tscn" id="31"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.18, 0.22, 0.34, 1)
@@ -499,40 +500,11 @@ texture = ExtResource("21")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 shape = SubResource("shape_poste")
 
-[node name="PalicadaQuebrada1" type="StaticBody3D" parent="AcampamentoProps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -8.5)
-collision_layer = 1
-collision_mask = 0
+[node name="PalicadaQuebrada1" parent="AcampamentoProps" instance=ExtResource("31")]
+transform = Transform3D(0.96, 0, 0.28, 0, 0.92, 0, -0.28, 0, 0.96, -12.0, 0, -8.6)
 
-[node name="Sprite" type="Sprite3D" parent="AcampamentoProps/PalicadaQuebrada1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
-pixel_size = 0.0095
-shaded = true
-alpha_cut = 1
-texture_filter = 0
-texture = ExtResource("22")
-
-[node name="Colisao" type="CollisionShape3D" parent="AcampamentoProps/PalicadaQuebrada1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
-shape = SubResource("shape_muro_prop")
-
-[node name="PalicadaQuebrada2" type="StaticBody3D" parent="AcampamentoProps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -8.2)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Sprite" type="Sprite3D" parent="AcampamentoProps/PalicadaQuebrada2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
-flip_h = true
-pixel_size = 0.0095
-shaded = true
-alpha_cut = 1
-texture_filter = 0
-texture = ExtResource("22")
-
-[node name="Colisao" type="CollisionShape3D" parent="AcampamentoProps/PalicadaQuebrada2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
-shape = SubResource("shape_muro_prop")
+[node name="PalicadaQuebrada2" parent="AcampamentoProps" instance=ExtResource("31")]
+transform = Transform3D(0.96, 0, -0.28, 0, 0.92, 0, 0.28, 0, 0.96, 12.0, 0, -8.4)
 
 [node name="MuroArruinadoSul" type="StaticBody3D" parent="AcampamentoProps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 10.6)
@@ -849,7 +821,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 17
-text = "WASD/Setas: andar   Espaço/J: atacar   Shift/K: esquivar   Tab: trocar irmão   1-5: monstro   R: reiniciar"
+text = "WASD: andar   Botão Esq: atacar   Botão Dir (Dante): defender   Shift/K: esquivar   Tab: trocar   1-5: monstro"
 
 [node name="Estado" type="Label" parent="HUD"]
 offset_left = 20.0

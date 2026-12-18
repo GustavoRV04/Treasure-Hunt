@@ -95,15 +95,22 @@ func receber_dano(valor: int, origem: Vector3 = Vector3.ZERO) -> void:
 	vida -= valor
 	_flash = 0.16
 	if origem != Vector3.ZERO:
-		var afastar := global_position - origem
-		afastar.y = 0.0
-		if afastar != Vector3.ZERO:
-			_empurrao = afastar.normalized() * 4.5
+		empurrar_de(origem, 4.5)
 	_atualizar_rotulo()
 	if vida <= 0:
 		_morto = true
 		morreu.emit()
 		queue_free()
+
+
+func empurrar_de(origem: Vector3, forca: float = 5.5) -> void:
+	if _morto:
+		return
+	var afastar := global_position - origem
+	afastar.y = 0.0
+	if afastar != Vector3.ZERO:
+		_empurrao = afastar.normalized() * forca
+		_recarga = maxf(_recarga, 0.55)
 
 
 func _irmao_mais_proximo() -> Node3D:

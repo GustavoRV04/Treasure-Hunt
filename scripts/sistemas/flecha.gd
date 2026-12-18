@@ -3,7 +3,7 @@ extends Area3D
 ## Modelo provisório (haste alongada); trocar a malha/sprite depois.
 
 var direcao: Vector3 = Vector3(0.0, 0.0, -1.0)
-var velocidade: float = 15.0
+var velocidade: float = 18.0
 var dano: int = 9
 var _tempo_vida: float = 1.6
 

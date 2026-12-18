@@ -44,6 +44,8 @@ func _ready() -> void:
 	for irmao in [_dante, _kael]:
 		irmao.disparar_flecha.connect(_criar_flecha)
 		irmao.caiu.connect(_ao_irmao_cair)
+		if irmao.has_signal("bloqueou_ataque"):
+			irmao.bloqueou_ataque.connect(_ao_dante_bloquear)
 	var monstro := get_node_or_null("LoboInimigo")
 	if monstro != null:
 		_posicao_monstro = monstro.global_position
@@ -65,13 +67,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif tecla == KEY_R:
 			_reiniciar()
 		elif (tecla == KEY_E or tecla == KEY_ENTER or tecla == KEY_KP_ENTER) and _portal_proximo != null:
-			_ativar_portal(_portal_proximo)
 			get_viewport().set_input_as_handled()
+			_ativar_portal(_portal_proximo)
 		elif tecla == KEY_ESCAPE:
+			get_viewport().set_input_as_handled()
 			_trocando_cena = true
 			EstadoMundo.spawn_destino = "portao_sul"
 			EstadoMundo.lider_ativo = _lider.nome_personagem
-			get_tree().change_scene_to_file("res://cenas/cidades/valbrasa_3d.tscn")
+			get_tree().call_deferred("change_scene_to_file", "res://cenas/cidades/valbrasa_3d.tscn")
 		elif tecla >= KEY_1 and tecla <= KEY_5:
 			_trocar_monstro_treino(tecla - KEY_1)
 
@@ -127,7 +130,7 @@ func _ativar_portal(portal: Node3D) -> void:
 	_trocando_cena = true
 	EstadoMundo.spawn_destino = String(portal.get("spawn_destino"))
 	EstadoMundo.lider_ativo = _lider.nome_personagem
-	get_tree().change_scene_to_file(destino)
+	get_tree().call_deferred("change_scene_to_file", destino)
 
 
 func _registrar_luzes_fogo() -> void:
@@ -222,6 +225,13 @@ func _instanciar_monstro(indice: int) -> void:
 	add_child(novo)
 	novo.global_position = _posicao_monstro
 	novo.morreu.connect(_ao_monstro_morrer)
+
+
+func _ao_dante_bloquear(perfeito: bool) -> void:
+	if perfeito:
+		_mostrar_mensagem("Defesa perfeita! Dante bloqueou e repeliu o ataque!")
+	else:
+		_mostrar_mensagem("Dante defendeu o ataque!")
 
 
 func _ao_irmao_cair(nome: String) -> void:

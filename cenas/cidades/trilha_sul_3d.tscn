@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/barris.png" id="27"]
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/caixas.png" id="28"]
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/carroca.png" id="29"]
+[ext_resource type="PackedScene" path="res://cenas/construcoes/palicada_3d.tscn" id="30"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.28, 0.44, 0.64, 1)
@@ -298,31 +299,23 @@ texture = ExtResource("26")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.0, 0)
 mesh = SubResource("mesh_viga_portao")
 
-[node name="PalisadaOeste" type="StaticBody3D" parent="PortaoNorteValbrasa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, 0)
-collision_layer = 1
-collision_mask = 0
+[node name="PalicadaOeste1" parent="PortaoNorteValbrasa" instance=ExtResource("30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0, 0, 0)
 
-[node name="Malha" type="MeshInstance3D" parent="PortaoNorteValbrasa/PalisadaOeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-mesh = SubResource("mesh_palisada_muro")
+[node name="PalicadaOeste2" parent="PortaoNorteValbrasa" instance=ExtResource("30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0, 0, 0)
 
-[node name="Colisao" type="CollisionShape3D" parent="PortaoNorteValbrasa/PalisadaOeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-shape = SubResource("shape_palisada_muro")
+[node name="PalicadaOeste3" parent="PortaoNorteValbrasa" instance=ExtResource("30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.0, 0, 0)
 
-[node name="PalisadaLeste" type="StaticBody3D" parent="PortaoNorteValbrasa"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 0)
-collision_layer = 1
-collision_mask = 0
+[node name="PalicadaLeste1" parent="PortaoNorteValbrasa" instance=ExtResource("30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.0, 0, 0)
 
-[node name="Malha" type="MeshInstance3D" parent="PortaoNorteValbrasa/PalisadaLeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-mesh = SubResource("mesh_palisada_muro")
+[node name="PalicadaLeste2" parent="PortaoNorteValbrasa" instance=ExtResource("30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0, 0, 0)
 
-[node name="Colisao" type="CollisionShape3D" parent="PortaoNorteValbrasa/PalisadaLeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-shape = SubResource("shape_palisada_muro")
+[node name="PalicadaLeste3" parent="PortaoNorteValbrasa" instance=ExtResource("30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.0, 0, 0)
 
 [node name="Portais" type="Node3D" parent="."]
 
@@ -1099,7 +1092,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 17
-text = "WASD/Setas: andar   Espaço/J: atacar   Shift/K: esquivar   Tab: trocar irmão   E: portão   R: reiniciar"
+text = "WASD: andar   Botão Esq: atacar   Botão Dir (Dante): defender   Shift/K: esquivar   Tab: trocar   E: portão"
 
 [node name="Estado" type="Label" parent="HUD"]
 offset_left = 20.0
