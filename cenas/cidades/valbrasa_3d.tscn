@@ -3567,7 +3567,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/CarrocaSul1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 pixel_size = 0.0082
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3585,7 +3584,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/CarrocaSul2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 pixel_size = 0.0082
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3603,7 +3601,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/CarrocaPraca"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 pixel_size = 0.0082
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3621,7 +3618,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/CarrocaQuartel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 pixel_size = 0.0082
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3639,7 +3635,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BarrisSul1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3657,7 +3652,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BarrisAcad1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3675,7 +3669,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BarrisAcad2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3693,7 +3686,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BarrisPraca1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3711,7 +3703,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BarrisRes1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3729,7 +3720,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BarrisQuartel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3747,7 +3737,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/CaixasSul"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3765,7 +3754,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/CaixasAcad"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3783,7 +3771,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/CaixasPraca"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3801,7 +3788,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/CaixasRes"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3819,7 +3805,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/CaixasPrisao"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3837,7 +3822,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BancoPraca1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3855,7 +3839,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BancoPraca2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3873,7 +3856,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BancoRes1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3891,7 +3873,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BancoRes2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3909,7 +3890,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BancoAcad"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -3999,7 +3979,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/CarrocaCaravana1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
 pixel_size = 0.0085
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -4018,7 +3997,6 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
 flip_h = true
 pixel_size = 0.0085
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -4036,7 +4014,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/CaixasCaravana1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -4054,7 +4031,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BarrisCaravana1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -4072,7 +4048,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BarrisHorta"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -4090,7 +4065,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/CaixasHorta"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -4108,7 +4082,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BancoCaravanas"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 pixel_size = 0.0068
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -4158,7 +4131,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/BancoSul"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
 pixel_size = 0.0072
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -4176,7 +4148,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/PlacaCruzamentoSul"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
 pixel_size = 0.0082
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -4194,7 +4165,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/PlacaPracaOeste"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
 pixel_size = 0.0082
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -4212,7 +4182,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/PlacaPracaLeste"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
 pixel_size = 0.0082
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -4230,7 +4199,6 @@ collision_mask = 0
 [node name="Sprite" type="Sprite3D" parent="PropsEIluminacao/PlacaCidadela"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
 pixel_size = 0.0082
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
@@ -5078,7 +5046,6 @@ raio_interacao = 2.6
 [node name="Sprite" type="Sprite3D" parent="AtividadesCidade/PlacaCaravanas"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
 pixel_size = 0.0082
-billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
