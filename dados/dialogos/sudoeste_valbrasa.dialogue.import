@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://csqbo2rtlhyyw"
+path="res://.godot/imported/sudoeste_valbrasa.dialogue-a04a12043d881ee70f9a0e3e3baa7123.tres"
+
+[deps]
+
+source_file="res://dados/dialogos/sudoeste_valbrasa.dialogue"
+dest_files=["res://.godot/imported/sudoeste_valbrasa.dialogue-a04a12043d881ee70f9a0e3e3baa7123.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bv6f13vdpioqi"
+path="res://.godot/imported/guilda_valbrasa.dialogue-6c10332896a41b27ab0f1609b8ae9067.tres"
+
+[deps]
+
+source_file="res://dados/dialogos/guilda_valbrasa.dialogue"
+dest_files=["res://.godot/imported/guilda_valbrasa.dialogue-6c10332896a41b27ab0f1609b8ae9067.tres"]
+
+[params]
+
+defaults=true

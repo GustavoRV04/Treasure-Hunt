@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cbm35td4p6ht2"
+path="res://.godot/imported/academia_valbrasa.dialogue-2155f804f1e2f7f4a5ef61302c7a99f6.tres"
+
+[deps]
+
+source_file="res://dados/dialogos/academia_valbrasa.dialogue"
+dest_files=["res://.godot/imported/academia_valbrasa.dialogue-2155f804f1e2f7f4a5ef61302c7a99f6.tres"]
+
+[params]
+
+defaults=true

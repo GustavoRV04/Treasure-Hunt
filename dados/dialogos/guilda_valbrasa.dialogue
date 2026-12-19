@@ -1,0 +1,76 @@
+~ mestre_garrik
+Garrik (Mestre da Guilda): A Academia forja o braço, garotos. Aqui na Guilda a gente mede quem aguenta voltar vivo da trilha.
+Kael: Então pode preparar um contrato dos bons, mestre Garrik!
+Garrik (Mestre da Guilda): Calma, arqueiro. Comecem pelos editais do quadro — lobos, morcegos e aranhas já estão dando trabalho demais nas rotas ao sul.
+Dante: O movimento de monstros fora dos muros piorou mesmo nos últimos dias...
+Garrik (Mestre da Guilda): As noites têm caído mais cedo do que eu lembro. Mantenham as lâminas limpas e não saiam do portão depois do crepúsculo sem preparo.
+=> END
+
+~ escriva_mira
+Mira (Escrivã da Guilda): Bem-vindos à Guilda dos Mercenários de Valbrasa. Todos os contratos oficiais passam pelo meu livro antes de saírem da cidade.
+Dante: O quadro ali ao lado tem os serviços abertos hoje?
+Mira (Escrivã da Guilda): Sim. O conselho comercial de Valbrasa pagou por limpeza de estradas e escolta contra feras. Se pegarem algum serviço, tragam a confirmação de volta ao balcão.
+Kael: Perfeito. Nada de ficar só derrubando boneco de palha na Academia!
+=> END
+
+~ torin_machado
+Torin: Vocês são os gêmeos do Lar do Amanhecer, não são? Ouvi dizer que o loiro acerta uma moeda no ar e o de capa azul segura um golpe de machado sem recuar.
+Kael: Quase isso — eu acerto de olhos fechados, o Dante é que vive preocupado demais.
+Torin: Preocupação mantém a cabeça no lugar, garoto. Na última patrulha no acampamento abandonado, uma matilha inteira cercou a nossa carroça antes do anoitecer.
+=> END
+
+~ fenn_batedor
+Fenn: Se forem caçar na Trilha Sul, fiquem de olho no alto das rochas. Os morcegos desceram mais cedo esta semana.
+Dante: Eles costumavam ficar só nas grutas fundas...
+Fenn: Pois é. Algo anda agitando a mata lá fora. Não confiem só no barulho do chão — olhem para cima.
+=> END
+
+~ astrid_lanceira
+Astrid: A Academia anda cheia de recrutas novos, mas poucos aguentam duas semanas na Guilda.
+Dante: A gente cresceu treinando juntos. Um cobre as costas do outro.
+Astrid: Isso já coloca vocês na frente de metade deste salão. Nunca percam esse costume.
+=> END
+
+~ keld_besteiro
+Keld: Testando a corda da besta antes da próxima escolta. Se o tempo esfriar mais à noite, madeira úmida perde tensão rápido.
+Kael: Boa dica. Eu sempre passo cera na corda do meu arco antes de sair dos muros.
+Keld: Garoto esperto. Equipamento cuidado vale mais que bravata.
+=> END
+
+~ daren_boticario
+Daren (Boticário): Ervas secas, cataplasmas contra veneno de aranha e bálsamo para cortes fundos. Tudo natural, colhido antes do pôr do sol.
+Dante: Bom saber onde encontrar antídoto se cruzarmos aranhas grandes na trilha.
+Daren (Boticário): As aranhas da mata sul têm ficado mais agressivas quando o sol baixa. Nunca saiam sem bandagens.
+=> END
+
+~ orin_aventureiro
+Orin: Carreguei três lotes de suprimentos vindos do Portão Sul hoje. O pátio das caravanas do lado oeste está lotado de mercadores esperando escolta.
+Kael: Escolta paga bem!
+Orin: Paga, desde que vocês não deixem os lobos rasgarem os fardos no caminho.
+=> END
+
+~ quadro_missoes
+Quadro Oficial de Contratos — Guilda dos Mercenários de Valbrasa.
+- Ver Contrato I: Matilha na Trilha Sul
+	Edital I — Patrulha da Trilha Sul: Lobos famintos rondam o Acampamento Abandonado logo ao sul do Portão de Valbrasa. Recompensa paga em prata pela Guilda.
+	Kael: Essa é a nossa cara! Dá pra ir direto pelo Portão Sul.
+	Dante: Vamos verificar se estamos bem preparados antes de atravessar o portão.
+- Ver Contrato II: Enxame de Morcegos do Crepúsculo
+	Edital II — Morcegos na Encosta Sul: Bandos de morcegos gigantes têm atacado carroças que atrasam a volta antes do anoitecer. Aviso: operar apenas à luz do dia.
+	Dante: Os mercadores estão cada vez mais apressados para entrar antes de escurecer...
+- Ver Contrato III: Teias no Antigo Acampamento
+	Edital III — Ninho de Aranhas: Aranhas gigantes tomaram as tendas destruídas fora das muralhas. Recomenda-se apoio de arqueiro à distância e lâmina firme na linha de frente.
+	Kael: Eu cubro de longe e você segura na frente, Dante. Combinado?
+- Fechar quadro
+=> END
+
+~ silas_suprimentos
+Silas (Fornecedor): Cordas, aljavas, óleo de lâmina e ração seca! Agora que a sede nova da Guilda abriu as portas, o movimento neste largo dobrou.
+Kael: Ótimo! Pelo menos não precisamos atravessar a cidade inteira pra comprar flechas.
+=> END
+
+~ rurik_veterano
+Rurik: A sede ficou firme. Agora a Academia fica livre só para treino, e os contratos de verdade ficam aqui no Largo da Guilda.
+Dante: Faz muito mais sentido separar os recrutas dos mercenários em serviço.
+Rurik: Só fiquem atentos à Cidadela lá no alto. As patrulhas da guarda têm saído em silêncio nos últimos dias... coisa estranha.
+=> END

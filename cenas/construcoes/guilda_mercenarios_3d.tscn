@@ -1,0 +1,360 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_base_pedra_escura.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_pedra_clara.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_enxaimel_x.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_enxaimel_diag.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_telhado_terracota.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_madeira_vertical.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_porta_dupla.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_janela_luz.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_janela_fechada.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_quadro_avisos.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_placa_espadas.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_estandarte_lobo.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_sacada_madeira.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_ext_lanterna_parede.png" id="14"]
+
+[sub_resource type="StandardMaterial3D" id="mat_base_pedra"]
+albedo_texture = ExtResource("1")
+roughness = 0.94
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_pedra_clara"]
+albedo_texture = ExtResource("2")
+roughness = 0.9
+uv1_scale = Vector3(0.38, 0.38, 0.38)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_enxaimel_x"]
+albedo_texture = ExtResource("3")
+roughness = 0.9
+uv1_scale = Vector3(0.36, 0.36, 0.36)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_enxaimel_diag"]
+albedo_texture = ExtResource("4")
+roughness = 0.9
+uv1_scale = Vector3(0.38, 0.38, 0.38)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_telhado"]
+albedo_texture = ExtResource("5")
+roughness = 0.86
+uv1_scale = Vector3(0.42, 0.42, 0.42)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_madeira"]
+albedo_texture = ExtResource("6")
+roughness = 0.9
+uv1_scale = Vector3(0.55, 0.55, 0.55)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_porta"]
+albedo_texture = ExtResource("7")
+roughness = 0.85
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_janela_luz"]
+albedo_texture = ExtResource("8")
+roughness = 0.55
+emission_enabled = true
+emission = Color(1, 0.68, 0.28, 1)
+emission_energy_multiplier = 0.58
+emission_texture = ExtResource("8")
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_janela_fechada"]
+albedo_texture = ExtResource("9")
+roughness = 0.88
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_quadro"]
+albedo_texture = ExtResource("10")
+roughness = 0.86
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_placa"]
+albedo_texture = ExtResource("11")
+roughness = 0.82
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_estandarte"]
+albedo_texture = ExtResource("12")
+roughness = 0.88
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_sacada"]
+albedo_texture = ExtResource("13")
+roughness = 0.88
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_lanterna"]
+albedo_texture = ExtResource("14")
+roughness = 0.65
+emission_enabled = true
+emission = Color(1, 0.72, 0.3, 1)
+emission_energy_multiplier = 0.42
+emission_texture = ExtResource("14")
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="mesh_base"]
+material = SubResource("mat_base_pedra")
+size = Vector3(17.6, 0.8, 9.8)
+
+[sub_resource type="BoxMesh" id="mesh_terreo"]
+material = SubResource("mat_pedra_clara")
+size = Vector3(17.0, 3.2, 9.2)
+
+[sub_resource type="BoxMesh" id="mesh_cinturao"]
+material = SubResource("mat_madeira")
+size = Vector3(17.5, 0.3, 9.65)
+
+[sub_resource type="BoxMesh" id="mesh_superior"]
+material = SubResource("mat_enxaimel_x")
+size = Vector3(17.2, 3.0, 9.4)
+
+[sub_resource type="BoxMesh" id="mesh_avanco_terreo"]
+material = SubResource("mat_pedra_clara")
+size = Vector3(5.2, 3.2, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_avanco_cinta"]
+material = SubResource("mat_madeira")
+size = Vector3(5.45, 0.3, 0.92)
+
+[sub_resource type="BoxMesh" id="mesh_avanco_sup"]
+material = SubResource("mat_enxaimel_diag")
+size = Vector3(5.2, 3.0, 0.9)
+
+[sub_resource type="BoxMesh" id="mesh_telhado_aba"]
+material = SubResource("mat_telhado")
+size = Vector3(18.6, 0.28, 6.5)
+
+[sub_resource type="BoxMesh" id="mesh_cumeeira"]
+material = SubResource("mat_madeira")
+size = Vector3(18.8, 0.34, 0.42)
+
+[sub_resource type="PrismMesh" id="mesh_empena_centro"]
+material = SubResource("mat_enxaimel_diag")
+size = Vector3(5.2, 2.8, 6.4)
+
+[sub_resource type="BoxMesh" id="mesh_telhado_centro"]
+material = SubResource("mat_telhado")
+size = Vector3(4.15, 0.24, 6.8)
+
+[sub_resource type="BoxMesh" id="mesh_chamine"]
+material = SubResource("mat_base_pedra")
+size = Vector3(1.4, 3.8, 1.4)
+
+[sub_resource type="BoxMesh" id="mesh_degrau"]
+material = SubResource("mat_base_pedra")
+size = Vector3(4.2, 0.24, 1.05)
+
+[sub_resource type="BoxMesh" id="mesh_sacada_piso"]
+material = SubResource("mat_madeira")
+size = Vector3(4.6, 0.22, 1.05)
+
+[sub_resource type="BoxMesh" id="mesh_sacada_grade"]
+material = SubResource("mat_sacada")
+size = Vector3(4.4, 1.2, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_porta"]
+material = SubResource("mat_porta")
+size = Vector3(3.15, 3.35, 0.16)
+
+[sub_resource type="BoxMesh" id="mesh_quadro"]
+material = SubResource("mat_quadro")
+size = Vector3(2.45, 1.9, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_placa"]
+material = SubResource("mat_placa")
+size = Vector3(1.5, 1.5, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh_janela_terreo"]
+material = SubResource("mat_janela_luz")
+size = Vector3(1.75, 1.75, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_janela_sup"]
+material = SubResource("mat_janela_luz")
+size = Vector3(1.6, 1.55, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_janela_fechada"]
+material = SubResource("mat_janela_fechada")
+size = Vector3(1.45, 1.55, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_estandarte"]
+material = SubResource("mat_estandarte")
+size = Vector3(1.2, 1.95, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh_lanterna"]
+material = SubResource("mat_lanterna")
+size = Vector3(0.95, 1.15, 0.12)
+
+[sub_resource type="BoxShape3D" id="shape_guilda"]
+size = Vector3(17.6, 7.8, 10.2)
+
+[node name="GuildaMercenarios3D" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Colisao" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, 0.2)
+shape = SubResource("shape_guilda")
+
+[node name="BasePedraEscura" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("mesh_base")
+
+[node name="AndarTerreo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+mesh = SubResource("mesh_terreo")
+
+[node name="CinturaoMadeira" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05, 0)
+mesh = SubResource("mesh_cinturao")
+
+[node name="AndarSuperior" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7, 0)
+mesh = SubResource("mesh_superior")
+
+[node name="AvancoTerreo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 5.1)
+mesh = SubResource("mesh_avanco_terreo")
+
+[node name="AvancoCinturao" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05, 5.29)
+mesh = SubResource("mesh_avanco_cinta")
+
+[node name="AvancoSuperior" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7, 5.15)
+mesh = SubResource("mesh_avanco_sup")
+
+[node name="TelhadoFrente" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.809017, -0.587785, 0, 0.587785, 0.809017, 0, 8.65, 2.4)
+mesh = SubResource("mesh_telhado_aba")
+
+[node name="TelhadoFundo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.809017, 0.587785, 0, -0.587785, 0.809017, 0, 8.65, -2.4)
+mesh = SubResource("mesh_telhado_aba")
+
+[node name="Cumeeira" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.55, 0)
+mesh = SubResource("mesh_cumeeira")
+
+[node name="EmpenaCentral" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.6, 2.5)
+mesh = SubResource("mesh_empena_centro")
+
+[node name="TelhadoCentroEsq" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.743145, -0.669131, 0, 0.669131, 0.743145, 0, 0, 0, 1, -1.55, 8.75, 2.55)
+mesh = SubResource("mesh_telhado_centro")
+
+[node name="TelhadoCentroDir" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.743145, 0.669131, 0, -0.669131, 0.743145, 0, 0, 0, 1, 1.55, 8.75, 2.55)
+mesh = SubResource("mesh_telhado_centro")
+
+[node name="ChamineOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 9.7, -2.4)
+mesh = SubResource("mesh_chamine")
+
+[node name="DegrauEntrada" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 5.85)
+mesh = SubResource("mesh_degrau")
+
+[node name="PortaDuplaGuilda" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.92, 5.66)
+mesh = SubResource("mesh_porta")
+
+[node name="SacadaOestePiso" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 4.35, 5.38)
+mesh = SubResource("mesh_sacada_piso")
+
+[node name="SacadaOesteGrade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 5.06, 5.86)
+mesh = SubResource("mesh_sacada_grade")
+
+[node name="SacadaLestePiso" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 4.35, 5.38)
+mesh = SubResource("mesh_sacada_piso")
+
+[node name="SacadaLesteGrade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 5.06, 5.86)
+mesh = SubResource("mesh_sacada_grade")
+
+[node name="QuadroAvisosExterno" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 2.05, 4.68)
+mesh = SubResource("mesh_quadro")
+
+[node name="JanelaTerreoLeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 2.25, 4.68)
+mesh = SubResource("mesh_janela_terreo")
+
+[node name="JanelaFechadaOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 2.25, 4.68)
+mesh = SubResource("mesh_janela_fechada")
+
+[node name="JanelaFechadaLeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 2.25, 4.68)
+mesh = SubResource("mesh_janela_fechada")
+
+[node name="JanelaSupCentro" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.85, 5.66)
+mesh = SubResource("mesh_janela_sup")
+
+[node name="JanelaSupOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 6.25, 4.78)
+mesh = SubResource("mesh_janela_sup")
+
+[node name="JanelaSupLeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 6.25, 4.78)
+mesh = SubResource("mesh_janela_sup")
+
+[node name="EstandarteOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 5.65, 5.68)
+mesh = SubResource("mesh_estandarte")
+
+[node name="EstandarteLeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 5.65, 5.68)
+mesh = SubResource("mesh_estandarte")
+
+[node name="PlacaEspadasGuilda" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 2.85, 4.68)
+mesh = SubResource("mesh_placa")
+
+[node name="LanternaParedeOeste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.85, 4.68)
+mesh = SubResource("mesh_lanterna")
+
+[node name="TextoGuilda" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.38, 5.78)
+pixel_size = 0.0072
+modulate = Color(0.99, 0.92, 0.76, 1)
+outline_modulate = Color(0.1, 0.07, 0.04, 1)
+text = "GUILDA DOS MERCENÁRIOS"
+font_size = 44
+outline_size = 10
+
+[node name="LuzGuildaEntrada" type="OmniLight3D" parent="." groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 6.9)
+light_color = Color(1, 0.7, 0.32, 1)
+light_energy = 3.6
+omni_range = 14.0

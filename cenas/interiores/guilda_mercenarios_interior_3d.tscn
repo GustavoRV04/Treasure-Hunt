@@ -1,0 +1,1013 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/sistemas/exploracao_3d.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/hud_retrato.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/personagens/npc_dialogo.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/sistemas/portal_cena.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/sistemas/objeto_atividade.gd" id="5"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/dante_3d.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/kael_3d.tscn" id="7"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_piso_madeira.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_piso_pedra_lareira.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_parede_lambris.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_parede_enxaimel.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_parede_viga.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_lareira_acesa.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_estante_bebidas.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_brasao_espadas.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_mapa_reino.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_estante_estoque.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_janela_luz.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_estandarte_sol_espada.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_escada_madeira.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_props/balcao_recepcao_guilda.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_props/quadro_missoes_guilda.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_props/mesa_mapa_guilda.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_props/suporte_armas_guilda.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_props/barril_cerveja_guilda.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_props/braseiro_guilda.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_props/caixas_pergaminhos_guilda.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/mercenario_mestre.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/escriva_guilda.png" id="29"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/mercenario_machado.png" id="30"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/batedor_capuz.png" id="31"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/lanceira_guilda.png" id="32"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/besteiro_guilda.png" id="33"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/alquimista_guilda.png" id="34"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/aventureiro_mochila.png" id="35"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/guilda_mercenarios/guilda_int_tapete_tecido.png" id="36"]
+
+[sub_resource type="Environment" id="env_guilda"]
+background_mode = 1
+background_color = Color(0.08, 0.06, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.95, 0.84, 0.68, 1)
+ambient_light_energy = 0.68
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.06
+
+[sub_resource type="StandardMaterial3D" id="mat_piso_madeira"]
+albedo_texture = ExtResource("8")
+roughness = 0.88
+uv1_scale = Vector3(0.32, 0.32, 0.32)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_piso_pedra"]
+albedo_texture = ExtResource("9")
+roughness = 0.92
+uv1_scale = Vector3(0.42, 0.42, 0.42)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_tapete_vermelho"]
+albedo_texture = ExtResource("36")
+roughness = 0.96
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_parede_lambris"]
+albedo_texture = ExtResource("10")
+roughness = 0.9
+uv1_scale = Vector3(0.28, 0.24, 0.28)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_parede_enxaimel"]
+albedo_texture = ExtResource("11")
+roughness = 0.9
+uv1_scale = Vector3(0.32, 0.3, 0.32)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_pilar"]
+albedo_texture = ExtResource("12")
+roughness = 0.9
+uv1_scale = Vector3(0.48, 0.36, 0.48)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_lareira"]
+albedo_texture = ExtResource("13")
+roughness = 0.65
+emission_enabled = true
+emission = Color(1, 0.56, 0.18, 1)
+emission_energy_multiplier = 0.65
+emission_texture = ExtResource("13")
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_estante_bebidas"]
+albedo_texture = ExtResource("14")
+roughness = 0.88
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_brasao"]
+albedo_texture = ExtResource("15")
+roughness = 0.84
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_mapa"]
+albedo_texture = ExtResource("16")
+roughness = 0.88
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_estante_estoque"]
+albedo_texture = ExtResource("17")
+roughness = 0.9
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_janela"]
+albedo_texture = ExtResource("18")
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.74, 0.36, 1)
+emission_energy_multiplier = 0.68
+emission_texture = ExtResource("18")
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_estandarte"]
+albedo_texture = ExtResource("19")
+roughness = 0.88
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_escada_decor"]
+albedo_texture = ExtResource("20")
+roughness = 0.88
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_portal"]
+transparency = 1
+albedo_color = Color(0.98, 0.84, 0.36, 0.55)
+emission_enabled = true
+emission = Color(0.95, 0.75, 0.25, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_atv"]
+transparency = 1
+albedo_color = Color(0.35, 0.82, 0.98, 0.52)
+emission_enabled = true
+emission = Color(0.3, 0.75, 0.98, 1)
+emission_energy_multiplier = 0.75
+
+[sub_resource type="PlaneMesh" id="mesh_chao"]
+material = SubResource("mat_piso_madeira")
+size = Vector2(26, 18)
+
+[sub_resource type="BoxMesh" id="mesh_piso_lareira"]
+material = SubResource("mat_piso_pedra")
+size = Vector3(5.6, 0.04, 3.8)
+
+[sub_resource type="PlaneMesh" id="mesh_tapete_int"]
+material = SubResource("mat_tapete_vermelho")
+size = Vector2(5.6, 8.8)
+
+[sub_resource type="BoxMesh" id="mesh_parede_ns"]
+material = SubResource("mat_parede_lambris")
+size = Vector3(26.4, 5.2, 0.5)
+
+[sub_resource type="BoxMesh" id="mesh_parede_ol"]
+material = SubResource("mat_parede_enxaimel")
+size = Vector3(0.5, 5.2, 18.4)
+
+[sub_resource type="BoxMesh" id="mesh_pilar"]
+material = SubResource("mat_pilar")
+size = Vector3(0.85, 5.2, 0.85)
+
+[sub_resource type="BoxMesh" id="mesh_lareira"]
+material = SubResource("mat_lareira")
+size = Vector3(3.6, 3.7, 0.24)
+
+[sub_resource type="BoxMesh" id="mesh_estante_beb"]
+material = SubResource("mat_estante_bebidas")
+size = Vector3(3.1, 3.2, 0.18)
+
+[sub_resource type="BoxMesh" id="mesh_brasao"]
+material = SubResource("mat_brasao")
+size = Vector3(2.4, 2.2, 0.16)
+
+[sub_resource type="BoxMesh" id="mesh_mapa"]
+material = SubResource("mat_mapa")
+size = Vector3(3.1, 2.35, 0.16)
+
+[sub_resource type="BoxMesh" id="mesh_estante_est"]
+material = SubResource("mat_estante_estoque")
+size = Vector3(3.2, 3.2, 0.18)
+
+[sub_resource type="BoxMesh" id="mesh_janela"]
+material = SubResource("mat_janela")
+size = Vector3(0.14, 1.9, 1.7)
+
+[sub_resource type="BoxMesh" id="mesh_estandarte"]
+material = SubResource("mat_estandarte")
+size = Vector3(1.25, 2.1, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_escada_decor"]
+material = SubResource("mat_escada_decor")
+size = Vector3(2.4, 3.8, 0.22)
+
+[sub_resource type="CylinderMesh" id="mesh_portal"]
+material = SubResource("mat_portal")
+top_radius = 1.2
+bottom_radius = 1.2
+height = 0.04
+
+[sub_resource type="CylinderMesh" id="mesh_atv"]
+material = SubResource("mat_atv")
+top_radius = 1.05
+bottom_radius = 1.05
+height = 0.04
+
+[sub_resource type="BoxShape3D" id="shape_chao"]
+size = Vector3(28, 1, 20)
+
+[sub_resource type="BoxShape3D" id="shape_parede_ns"]
+size = Vector3(26.6, 5.2, 0.6)
+
+[sub_resource type="BoxShape3D" id="shape_parede_ol"]
+size = Vector3(0.6, 5.2, 18.6)
+
+[sub_resource type="BoxShape3D" id="shape_pilar"]
+size = Vector3(0.95, 5.2, 0.95)
+
+[sub_resource type="CylinderShape3D" id="shape_npc"]
+height = 1.4
+radius = 0.42
+
+[sub_resource type="BoxShape3D" id="shape_balcaorecepcao"]
+size = Vector3(2.2, 1.4, 1.0)
+
+[sub_resource type="BoxShape3D" id="shape_quadrocontratos"]
+size = Vector3(2.3, 2.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="shape_mesamapaoeste"]
+size = Vector3(2.8, 1.2, 1.5)
+
+[sub_resource type="BoxShape3D" id="shape_mesamapaleste"]
+size = Vector3(2.8, 1.2, 1.5)
+
+[sub_resource type="BoxShape3D" id="shape_suportearmas"]
+size = Vector3(1.7, 1.6, 0.7)
+
+[sub_resource type="BoxShape3D" id="shape_barrilcerveja"]
+size = Vector3(1.1, 1.3, 1.0)
+
+[sub_resource type="BoxShape3D" id="shape_braseirooeste"]
+size = Vector3(0.6, 1.5, 0.6)
+
+[sub_resource type="BoxShape3D" id="shape_braseiroleste"]
+size = Vector3(0.6, 1.5, 0.6)
+
+[sub_resource type="BoxShape3D" id="shape_caixaspergoeste"]
+size = Vector3(1.4, 1.1, 1.0)
+
+[sub_resource type="BoxShape3D" id="shape_caixaspergleste"]
+size = Vector3(1.4, 1.1, 1.0)
+
+[sub_resource type="StyleBoxFlat" id="style_dialogo"]
+bg_color = Color(0.08, 0.07, 0.09, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.72, 0.45, 0.92)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="GuildaMercenariosInterior3D" type="Node3D"]
+script = ExtResource("1")
+nome_area = "Valbrasa — Guilda dos Mercenários"
+usar_distritos_valbrasa = false
+deslocamento_camera = Vector3(0, 7.6, 13.8)
+limite_camera_x = Vector2(-7.5, 7.5)
+limite_camera_z = Vector2(-5.5, 5.5)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env_guilda")
+
+[node name="LuzAmbiente" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.86, 0.35, -0.35, 0, 0.71, 0.71, 0.5, -0.61, 0.61, 0, 14, 6)
+light_color = Color(1, 0.9, 0.76, 1)
+light_energy = 0.82
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.891, 0.454, 0, -0.454, 0.891, 0, 8.2, 16.5)
+current = true
+fov = 40.0
+
+[node name="Sala" type="Node3D" parent="."]
+
+[node name="Chao" type="StaticBody3D" parent="Sala"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/Chao"]
+mesh = SubResource("mesh_chao")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/Chao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("shape_chao")
+
+[node name="PisoLareira" type="MeshInstance3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0.02, -6.9)
+mesh = SubResource("mesh_piso_lareira")
+
+[node name="TapeteCentral" type="MeshInstance3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0.4)
+mesh = SubResource("mesh_tapete_int")
+
+[node name="ParedeNorte" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("mesh_parede_ns")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("shape_parede_ns")
+
+[node name="LareiraGuilda" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 1.88, 0.38)
+mesh = SubResource("mesh_lareira")
+
+[node name="EstanteBebidas" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.68, 0.35)
+mesh = SubResource("mesh_estante_beb")
+
+[node name="BrasaoGuilda" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.65, 0.35)
+mesh = SubResource("mesh_brasao")
+
+[node name="EstandarteNorteEsq" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 3.55, 0.36)
+mesh = SubResource("mesh_estandarte")
+
+[node name="EstandarteNorteDir" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 3.55, 0.36)
+mesh = SubResource("mesh_estandarte")
+
+[node name="MapaReino" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 2.6, 0.35)
+mesh = SubResource("mesh_mapa")
+
+[node name="EstanteEstoque" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 1.68, 0.35)
+mesh = SubResource("mesh_estante_est")
+
+[node name="EscadaFundo" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 1.95, 0.37)
+mesh = SubResource("mesh_escada_decor")
+
+[node name="ParedeOeste" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.0, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("mesh_parede_ol")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("shape_parede_ol")
+
+[node name="JanelaOeste1" type="MeshInstance3D" parent="Sala/ParedeOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 2.75, -2.5)
+mesh = SubResource("mesh_janela")
+
+[node name="JanelaOeste2" type="MeshInstance3D" parent="Sala/ParedeOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 2.75, 2.8)
+mesh = SubResource("mesh_janela")
+
+[node name="ParedeLeste" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.0, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("mesh_parede_ol")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("shape_parede_ol")
+
+[node name="JanelaLeste1" type="MeshInstance3D" parent="Sala/ParedeLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 2.75, -2.5)
+mesh = SubResource("mesh_janela")
+
+[node name="JanelaLeste2" type="MeshInstance3D" parent="Sala/ParedeLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 2.75, 2.8)
+mesh = SubResource("mesh_janela")
+
+[node name="ParedeSulInvisivel" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 9.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeSulInvisivel"]
+shape = SubResource("shape_parede_ns")
+
+[node name="PilarNO" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, -3.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/PilarNO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("mesh_pilar")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/PilarNO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("shape_pilar")
+
+[node name="PilarNE" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -3.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/PilarNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("mesh_pilar")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/PilarNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("shape_pilar")
+
+[node name="LuzLareira" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 2.3, -6.8)
+light_color = Color(1, 0.62, 0.24, 1)
+light_energy = 4.2
+omni_range = 15.0
+
+[node name="LuzBraseiroOeste" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2.2, 4.8)
+light_color = Color(1, 0.68, 0.28, 1)
+light_energy = 2.8
+omni_range = 11.0
+
+[node name="LuzBraseiroLeste" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.2, 4.8)
+light_color = Color(1, 0.68, 0.28, 1)
+light_energy = 2.8
+omni_range = 11.0
+
+[node name="LuzCentral" type="OmniLight3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, -1.5)
+light_color = Color(1, 0.88, 0.72, 1)
+light_energy = 2.2
+omni_range = 18.0
+
+[node name="Mobilias" type="Node3D" parent="."]
+
+[node name="BalcaoRecepcao" type="StaticBody3D" parent="Mobilias"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.0, -4.7)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Mobilias/BalcaoRecepcao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.938, 0)
+pixel_size = 0.0064
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("21")
+
+[node name="Colisao" type="CollisionShape3D" parent="Mobilias/BalcaoRecepcao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_balcaorecepcao")
+
+[node name="QuadroContratos" type="StaticBody3D" parent="Mobilias"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.0, -5.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Mobilias/QuadroContratos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.076, 0)
+pixel_size = 0.0065
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22")
+
+[node name="Colisao" type="CollisionShape3D" parent="Mobilias/QuadroContratos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("shape_quadrocontratos")
+
+[node name="MesaMapaOeste" type="StaticBody3D" parent="Mobilias"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 0.0, 0.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Mobilias/MesaMapaOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.972, 0)
+pixel_size = 0.006
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("23")
+
+[node name="Colisao" type="CollisionShape3D" parent="Mobilias/MesaMapaOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("shape_mesamapaoeste")
+
+[node name="MesaMapaLeste" type="StaticBody3D" parent="Mobilias"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0.0, 0.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Mobilias/MesaMapaLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.972, 0)
+pixel_size = 0.006
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("23")
+
+[node name="Colisao" type="CollisionShape3D" parent="Mobilias/MesaMapaLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("shape_mesamapaleste")
+
+[node name="SuporteArmas" type="StaticBody3D" parent="Mobilias"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0.0, -5.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Mobilias/SuporteArmas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.877, 0)
+pixel_size = 0.0062
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("24")
+
+[node name="Colisao" type="CollisionShape3D" parent="Mobilias/SuporteArmas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("shape_suportearmas")
+
+[node name="BarrilCerveja" type="StaticBody3D" parent="Mobilias"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 0.0, -4.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Mobilias/BarrilCerveja"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.711, 0)
+pixel_size = 0.006
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("25")
+
+[node name="Colisao" type="CollisionShape3D" parent="Mobilias/BarrilCerveja"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("shape_barrilcerveja")
+
+[node name="BraseiroOeste" type="StaticBody3D" parent="Mobilias"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.0, 4.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Mobilias/BraseiroOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.862, 0)
+pixel_size = 0.0056
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26")
+
+[node name="Colisao" type="CollisionShape3D" parent="Mobilias/BraseiroOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("shape_braseirooeste")
+
+[node name="BraseiroLeste" type="StaticBody3D" parent="Mobilias"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.0, 4.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Mobilias/BraseiroLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.862, 0)
+pixel_size = 0.0056
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("26")
+
+[node name="Colisao" type="CollisionShape3D" parent="Mobilias/BraseiroLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("shape_braseiroleste")
+
+[node name="CaixasPergOeste" type="StaticBody3D" parent="Mobilias"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4, 0.0, 5.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Mobilias/CaixasPergOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+pixel_size = 0.0058
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("27")
+
+[node name="Colisao" type="CollisionShape3D" parent="Mobilias/CaixasPergOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("shape_caixaspergoeste")
+
+[node name="CaixasPergLeste" type="StaticBody3D" parent="Mobilias"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 0.0, 5.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Mobilias/CaixasPergLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+pixel_size = 0.0058
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("27")
+
+[node name="Colisao" type="CollisionShape3D" parent="Mobilias/CaixasPergLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("shape_caixaspergleste")
+
+[node name="Atividades" type="Node3D" parent="."]
+
+[node name="QuadroMissoesGuilda" type="Node3D" parent="Atividades"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.04, -4.4)
+script = ExtResource("5")
+tipo_atividade = "quadro_guilda"
+id_atividade = "quadro_contratos_guilda"
+texto_acao = "Consultar Quadro de Contratos da Guilda"
+raio_interacao = 2.6
+
+[node name="Anel" type="MeshInstance3D" parent="Atividades/QuadroMissoesGuilda"]
+mesh = SubResource("mesh_atv")
+
+[node name="Rotulo" type="Label3D" parent="Atividades/QuadroMissoesGuilda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -1.2)
+pixel_size = 0.005
+billboard = 1
+modulate = Color(0.99, 0.9, 0.65, 1)
+outline_modulate = Color(0.08, 0.06, 0.04, 1)
+text = "Contratos da Guilda [E]"
+font_size = 34
+outline_size = 8
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="MestreGarrik" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, -6.0)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Garrik (Mestre da Guilda)"
+arquivo_dialogo = "res://dados/dialogos/guilda_valbrasa.dialogue"
+titulo_dialogo = "mestre_garrik"
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/MestreGarrik"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.672, 0)
+pixel_size = 0.0042
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("28")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/MestreGarrik"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="EscrivaMira" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 0.0, -4.9)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Mira (Escrivã da Guilda)"
+arquivo_dialogo = "res://dados/dialogos/guilda_valbrasa.dialogue"
+titulo_dialogo = "escriva_mira"
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/EscrivaMira"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.659, 0)
+pixel_size = 0.0042
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("29")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/EscrivaMira"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="MercenarioTorin" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 0.0, -1.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Torin"
+arquivo_dialogo = "res://dados/dialogos/guilda_valbrasa.dialogue"
+titulo_dialogo = "torin_machado"
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/MercenarioTorin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.666, 0)
+pixel_size = 0.0042
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("30")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/MercenarioTorin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="BatedorFenn" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.0, -1.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Fenn"
+arquivo_dialogo = "res://dados/dialogos/guilda_valbrasa.dialogue"
+titulo_dialogo = "fenn_batedor"
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/BatedorFenn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.666, 0)
+pixel_size = 0.0042
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("31")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/BatedorFenn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="LanceiraAstrid" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0.0, -3.4)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Astrid"
+arquivo_dialogo = "res://dados/dialogos/guilda_valbrasa.dialogue"
+titulo_dialogo = "astrid_lanceira"
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/LanceiraAstrid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.737, 0)
+pixel_size = 0.0042
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("32")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/LanceiraAstrid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="BesteiroKeld" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0.0, 2.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Keld"
+arquivo_dialogo = "res://dados/dialogos/guilda_valbrasa.dialogue"
+titulo_dialogo = "keld_besteiro"
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/BesteiroKeld"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.689, 0)
+pixel_size = 0.0042
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("33")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/BesteiroKeld"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="BoticarioDaren" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0.0, 2.4)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Daren (Boticário)"
+arquivo_dialogo = "res://dados/dialogos/guilda_valbrasa.dialogue"
+titulo_dialogo = "daren_boticario"
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/BoticarioDaren"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.685, 0)
+pixel_size = 0.0042
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("34")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/BoticarioDaren"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="AventureiroOrin" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0.0, 3.4)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Orin"
+arquivo_dialogo = "res://dados/dialogos/guilda_valbrasa.dialogue"
+titulo_dialogo = "orin_aventureiro"
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/AventureiroOrin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.685, 0)
+pixel_size = 0.0042
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("35")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/AventureiroOrin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("shape_npc")
+
+[node name="Portais" type="Node3D" parent="."]
+
+[node name="PortalSairValbrasa" type="Node3D" parent="Portais"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 7.6)
+script = ExtResource("4")
+cena_destino = "res://cenas/cidades/valbrasa_3d.tscn"
+spawn_destino = "porta_guilda"
+texto_acao = "Sair para o Largo da Guilda"
+raio_interacao = 2.4
+
+[node name="Anel" type="MeshInstance3D" parent="Portais/PortalSairValbrasa"]
+mesh = SubResource("mesh_portal")
+
+[node name="Rotulo" type="Label3D" parent="Portais/PortalSairValbrasa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+pixel_size = 0.0055
+billboard = 1
+modulate = Color(1, 0.92, 0.72, 1)
+outline_modulate = Color(0.08, 0.06, 0.04, 1)
+text = "Sair para Valbrasa [E]"
+font_size = 34
+outline_size = 8
+
+[node name="MarcadoresSpawn" type="Node3D" parent="."]
+
+[node name="entrada" type="Marker3D" parent="MarcadoresSpawn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 5.8)
+
+[node name="Dante" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.05, 5.8)
+
+[node name="Kael" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.05, 6.0)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TituloArea" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 760.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.98, 0.93, 0.82, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 26
+text = "Valbrasa — Guilda dos Mercenários"
+
+[node name="DicaControles" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 52.0
+offset_right = 780.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.88, 0.84, 0.74, 0.92)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "WASD/Setas: andar   Shift: correr   Tab: trocar irmão   E: conversar / consultar contratos / sair"
+
+[node name="RetratoAtivo" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -196.0
+offset_right = 168.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="NomeAtivo" type="Label" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_top = -62.0
+offset_right = 420.0
+offset_bottom = -22.0
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "Dante"
+
+[node name="AvisoInteracao" type="Label" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -112.0
+offset_right = 280.0
+offset_bottom = -78.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.93, 0.72, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+text = "[E] Consultar Quadro de Contratos"
+
+[node name="PainelDialogo" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = -182.0
+offset_right = -36.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("style_dialogo")
+
+[node name="Margem" type="MarginContainer" parent="HUD/PainelDialogo"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="Caixa" type="VBoxContainer" parent="HUD/PainelDialogo/Margem"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NomeFala" type="Label" parent="HUD/PainelDialogo/Margem/Caixa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.85, 0.52, 1)
+theme_override_font_sizes/font_size = 21
+text = "Garrik"
+
+[node name="TextoFala" type="Label" parent="HUD/PainelDialogo/Margem/Caixa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+text = ""
+
+[node name="DicaDialogo" type="Label" parent="HUD/PainelDialogo/Margem/Caixa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.72, 0.65, 0.9)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 2
+text = "[E / Enter / Espaço] Continuar   [Esc] Fechar"

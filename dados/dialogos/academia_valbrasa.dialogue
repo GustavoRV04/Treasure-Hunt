@@ -1,0 +1,43 @@
+~ mestre_varek
+Mestre Varek: Bem-vindos ao Grande Salão de Treino, Dante e Kael. Aqui formamos a base — disciplina, lâmina e arco.
+Mestre Varek: Contratos e recompensas ficam lá fora, na sede da Guilda dos Mercenários no Largo Leste. Aqui dentro o foco é voltar vivo.
+Kael: Então vamos pro ringue logo, Mestre!
+Mestre Varek: Ótimo. Pise no círculo vermelho central para entrar na arena prática de combate.
+=> END
+
+~ instrutora_selene
+Instrutora Selene: Bom ver você firme no arco, Kael. Um atirador confiável nunca desperdiça flechas quando a matilha avança.
+Kael: Pode deixar, instrutora. Hoje ninguém bate meu recorde nos alvos do pátio!
+Instrutora Selene: E você, Dante — mantenha o bloqueio com o botão direito afiado. Defesa salva a dupla inteira.
+=> END
+
+~ recruta_tarek
+Tarek: Ufa... três séries seguidas nos bonecos de palha e meus braços já estão queimando.
+Tarek: Assim que o Mestre me liberar, vou direto para o quadro da Guilda lá no Largo Leste pegar meu primeiro contrato de estrada.
+=> END
+
+~ recruta_bram
+Bram: Mestre Varek dobrou o ritmo dos treinos desde que os monstros começaram a rondar mais perto do Portão Sul.
+Dante: A guarda da Cidadela também está diferente esses dias...
+Bram: Assunto da Cidadela é problema dos guardas do Ancião. Nós lidamos com lobos, aranhas e morcegos lá fora.
+=> END
+
+~ mercenario_doran
+Doran: Voltei de escolta pela Guilda ontem e vim usar o ringue da Academia para não enferrujar.
+Doran: Vocês dois lutam sempre juntos? Boa ideia — dupla sincronizada dura o dobro fora das muralhas.
+=> END
+
+~ recruta_veyra
+Veyra: O ringue central ficou bem mais largo! Dá até para treinar esquiva sem trombar nos pilares.
+Kael: Quando quiser um duelo amistoso, só chamar!
+=> END
+
+~ recruta_soren
+Soren: Estou tentando acertar o centro dourado três vezes seguidas... ainda erro a terceira!
+Kael: Respira fundo antes de soltar a corda. Faz toda a diferença.
+=> END
+
+~ mercenaria_kira
+Kira: A sede da Guilda no Largo Leste finalmente desafogou este salão. Agora lá se fecham os contratos, e aqui a gente treina em paz.
+Kira: Se ainda não passaram lá, vale falar com o Mestre Garrik e a Escrivã Mira.
+=> END

@@ -23,6 +23,7 @@ var _npc_proximo: Node3D = null
 var _portal_proximo: Node3D = null
 var _atividade_proxima: Node3D = null
 var _em_dialogo: bool = false
+var _em_dialogo_plugin: bool = false
 var _falas_atuais: Array = []
 var _indice_fala: int = 0
 var _trocando_cena: bool = false
@@ -105,6 +106,7 @@ func _conectar_dialogue_manager() -> void:
 
 func _ao_dialogo_plugin_iniciar(_resource = null) -> void:
 	_em_dialogo = true
+	_em_dialogo_plugin = true
 	if _aviso_interacao != null:
 		_aviso_interacao.visible = false
 	_aplicar_papeis()
@@ -114,7 +116,11 @@ func _ao_dialogo_plugin_iniciar(_resource = null) -> void:
 
 func _ao_dialogo_plugin_encerrar(_resource = null) -> void:
 	_em_dialogo = false
+	_em_dialogo_plugin = false
 	_aplicar_papeis()
+	var vp := get_viewport()
+	if vp != null:
+		vp.gui_release_focus()
 
 
 func _garantir_hud_atividade() -> void:
@@ -174,6 +180,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	var tecla := (event as InputEventKey).keycode
+	if _em_dialogo_plugin:
+		return
 	if _em_dialogo:
 		if tecla == KEY_E or tecla == KEY_ENTER or tecla == KEY_KP_ENTER or tecla == KEY_SPACE:
 			_avancar_dialogo()
@@ -410,6 +418,12 @@ func _executar_atividade(atv: Node3D) -> void:
 			{"nome": "Instrutor da Academia", "texto": "Ei! Se tocou o sino, é porque quer treinar! Escolha a arena de espadas ou a linha de arco!"}
 		])
 		return
+	elif tipo == "quadro_guilda":
+		if _abrir_dialogue_manager("res://dados/dialogos/guilda_valbrasa.dialogue", "quadro_missoes"):
+			return
+	elif tipo == "placa_caravanas":
+		if _abrir_dialogue_manager("res://dados/dialogos/sudoeste_valbrasa.dialogue", "placa_caravanas"):
+			return
 	elif tipo == "terreno_guilda":
 		_iniciar_falas([
 			{"nome": "Placa da Obra — Guilda dos Mercenários", "texto": "Terreno reservado para a Sede da Guilda dos Mercenários de Valbrasa. Em breve: quadro oficial de missões, contratos de caça e recompensas."},
@@ -567,7 +581,32 @@ func _mostrar_banner(texto: String, duracao: float = 3.5) -> void:
 	_aviso_banner_tempo = duracao
 
 
+func _abrir_dialogue_manager(caminho: String, titulo: String = "start") -> bool:
+	var dm := get_node_or_null("/root/DialogueManager")
+	if dm == null or caminho == "" or not ResourceLoader.exists(caminho):
+		return false
+	var res := load(caminho)
+	if res == null:
+		return false
+	_em_dialogo = true
+	_em_dialogo_plugin = true
+	_aplicar_papeis()
+	_dante.velocity = Vector3.ZERO
+	_kael.velocity = Vector3.ZERO
+	if _aviso_interacao != null:
+		_aviso_interacao.visible = false
+	dm.show_dialogue_balloon(res, titulo)
+	return true
+
+
 func _iniciar_dialogo(npc: Node3D) -> void:
+	if npc.has_method("usa_dialogue_manager") and npc.usa_dialogue_manager():
+		var caminho_dm := String(npc.get("arquivo_dialogo"))
+		var titulo_dm := String(npc.get("titulo_dialogo"))
+		if titulo_dm == "":
+			titulo_dm = "start"
+		if _abrir_dialogue_manager(caminho_dm, titulo_dm):
+			return
 	if npc.name == "CriancaEsconde":
 		EstadoMundo.busca_brinquedos_ativa = true
 		var achados := EstadoMundo.brinquedos_encontrados.size()
@@ -648,7 +687,9 @@ func _atualizar_distrito() -> void:
 	elif pos.x >= 32.0 and pos.z >= 10.0:
 		novo_titulo = "Valbrasa — Academia de Mercenários"
 	elif pos.x >= 32.0:
-		novo_titulo = "Valbrasa — Largo da Futura Guilda"
+		novo_titulo = "Valbrasa — Largo da Guilda dos Mercenários"
+	elif pos.z >= 20.5 and pos.x <= -24.5:
+		novo_titulo = "Valbrasa — Pátio das Caravanas e Hortas do Poente"
 	elif pos.z >= 21.5:
 		novo_titulo = "Valbrasa — Portão Sul e Avenida dos Viajantes"
 	elif pos.x <= -22.5:

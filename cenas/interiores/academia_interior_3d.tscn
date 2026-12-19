@@ -22,6 +22,11 @@
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/morador-casaco.png" id="20"]
 [ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/academia_orfanato/academia_escudos_parede.png" id="21"]
 [ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/academia_orfanato/academia_suporte_armas.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/lanceira_guilda.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/mercenario_machado.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/batedor_capuz.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/besteiro_guilda.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/guilda_npcs/aventureiro_mochila.png" id="27"]
 
 [sub_resource type="Environment" id="env_academia"]
 background_mode = 1
@@ -784,7 +789,8 @@ collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
 nome_npc = "Mestre Varek"
-falas_padrao = PackedStringArray("Mestre Varek: Bem-vindos ao Grande Salão de Treino, Dante e Kael. Aqui formamos mercenários de verdade.", "Mestre Varek: Lembrem-se: a Academia é lugar de disciplina, lâmina e arco. Quando a sede da Guilda dos Mercenários abrir no Largo Leste, será lá que vocês pegarão contratos e missões.", "Kael: Enquanto a Guilda não abre, a gente afia a pontaria aqui mesmo!", "Mestre Varek: Ótima atitude. Pise no círculo vermelho do ringue central se quiser entrar na arena prática de combate contra monstros.")
+arquivo_dialogo = "res://dados/dialogos/academia_valbrasa.dialogue"
+titulo_dialogo = "mestre_varek"
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/MestreVarek"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
@@ -799,37 +805,39 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 
-[node name="InstrutoraHelena" type="StaticBody3D" parent="NPCs"]
+[node name="InstrutoraSelene" type="StaticBody3D" parent="NPCs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0.0, -0.4)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
-nome_npc = "Instrutora Helena"
-falas_padrao = PackedStringArray("Helena: Bom ver você praticando, Kael. Um arqueiro confiável nunca desperdiça uma flecha.", "Kael: Pode deixar, instrutora. Hoje ninguém bate meu recorde nos alvos do pátio!", "Helena: E você, Dante — não esqueça de erguer a espada com o botão direito quando os monstros avançarem.")
+nome_npc = "Instrutora Selene"
+arquivo_dialogo = "res://dados/dialogos/academia_valbrasa.dialogue"
+titulo_dialogo = "instrutora_selene"
 
-[node name="Sprite" type="Sprite3D" parent="NPCs/InstrutoraHelena"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+[node name="Sprite" type="Sprite3D" parent="NPCs/InstrutoraSelene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
 flip_h = true
-pixel_size = 0.0041
+pixel_size = 0.0042
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("19")
+texture = ExtResource("23")
 
-[node name="Colisao" type="CollisionShape3D" parent="NPCs/InstrutoraHelena"]
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/InstrutoraSelene"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 
-[node name="RecrutaTadeu" type="StaticBody3D" parent="NPCs"]
+[node name="RecrutaTarek" type="StaticBody3D" parent="NPCs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0.0, -1.8)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
-nome_npc = "Recruta Tadeu"
-falas_padrao = PackedStringArray("Tadeu: Ufa... três séries seguidas nos bonecos de palha e meus braços já estão queimando.", "Tadeu: Ouvi dizer que quando a Guilda abrir ali no setor leste, vai chover contrato para limpar estradas.")
+nome_npc = "Recruta Tarek"
+arquivo_dialogo = "res://dados/dialogos/academia_valbrasa.dialogue"
+titulo_dialogo = "recruta_tarek"
 
-[node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaTadeu"]
+[node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaTarek"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 pixel_size = 0.0041
 shaded = true
@@ -837,107 +845,112 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18")
 
-[node name="Colisao" type="CollisionShape3D" parent="NPCs/RecrutaTadeu"]
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/RecrutaTarek"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 
-[node name="RecrutaBruno" type="StaticBody3D" parent="NPCs"]
+[node name="RecrutaBram" type="StaticBody3D" parent="NPCs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0.0, 2.2)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
-nome_npc = "Recruta Bruno"
-falas_padrao = PackedStringArray("Bruno: Mestre Varek ampliou os treinos desde os boatos sobre os Pálidos fugitivos.", "Dante: Você acha que a Academia vai ser chamada pela guarda?", "Bruno: Não, o Mestre disse que assuntos da prisão são da guarda do Ancião. Nós lidamos com monstros das trilhas.")
+nome_npc = "Recruta Bram"
+arquivo_dialogo = "res://dados/dialogos/academia_valbrasa.dialogue"
+titulo_dialogo = "recruta_bram"
 
-[node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaBruno"]
+[node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaBram"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
 flip_h = true
-pixel_size = 0.0041
+pixel_size = 0.0042
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("18")
+texture = ExtResource("27")
 
-[node name="Colisao" type="CollisionShape3D" parent="NPCs/RecrutaBruno"]
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/RecrutaBram"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 
-[node name="MercenarioGalo" type="StaticBody3D" parent="NPCs"]
+[node name="MercenarioDoran" type="StaticBody3D" parent="NPCs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.0, -1.2)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
-nome_npc = "Mercenário Galo"
-falas_padrao = PackedStringArray("Galo: Voltei de escolta ontem e vim usar o ringue para não enferrujar.", "Galo: Vocês dois lutam sempre juntos? Boa ideia — dupla sincronizada dura o dobro fora das muralhas.")
+nome_npc = "Mercenário Doran"
+arquivo_dialogo = "res://dados/dialogos/academia_valbrasa.dialogue"
+titulo_dialogo = "mercenario_doran"
 
-[node name="Sprite" type="Sprite3D" parent="NPCs/MercenarioGalo"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
-pixel_size = 0.0041
+[node name="Sprite" type="Sprite3D" parent="NPCs/MercenarioDoran"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+pixel_size = 0.0042
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("20")
+texture = ExtResource("24")
 
-[node name="Colisao" type="CollisionShape3D" parent="NPCs/MercenarioGalo"]
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/MercenarioDoran"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 
-[node name="RecrutaLara" type="StaticBody3D" parent="NPCs"]
+[node name="RecrutaVeyra" type="StaticBody3D" parent="NPCs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.0, -1.4)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
-nome_npc = "Recruta Lara"
-falas_padrao = PackedStringArray("Lara: O ringue central ficou bem mais largo! Dá até para treinar esquiva sem trombar nos pilares.", "Kael: Quando quiser um duelo amistoso, só chamar!")
+nome_npc = "Recruta Veyra"
+arquivo_dialogo = "res://dados/dialogos/academia_valbrasa.dialogue"
+titulo_dialogo = "recruta_veyra"
 
-[node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaLara"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+[node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaVeyra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
 flip_h = true
-pixel_size = 0.0041
+pixel_size = 0.0042
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("18")
+texture = ExtResource("25")
 
-[node name="Colisao" type="CollisionShape3D" parent="NPCs/RecrutaLara"]
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/RecrutaVeyra"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 
-[node name="RecrutaCaio" type="StaticBody3D" parent="NPCs"]
+[node name="RecrutaSoren" type="StaticBody3D" parent="NPCs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.0, 3.6)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
-nome_npc = "Recruta Caio"
-falas_padrao = PackedStringArray("Caio: Estou tentando acertar o centro dourado três vezes seguidas... ainda erro a terceira!", "Kael: Respira fundo antes de soltar a corda. Faz toda a diferença.")
+nome_npc = "Recruta Soren"
+arquivo_dialogo = "res://dados/dialogos/academia_valbrasa.dialogue"
+titulo_dialogo = "recruta_soren"
 
-[node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaCaio"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+[node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaSoren"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69, 0)
 flip_h = true
-pixel_size = 0.0041
+pixel_size = 0.0042
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("18")
+texture = ExtResource("26")
 
-[node name="Colisao" type="CollisionShape3D" parent="NPCs/RecrutaCaio"]
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/RecrutaSoren"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
 
-[node name="MercenariaMira" type="StaticBody3D" parent="NPCs"]
+[node name="MercenariaKira" type="StaticBody3D" parent="NPCs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.0, 5.2)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
-nome_npc = "Mercenária Mira"
-falas_padrao = PackedStringArray("Mira: Enquanto constroem a nova Guilda no Largo Leste, quase todos os mercenários da cidade estão treinando aqui.", "Mira: Assim que a sede da Guilda abrir, a fila de contratos vai dobrar o quarteirão.")
+nome_npc = "Mercenária Kira"
+arquivo_dialogo = "res://dados/dialogos/academia_valbrasa.dialogue"
+titulo_dialogo = "mercenaria_kira"
 
-[node name="Sprite" type="Sprite3D" parent="NPCs/MercenariaMira"]
+[node name="Sprite" type="Sprite3D" parent="NPCs/MercenariaKira"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 pixel_size = 0.0041
 shaded = true
@@ -945,7 +958,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19")
 
-[node name="Colisao" type="CollisionShape3D" parent="NPCs/MercenariaMira"]
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/MercenariaKira"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
