@@ -1,0 +1,26 @@
+Treasure Hunt — roteiro de cutscenes, capítulo 1
+Estado atual definido por Gustavo em 18/12/2026. Falas e ações detalhadas ficam para outro momento.
+
+Cena 1 — Abertura, campo de batalha
+Tela de início ainda não definida, imaginar com a versão do Stitch. Ao clicar em iniciar, câmera parada mostrando HUD inicial e cenário de fundo, campo de batalha, começa a se mover lentamente para frente. Texto breve e pouco expositivo aparece aos poucos, panorama geral sem detalhar nada relevante da história. Texto some devagar, câmera para em paisagem próxima do campo de batalha, dias passando rápido, um Pálido caído no chão sem vida, ambiente escuro pela falta de luz solar. Vegetação muda, dias ficam mais claros, vegetação mais verde, até um vestido como ancião chegar, mão brilha, câmera fica escura.
+Texto sugerido por Alfred, a aprovar: Durante séculos, o sol foi raro. Então a guerra terminou. E a luz voltou. Quase ninguém pergunta a que preço.
+Regra: Pálido caído lido como pessoa e vítima, nunca zumbi.
+
+Cena 2 — Fuga do calabouço, noite
+Guardas retiram 3 Pálidos do calabouço da cidade. Um vai ao chão para atrair um guarda que se aproxima para checar, os outros atacam juntos, desacordam os guardas, apenas 1 Pálido sai com vida e foge.
+Decisão de Gustavo: Pálidos desarmados, em desespero, dificuldade para golpe fatal. Não são vilões, também não são mocinhos.
+
+Cena 3 — Crianças, gameplay breve
+Protagonistas ainda crianças. Diálogo curto e gameplay breve para quebrar ritmo de só assistir. Missões pequenas durante o período, até precisar voltar ao orfanato porque está ficando tarde.
+Última missão, dia escurecendo: brincadeira de esconde-esconder. Jogador escolhe com qual irmão jogar, escolhido procura as outras crianças, inclusive o próprio irmão. Irmão escondido na praça, mais longe do que deveria, Gaspar não gosta quando vão longe.
+Na volta, irmãos encontram pelotão de guardas diferentes dos comuns: maiores, mais fortes, mais pálidos, com olheiras. Soldado da frente tosse sangue e cai sem vida, outros não se importam, como se fosse normal, dois ao lado retiram o corpo. Homem com vestes de mago semelhante a ancião comanda marchar, saem da cidade. Crianças assustadas tentando entender.
+Nova mecânica de Gustavo: forma comum de humanos fazerem magia é usar sangue dos Pálidos de várias formas. Sangue reage diferente nas pessoas. Soldados que bebem o sangue amplificam capacidades físicas, custo com o passar do tempo.
+
+Cena 4 — História no orfanato
+Jovem um pouco mais velho conta história sobre os Pálidos para as crianças. Ponto de vista ainda não decidido por Gustavo; recomendação de Alfred: versão distorcida para assustar, com detalhe verdadeiro escondido.
+Gaspar interrompe, manda todos para a cama, diz que já pediu para não ficarem falando sobre esse tipo de coisa.
+
+Próximo: detalhar falas e ações em outro momento; transformar cada cena em prompt para o Antigravity implementar com Dialogue Manager.
+
+Cronologia: fuga do calabouço poucos dias antes do esconde-esconder; pelotão de soldados de sangue caçando o Pálido que escapou.
+Sistema de sangue, regra interna, NÃO revelar nestas cenas nem no capítulo 1 inteiro: soldados bebem o sangue e amplificam o corpo pagando com o tempo; anciãos carregam em pequenos frascos e usam para magias; cristais de sangue são equipamentos/armas mais fortes da humanidade, poucos, criar um exige muitas vidas de Pálidos.
