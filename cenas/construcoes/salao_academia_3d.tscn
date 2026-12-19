@@ -13,8 +13,9 @@
 [sub_resource type="StandardMaterial3D" id="mat_parede"]
 albedo_texture = ExtResource("1")
 roughness = 0.92
-uv1_scale = Vector3(0.38, 0.38, 0.38)
+uv1_scale = Vector3(0.36, 0.36, 0.36)
 uv1_triplanar = true
+uv1_world_triplanar = true
 texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="mat_madeira"]
@@ -27,7 +28,7 @@ texture_filter = 0
 [sub_resource type="StandardMaterial3D" id="mat_telhado"]
 albedo_texture = ExtResource("3")
 roughness = 0.88
-uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_scale = Vector3(0.44, 0.44, 0.44)
 uv1_triplanar = true
 texture_filter = 0
 
@@ -70,158 +71,190 @@ texture_filter = 0
 
 [sub_resource type="BoxMesh" id="mesh_salao"]
 material = SubResource("mat_parede")
-size = Vector3(11.8, 4.4, 5.6)
+size = Vector3(16.8, 6.2, 7.6)
+
+[sub_resource type="BoxMesh" id="mesh_cinturao"]
+material = SubResource("mat_viga")
+size = Vector3(17.1, 0.28, 7.9)
 
 [sub_resource type="BoxMesh" id="mesh_telhado_aba"]
 material = SubResource("mat_telhado")
-size = Vector3(12.8, 0.24, 4.45)
+size = Vector3(18.2, 0.28, 5.9)
 
 [sub_resource type="BoxMesh" id="mesh_avanco_centro"]
 material = SubResource("mat_parede")
-size = Vector3(4.2, 4.8, 1.2)
+size = Vector3(5.6, 6.8, 1.5)
 
 [sub_resource type="PrismMesh" id="mesh_empena_centro"]
 material = SubResource("mat_parede")
-size = Vector3(4.2, 2.3, 4.8)
+size = Vector3(5.6, 3.0, 6.4)
 
 [sub_resource type="BoxMesh" id="mesh_telhado_centro_aba"]
 material = SubResource("mat_telhado")
-size = Vector3(3.35, 0.22, 5.2)
+size = Vector3(4.4, 0.24, 6.8)
 
 [sub_resource type="BoxMesh" id="mesh_varanda_lat"]
 material = SubResource("mat_madeira")
-size = Vector3(1.1, 1.25, 3.2)
+size = Vector3(1.4, 2.0, 4.4)
 
 [sub_resource type="BoxMesh" id="mesh_alpendre_teto"]
 material = SubResource("mat_madeira")
-size = Vector3(4.2, 0.2, 2.2)
+size = Vector3(5.4, 0.22, 2.5)
 
 [sub_resource type="BoxMesh" id="mesh_poste"]
 material = SubResource("mat_viga")
-size = Vector3(0.22, 2.35, 0.22)
+size = Vector3(0.26, 2.8, 0.26)
 
 [sub_resource type="BoxMesh" id="mesh_porta"]
 material = SubResource("mat_porta")
-size = Vector3(3.1, 3.3, 0.18)
+size = Vector3(3.5, 3.7, 0.18)
 
 [sub_resource type="BoxMesh" id="mesh_painel_escudos"]
 material = SubResource("mat_escudos")
-size = Vector3(2.8, 1.45, 0.12)
+size = Vector3(3.4, 1.35, 0.12)
 
 [sub_resource type="BoxMesh" id="mesh_painel_armas"]
 material = SubResource("mat_armas")
-size = Vector3(2.4, 1.75, 0.12)
+size = Vector3(3.0, 1.7, 0.12)
 
 [sub_resource type="BoxMesh" id="mesh_janela"]
 material = SubResource("mat_janela")
-size = Vector3(1.35, 1.25, 0.14)
+size = Vector3(1.55, 1.5, 0.14)
 
 [sub_resource type="BoxMesh" id="mesh_estandarte"]
 material = SubResource("mat_estandarte")
-size = Vector3(1.15, 1.75, 0.1)
+size = Vector3(1.3, 2.05, 0.1)
 
 [sub_resource type="BoxShape3D" id="shape_salao"]
-size = Vector3(12.2, 5.4, 6.4)
+size = Vector3(17.4, 7.2, 8.6)
 
 [node name="SalaoAcademia3D" type="StaticBody3D"]
 collision_layer = 1
 collision_mask = 0
 
 [node name="Colisao" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0.2)
 shape = SubResource("shape_salao")
 
 [node name="CorpoSalao" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
 mesh = SubResource("mesh_salao")
 
+[node name="CinturaoMadeira" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 0)
+mesh = SubResource("mesh_cinturao")
+
 [node name="TelhadoFrente" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.809017, -0.587785, 0, 0.587785, 0.809017, 0, 5.45, 1.55)
+transform = Transform3D(1, 0, 0, 0, 0.809017, -0.587785, 0, 0.587785, 0.809017, 0, 7.55, 2.1)
 mesh = SubResource("mesh_telhado_aba")
 
 [node name="TelhadoFundo" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.809017, 0.587785, 0, -0.587785, 0.809017, 0, 5.45, -1.55)
+transform = Transform3D(1, 0, 0, 0, 0.809017, 0.587785, 0, -0.587785, 0.809017, 0, 7.55, -2.1)
 mesh = SubResource("mesh_telhado_aba")
 
 [node name="AvancoCentral" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 2.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 3.8)
 mesh = SubResource("mesh_avanco_centro")
 
 [node name="EmpenaCentral" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9, 1.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.3, 1.4)
 mesh = SubResource("mesh_empena_centro")
 
 [node name="TelhadoCentroEsq" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.743145, -0.669131, 0, 0.669131, 0.743145, 0, 0, 0, 1, -1.25, 5.95, 1.15)
+transform = Transform3D(0.743145, -0.669131, 0, 0.669131, 0.743145, 0, 0, 0, 1, -1.65, 8.35, 1.5)
 mesh = SubResource("mesh_telhado_centro_aba")
 
 [node name="TelhadoCentroDir" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.743145, 0.669131, 0, -0.669131, 0.743145, 0, 0, 0, 1, 1.25, 5.95, 1.15)
+transform = Transform3D(0.743145, 0.669131, 0, -0.669131, 0.743145, 0, 0, 0, 1, 1.65, 8.35, 1.5)
 mesh = SubResource("mesh_telhado_centro_aba")
 
 [node name="TorretaMadeiraOeste" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 3.65, 0.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.85, 4.9, 0.4)
 mesh = SubResource("mesh_varanda_lat")
 
 [node name="TorretaMadeiraLeste" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 3.65, 0.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.85, 4.9, 0.4)
 mesh = SubResource("mesh_varanda_lat")
 
 [node name="AlpendreOesteTeto" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.939693, -0.34202, 0, 0.34202, 0.939693, -4.15, 2.5, 3.7)
+transform = Transform3D(1, 0, 0, 0, 0.939693, -0.34202, 0, 0.34202, 0.939693, -5.75, 2.95, 4.95)
 mesh = SubResource("mesh_alpendre_teto")
 
-[node name="AlpendrePoste1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0, 1.18, 4.55)
+[node name="AlpendreOestePoste1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 1.4, 5.95)
 mesh = SubResource("mesh_poste")
 
-[node name="AlpendrePoste2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 1.18, 4.55)
+[node name="AlpendreOestePoste2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.75, 1.4, 5.95)
 mesh = SubResource("mesh_poste")
 
-[node name="AlpendrePoste3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, 1.18, 4.55)
+[node name="AlpendreOestePoste3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.35, 1.4, 5.95)
+mesh = SubResource("mesh_poste")
+
+[node name="AlpendreLesteTeto" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.939693, -0.34202, 0, 0.34202, 0.939693, 5.75, 2.95, 4.95)
+mesh = SubResource("mesh_alpendre_teto")
+
+[node name="AlpendreLestePoste1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 1.4, 5.95)
+mesh = SubResource("mesh_poste")
+
+[node name="AlpendreLestePoste2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 1.4, 5.95)
+mesh = SubResource("mesh_poste")
+
+[node name="AlpendreLestePoste3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.4, 5.95)
 mesh = SubResource("mesh_poste")
 
 [node name="PortaEspadas" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 3.34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86, 4.62)
 mesh = SubResource("mesh_porta")
 
 [node name="EscudosOeste" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 2.15, 2.86)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 2.5, 3.88)
 mesh = SubResource("mesh_painel_escudos")
 
 [node name="ArmasOeste" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0.95, 2.88)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.88, 3.92)
 mesh = SubResource("mesh_painel_armas")
 
 [node name="EscudosLeste" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 2.25, 2.86)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 2.5, 3.88)
 mesh = SubResource("mesh_painel_escudos")
 
 [node name="ArmasLeste" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0.95, 2.88)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.88, 3.92)
 mesh = SubResource("mesh_painel_armas")
 
-[node name="JanelaOeste" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 3.6, 2.86)
+[node name="JanelaOeste1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 4.8, 3.88)
 mesh = SubResource("mesh_janela")
 
-[node name="JanelaLeste" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 3.6, 2.86)
+[node name="JanelaOeste2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 4.8, 3.88)
+mesh = SubResource("mesh_janela")
+
+[node name="JanelaLeste1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 4.8, 3.88)
+mesh = SubResource("mesh_janela")
+
+[node name="JanelaLeste2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 4.8, 3.88)
 mesh = SubResource("mesh_janela")
 
 [node name="EstandarteOeste" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 3.45, 2.88)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 5.1, 4.62)
 mesh = SubResource("mesh_estandarte")
 
 [node name="EstandarteLeste" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 3.45, 2.88)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 5.1, 4.62)
 mesh = SubResource("mesh_estandarte")
 
 [node name="TextoAcademia" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 3.42)
-pixel_size = 0.0064
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.55, 4.72)
+pixel_size = 0.0072
 modulate = Color(0.98, 0.91, 0.75, 1)
 outline_modulate = Color(0.1, 0.07, 0.04, 1)
 text = "ACADEMIA DE MERCENÁRIOS"
@@ -229,7 +262,7 @@ font_size = 44
 outline_size = 10
 
 [node name="LuzAcademia" type="OmniLight3D" parent="." groups=["luz_fogo"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 4.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 6.2)
 light_color = Color(1, 0.68, 0.28, 1)
-light_energy = 2.8
-omni_range = 10.5
+light_energy = 3.2
+omni_range = 13.0

@@ -223,19 +223,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("shape_chao")
 
 [node name="ClareiraLama" type="MeshInstance3D" parent="Terreno"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.014, 0.5)
 mesh = SubResource("mesh_clareira_lama")
 
 [node name="PocasOeste" type="MeshInstance3D" parent="Terreno"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.025, 3.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.042, 3.2)
 mesh = SubResource("mesh_pocas_oeste")
 
 [node name="ChaoQueimadoCentro" type="MeshInstance3D" parent="Terreno"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.03, -0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.056, -0.8)
 mesh = SubResource("mesh_chao_queimado")
 
 [node name="TrilhaEntradaNorte" type="MeshInstance3D" parent="Terreno"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, -12.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, -12.0)
 mesh = SubResource("mesh_trilha_norte")
 
 

@@ -410,6 +410,13 @@ func _executar_atividade(atv: Node3D) -> void:
 			{"nome": "Instrutor da Academia", "texto": "Ei! Se tocou o sino, é porque quer treinar! Escolha a arena de espadas ou a linha de arco!"}
 		])
 		return
+	elif tipo == "terreno_guilda":
+		_iniciar_falas([
+			{"nome": "Placa da Obra — Guilda dos Mercenários", "texto": "Terreno reservado para a Sede da Guilda dos Mercenários de Valbrasa. Em breve: quadro oficial de missões, contratos de caça e recompensas."},
+			{"nome": "Kael", "texto": "Finalmente um lugar só para pegar contratos de verdade, separado dos treinos da Academia!"},
+			{"nome": "Dante", "texto": "E fica bem ao lado do alojamento e das barracas de suprimentos. Vai ser movimentado quando abrir."}
+		])
+		return
 	elif tipo == "capela_sol":
 		_mostrar_banner("Um toque suave do sino da Capela do Sol ecoa sobre Valbrasa...", 3.8)
 		if _lider == _dante:
@@ -641,7 +648,7 @@ func _atualizar_distrito() -> void:
 	elif pos.x >= 32.0 and pos.z >= 10.0:
 		novo_titulo = "Valbrasa — Academia de Mercenários"
 	elif pos.x >= 32.0:
-		novo_titulo = "Valbrasa — Bosque Leste e Encosta"
+		novo_titulo = "Valbrasa — Largo da Futura Guilda"
 	elif pos.z >= 21.5:
 		novo_titulo = "Valbrasa — Portão Sul e Avenida dos Viajantes"
 	elif pos.x <= -22.5:

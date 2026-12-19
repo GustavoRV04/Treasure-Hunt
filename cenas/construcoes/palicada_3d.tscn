@@ -65,7 +65,7 @@ size = Vector3(4.02, 0.17, 0.15)
 
 [sub_resource type="BoxMesh" id="mesh_corda"]
 material = SubResource("mat_corda")
-size = Vector3(4.04, 0.09, 0.42)
+size = Vector3(4.08, 0.09, 0.42)
 
 [sub_resource type="BoxShape3D" id="shape_palicada"]
 size = Vector3(4.0, 2.4, 0.48)

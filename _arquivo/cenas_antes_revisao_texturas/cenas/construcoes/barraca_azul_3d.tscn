@@ -1,0 +1,135 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/lona_azul.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/madeira_tabuas.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/madeira_viga.png" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="mat_lona"]
+albedo_texture = ExtResource("1")
+roughness = 0.92
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_balcao"]
+albedo_texture = ExtResource("2")
+roughness = 0.9
+uv1_scale = Vector3(0.65, 0.65, 0.65)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_viga"]
+albedo_texture = ExtResource("3")
+roughness = 0.9
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_tecido_rolo"]
+albedo_color = Color(0.58, 0.24, 0.22, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_ceramica"]
+albedo_color = Color(0.66, 0.64, 0.6, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="mesh_poste_frente"]
+material = SubResource("mat_viga")
+size = Vector3(0.14, 2.35, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_poste_tras"]
+material = SubResource("mat_viga")
+size = Vector3(0.14, 2.0, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_balcao_base"]
+material = SubResource("mat_balcao")
+size = Vector3(2.5, 0.82, 1.05)
+
+[sub_resource type="BoxMesh" id="mesh_balcao_tampo"]
+material = SubResource("mat_viga")
+size = Vector3(2.7, 0.12, 1.25)
+
+[sub_resource type="BoxMesh" id="mesh_toldo_topo"]
+material = SubResource("mat_lona")
+size = Vector3(2.95, 0.1, 1.85)
+
+[sub_resource type="BoxMesh" id="mesh_toldo_aba"]
+material = SubResource("mat_lona")
+size = Vector3(2.95, 0.32, 0.08)
+
+[sub_resource type="CylinderMesh" id="mesh_rolo"]
+material = SubResource("mat_tecido_rolo")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.72
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="mesh_jarro"]
+material = SubResource("mat_ceramica")
+top_radius = 0.1
+bottom_radius = 0.15
+height = 0.4
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="mesh_caixote"]
+material = SubResource("mat_balcao")
+size = Vector3(0.55, 0.42, 0.45)
+
+[sub_resource type="BoxShape3D" id="shape_barraca"]
+size = Vector3(2.7, 1.5, 1.4)
+
+[node name="BarracaAzul3D" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Colisao" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("shape_barraca")
+
+[node name="PosteFE" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.175, 0.55)
+mesh = SubResource("mesh_poste_frente")
+
+[node name="PosteFD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.175, 0.55)
+mesh = SubResource("mesh_poste_frente")
+
+[node name="PosteTE" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.0, -0.55)
+mesh = SubResource("mesh_poste_tras")
+
+[node name="PosteTD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.0, -0.55)
+mesh = SubResource("mesh_poste_tras")
+
+[node name="BalcaoBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0.1)
+mesh = SubResource("mesh_balcao_base")
+
+[node name="BalcaoTampo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.1)
+mesh = SubResource("mesh_balcao_tampo")
+
+[node name="ToldoTopo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.961262, -0.275637, 0, 0.275637, 0.961262, 0, 2.22, 0)
+mesh = SubResource("mesh_toldo_topo")
+
+[node name="ToldoAbaFrente" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0.86)
+mesh = SubResource("mesh_toldo_aba")
+
+[node name="RoloTecido" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.58, 1.06, 0.12)
+mesh = SubResource("mesh_rolo")
+
+[node name="Jarro1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 1.14, 0.14)
+mesh = SubResource("mesh_jarro")
+
+[node name="Jarro2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.35, 1.1, 0.22)
+mesh = SubResource("mesh_jarro")
+
+[node name="CaixoteChao" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.95, 0, -0.31, 0, 1, 0, 0.31, 0, 0.95, 0.98, 0.21, 0.88)
+mesh = SubResource("mesh_caixote")

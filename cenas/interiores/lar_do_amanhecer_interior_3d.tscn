@@ -7,12 +7,12 @@
 [ext_resource type="PackedScene" path="res://cenas/personagens/dante_3d.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://cenas/personagens/kael_3d.tscn" id="6"]
 [ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/madeira_tabuas.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/enxaimel_vertical.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/academia_orfanato/orfanato_enxaimel_reboco.png" id="8"]
 [ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/pedra_parede.png" id="9"]
 [ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/pedra_escura.png" id="10"]
 [ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/madeira_viga.png" id="11"]
 [ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/lareira_forja.png" id="12"]
-[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/janela_iluminada.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/academia_orfanato/orfanato_janela_aberta_luz.png" id="13"]
 [ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/lona_vermelha.png" id="14"]
 [ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/construcoes/lona_azul.png" id="15"]
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/barris.png" id="16"]
@@ -25,27 +25,35 @@
 background_mode = 1
 background_color = Color(0.08, 0.06, 0.05, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.86, 0.72, 0.56, 1)
-ambient_light_energy = 0.55
+ambient_light_color = Color(0.88, 0.75, 0.58, 1)
+ambient_light_energy = 0.62
 tonemap_mode = 3
 glow_enabled = true
-glow_intensity = 0.45
-glow_bloom = 0.14
+glow_intensity = 0.42
+glow_bloom = 0.12
 
 [sub_resource type="CameraAttributesPractical" id="cam_attr_int"]
 dof_blur_far_enabled = true
-dof_blur_far_distance = 24.0
-dof_blur_far_transition = 8.0
-dof_blur_amount = 0.05
+dof_blur_far_distance = 32.0
+dof_blur_far_transition = 10.0
+dof_blur_amount = 0.045
 
 [sub_resource type="StandardMaterial3D" id="mat_piso"]
 albedo_texture = ExtResource("7")
 roughness = 0.88
-uv1_scale = Vector3(5, 4, 1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.42, 0.42, 0.42)
 texture_filter = 0
 
-[sub_resource type="StandardMaterial3D" id="mat_tapete"]
+[sub_resource type="StandardMaterial3D" id="mat_tapete_verm"]
 albedo_texture = ExtResource("14")
+roughness = 0.95
+uv1_scale = Vector3(2, 1.5, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_tapete_azul"]
+albedo_texture = ExtResource("15")
 roughness = 0.95
 uv1_scale = Vector3(2, 1.5, 1)
 texture_filter = 0
@@ -54,20 +62,23 @@ texture_filter = 0
 albedo_texture = ExtResource("8")
 roughness = 0.92
 uv1_triplanar = true
-uv1_scale = Vector3(0.42, 0.42, 0.42)
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.38, 0.38, 0.38)
 texture_filter = 0
 
-[sub_resource type="StandardMaterial3D" id="mat_rodape"]
+[sub_resource type="StandardMaterial3D" id="mat_pedra"]
 albedo_texture = ExtResource("9")
 roughness = 0.94
 uv1_triplanar = true
-uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.42, 0.42, 0.42)
 texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="mat_lareira_pedra"]
 albedo_texture = ExtResource("10")
 roughness = 0.94
 uv1_triplanar = true
+uv1_world_triplanar = true
 uv1_scale = Vector3(0.48, 0.48, 0.48)
 texture_filter = 0
 
@@ -76,92 +87,249 @@ albedo_texture = ExtResource("12")
 emission_enabled = true
 emission = Color(1, 0.56, 0.2, 1)
 emission_energy_multiplier = 1.6
+uv1_scale = Vector3(3, 2, 1)
 texture_filter = 0
 
-uv1_scale = Vector3(3, 2, 1)
 [sub_resource type="StandardMaterial3D" id="mat_viga"]
 albedo_texture = ExtResource("11")
 roughness = 0.88
 uv1_triplanar = true
-uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.55, 0.55, 0.55)
 texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="mat_janela"]
 albedo_texture = ExtResource("13")
 emission_enabled = true
-emission = Color(1, 0.86, 0.55, 1)
-emission_energy_multiplier = 1.15
+emission = Color(1, 0.84, 0.52, 1)
+emission_energy_multiplier = 0.95
+emission_texture = ExtResource("13")
+uv1_scale = Vector3(3, 2, 1)
 texture_filter = 0
 
-uv1_scale = Vector3(3, 2, 1)
 [sub_resource type="StandardMaterial3D" id="mat_cama_azul"]
 albedo_texture = ExtResource("15")
 roughness = 0.95
+uv1_triplanar = true
+uv1_scale = Vector3(0.7, 0.7, 0.7)
 texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="mat_cama_verde"]
 albedo_color = Color(0.24, 0.48, 0.28, 1)
 roughness = 0.95
 
+[sub_resource type="StandardMaterial3D" id="mat_cama_verm"]
+albedo_texture = ExtResource("14")
+roughness = 0.95
+uv1_triplanar = true
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_cama_ocre"]
+albedo_color = Color(0.68, 0.50, 0.24, 1)
+roughness = 0.95
+
 [sub_resource type="StandardMaterial3D" id="mat_portal_anel"]
 transparency = 1
 shading_mode = 0
-albedo_color = Color(1.0, 0.82, 0.32, 0.3)
+albedo_color = Color(1.0, 0.82, 0.32, 0.32)
 
-[sub_resource type="PlaneMesh" id="mesh_piso"]
+[sub_resource type="PlaneMesh" id="mesh_piso_terreo"]
 material = SubResource("mat_piso")
-size = Vector2(15, 11)
+size = Vector2(24.0, 13.0)
 
-[sub_resource type="PlaneMesh" id="mesh_tapete"]
-material = SubResource("mat_tapete")
-size = Vector2(4.6, 3.2)
+[sub_resource type="BoxShape3D" id="shape_piso_terreo"]
+size = Vector3(25.0, 1.0, 14.0)
 
-[sub_resource type="BoxShape3D" id="shape_piso"]
-size = Vector3(16, 1, 12)
+[sub_resource type="BoxMesh" id="mesh_piso_andar2"]
+material = SubResource("mat_piso")
+size = Vector3(24.0, 0.35, 10.0)
 
-[sub_resource type="BoxMesh" id="mesh_parede_norte"]
+[sub_resource type="BoxMesh" id="mesh_base_andar2"]
+material = SubResource("mat_pedra")
+size = Vector3(24.0, 2.85, 9.8)
+
+[sub_resource type="BoxShape3D" id="shape_piso_andar2"]
+size = Vector3(24.2, 3.2, 10.0)
+
+[sub_resource type="PlaneMesh" id="mesh_tapete_grande"]
+material = SubResource("mat_tapete_verm")
+size = Vector2(5.4, 3.6)
+
+[sub_resource type="PlaneMesh" id="mesh_tapete_quarto"]
+material = SubResource("mat_tapete_azul")
+size = Vector2(3.4, 2.4)
+
+[sub_resource type="PlaneMesh" id="mesh_tapete_quarto_v"]
+material = SubResource("mat_tapete_verm")
+size = Vector2(3.4, 2.4)
+
+[sub_resource type="BoxMesh" id="mesh_parede_ext_lat_t1"]
 material = SubResource("mat_parede")
-size = Vector3(15.6, 4.4, 0.5)
+size = Vector3(0.5, 4.4, 13.5)
 
-[sub_resource type="BoxMesh" id="mesh_rodape_norte"]
-material = SubResource("mat_rodape")
-size = Vector3(15.4, 1.1, 0.62)
+[sub_resource type="BoxShape3D" id="shape_parede_ext_lat_t1"]
+size = Vector3(0.6, 4.4, 13.5)
 
-[sub_resource type="BoxMesh" id="mesh_parede_lat"]
+[sub_resource type="BoxMesh" id="mesh_parede_norte_t1_esq"]
 material = SubResource("mat_parede")
-size = Vector3(0.5, 4.4, 11.4)
+size = Vector3(17.7, 4.4, 0.5)
 
-[sub_resource type="BoxShape3D" id="shape_parede_h"]
-size = Vector3(15.6, 4.4, 0.6)
+[sub_resource type="BoxShape3D" id="shape_parede_norte_t1_esq"]
+size = Vector3(17.7, 4.4, 0.6)
 
-[sub_resource type="BoxShape3D" id="shape_parede_v"]
-size = Vector3(0.6, 4.4, 11.4)
+[sub_resource type="BoxMesh" id="mesh_parede_norte_t1_dir"]
+material = SubResource("mat_parede")
+size = Vector3(2.2, 4.4, 0.5)
+
+[sub_resource type="BoxShape3D" id="shape_parede_norte_t1_dir"]
+size = Vector3(2.2, 4.4, 0.6)
+
+[sub_resource type="BoxMesh" id="mesh_div_gaspar_n"]
+material = SubResource("mat_parede")
+size = Vector3(0.38, 3.8, 6.2)
+
+[sub_resource type="BoxShape3D" id="shape_div_gaspar_n"]
+size = Vector3(0.45, 3.8, 6.2)
+
+[sub_resource type="BoxMesh" id="mesh_div_gaspar_s"]
+material = SubResource("mat_parede")
+size = Vector3(0.38, 3.8, 3.6)
+
+[sub_resource type="BoxShape3D" id="shape_div_gaspar_s"]
+size = Vector3(0.45, 3.8, 3.6)
+
+[sub_resource type="BoxMesh" id="mesh_balcao_cozinha"]
+material = SubResource("mat_viga")
+size = Vector3(0.65, 1.05, 4.4)
+
+[sub_resource type="BoxShape3D" id="shape_balcao_cozinha"]
+size = Vector3(0.75, 1.1, 4.4)
+
+[sub_resource type="BoxMesh" id="mesh_parede_norte_a2"]
+material = SubResource("mat_parede")
+size = Vector3(23.5, 4.2, 0.5)
+
+[sub_resource type="BoxShape3D" id="shape_parede_norte_a2"]
+size = Vector3(24.0, 4.2, 0.6)
+
+[sub_resource type="BoxMesh" id="mesh_parede_lat_a2"]
+material = SubResource("mat_parede")
+size = Vector3(0.5, 4.2, 10.5)
+
+[sub_resource type="BoxShape3D" id="shape_parede_lat_a2"]
+size = Vector3(0.6, 4.2, 10.5)
+
+[sub_resource type="BoxMesh" id="mesh_div_quarto_v"]
+material = SubResource("mat_parede")
+size = Vector3(0.38, 3.6, 7.0)
+
+[sub_resource type="BoxShape3D" id="shape_div_quarto_v"]
+size = Vector3(0.45, 3.6, 7.0)
+
+[sub_resource type="BoxMesh" id="mesh_div_quarto_h_curta"]
+material = SubResource("mat_parede")
+size = Vector3(2.4, 3.6, 0.38)
+
+[sub_resource type="BoxShape3D" id="shape_div_quarto_h_curta"]
+size = Vector3(2.4, 3.6, 0.45)
+
+[sub_resource type="BoxMesh" id="mesh_guarda_corpo_esq"]
+material = SubResource("mat_viga")
+size = Vector3(17.9, 1.0, 0.24)
+
+[sub_resource type="BoxShape3D" id="shape_guarda_corpo_esq"]
+size = Vector3(17.9, 1.6, 0.35)
+
+[sub_resource type="BoxMesh" id="mesh_guarda_corpo_dir"]
+material = SubResource("mat_viga")
+size = Vector3(2.2, 1.0, 0.24)
+
+[sub_resource type="BoxShape3D" id="shape_guarda_corpo_dir"]
+size = Vector3(2.2, 1.6, 0.35)
+
+[sub_resource type="BoxShape3D" id="shape_limite_sul"]
+size = Vector3(25.0, 4.4, 0.6)
+
+[sub_resource type="BoxShape3D" id="shape_rampa_escada"]
+size = Vector3(3.0, 0.28, 7.8791)
+
+[sub_resource type="BoxMesh" id="mesh_corrimao_escada"]
+material = SubResource("mat_viga")
+size = Vector3(0.24, 3.6, 7.3)
+
+[sub_resource type="BoxShape3D" id="shape_corrimao_escada"]
+size = Vector3(0.32, 3.8, 7.3)
+
+[sub_resource type="BoxMesh" id="mesh_degrau_1"]
+material = SubResource("mat_viga")
+size = Vector3(3.0, 0.2867, 0.59)
+[sub_resource type="BoxMesh" id="mesh_degrau_2"]
+material = SubResource("mat_viga")
+size = Vector3(3.0, 0.5533, 0.59)
+[sub_resource type="BoxMesh" id="mesh_degrau_3"]
+material = SubResource("mat_viga")
+size = Vector3(3.0, 0.82, 0.59)
+[sub_resource type="BoxMesh" id="mesh_degrau_4"]
+material = SubResource("mat_viga")
+size = Vector3(3.0, 1.0867, 0.59)
+[sub_resource type="BoxMesh" id="mesh_degrau_5"]
+material = SubResource("mat_viga")
+size = Vector3(3.0, 1.3533, 0.59)
+[sub_resource type="BoxMesh" id="mesh_degrau_6"]
+material = SubResource("mat_viga")
+size = Vector3(3.0, 1.62, 0.59)
+[sub_resource type="BoxMesh" id="mesh_degrau_7"]
+material = SubResource("mat_viga")
+size = Vector3(3.0, 1.8867, 0.59)
+[sub_resource type="BoxMesh" id="mesh_degrau_8"]
+material = SubResource("mat_viga")
+size = Vector3(3.0, 2.1533, 0.59)
+[sub_resource type="BoxMesh" id="mesh_degrau_9"]
+material = SubResource("mat_viga")
+size = Vector3(3.0, 2.42, 0.59)
+[sub_resource type="BoxMesh" id="mesh_degrau_10"]
+material = SubResource("mat_viga")
+size = Vector3(3.0, 2.6867, 0.59)
+[sub_resource type="BoxMesh" id="mesh_degrau_11"]
+material = SubResource("mat_viga")
+size = Vector3(3.0, 2.9533, 0.59)
+[sub_resource type="BoxMesh" id="mesh_degrau_12"]
+material = SubResource("mat_viga")
+size = Vector3(3.0, 3.22, 0.59)
 
 [sub_resource type="BoxMesh" id="mesh_lareira_corpo"]
 material = SubResource("mat_lareira_pedra")
-size = Vector3(2.8, 3.8, 1.1)
+size = Vector3(3.2, 4.0, 1.1)
 
 [sub_resource type="BoxMesh" id="mesh_fogo"]
 material = SubResource("mat_fogo")
-size = Vector3(1.5, 1.15, 0.16)
+size = Vector3(1.7, 1.25, 0.16)
 
 [sub_resource type="BoxShape3D" id="shape_lareira"]
-size = Vector3(2.8, 2.5, 1.1)
+size = Vector3(3.2, 2.6, 1.1)
 
 [sub_resource type="BoxMesh" id="mesh_janela"]
 material = SubResource("mat_janela")
-size = Vector3(1.4, 1.45, 0.14)
+size = Vector3(1.5, 1.55, 0.14)
 
-[sub_resource type="BoxMesh" id="mesh_mesa_tampo"]
+[sub_resource type="BoxMesh" id="mesh_mesa_longa_tampo"]
 material = SubResource("mat_viga")
-size = Vector3(3.4, 0.18, 1.5)
+size = Vector3(5.6, 0.18, 1.65)
 
-[sub_resource type="BoxMesh" id="mesh_mesa_base"]
+[sub_resource type="BoxMesh" id="mesh_mesa_longa_base"]
 material = SubResource("mat_viga")
-size = Vector3(3.0, 0.72, 1.1)
+size = Vector3(5.1, 0.72, 1.25)
 
-[sub_resource type="BoxShape3D" id="shape_mesa"]
-size = Vector3(3.4, 0.9, 1.5)
+[sub_resource type="BoxShape3D" id="shape_mesa_longa"]
+size = Vector3(5.6, 0.9, 1.65)
+
+[sub_resource type="BoxMesh" id="mesh_escrivaninha"]
+material = SubResource("mat_viga")
+size = Vector3(2.1, 0.82, 0.95)
+
+[sub_resource type="BoxShape3D" id="shape_escrivaninha"]
+size = Vector3(2.1, 0.85, 0.95)
 
 [sub_resource type="BoxMesh" id="mesh_cama_base"]
 material = SubResource("mat_viga")
@@ -175,20 +343,28 @@ size = Vector3(1.9, 0.16, 1.02)
 material = SubResource("mat_cama_verde")
 size = Vector3(1.9, 0.16, 1.02)
 
+[sub_resource type="BoxMesh" id="mesh_cobertor_verm"]
+material = SubResource("mat_cama_verm")
+size = Vector3(1.9, 0.16, 1.02)
+
+[sub_resource type="BoxMesh" id="mesh_cobertor_ocre"]
+material = SubResource("mat_cama_ocre")
+size = Vector3(1.9, 0.16, 1.02)
+
 [sub_resource type="BoxShape3D" id="shape_cama"]
-size = Vector3(2.1, 0.6, 1.15)
+size = Vector3(2.1, 0.7, 1.15)
 
 [sub_resource type="BoxMesh" id="mesh_estante"]
 material = SubResource("mat_viga")
-size = Vector3(2.2, 2.2, 0.65)
+size = Vector3(2.3, 2.2, 0.65)
 
 [sub_resource type="BoxShape3D" id="shape_estante"]
-size = Vector3(2.2, 2.2, 0.65)
+size = Vector3(2.3, 2.2, 0.65)
 
 [sub_resource type="CylinderMesh" id="mesh_portal_anel"]
 material = SubResource("mat_portal_anel")
-top_radius = 0.85
-bottom_radius = 0.85
+top_radius = 0.95
+bottom_radius = 0.95
 height = 0.03
 
 [sub_resource type="CapsuleShape3D" id="shape_npc"]
@@ -212,142 +388,629 @@ corner_radius_bottom_left = 6
 
 [node name="LarDoAmanhecerInterior3D" type="Node3D"]
 script = ExtResource("1")
-nome_area = "Lar do Amanhecer — Salão Principal"
+nome_area = "Lar do Amanhecer — Térreo e Dormitórios (2 Andares)"
 usar_distritos_valbrasa = false
-deslocamento_camera = Vector3(0, 6.2, 11.2)
+deslocamento_camera = Vector3(0, 6.8, 12.2)
 altura_foco = 1.05
-limite_camera_x = Vector2(-2.2, 2.2)
-limite_camera_z = Vector2(-1.0, 2.4)
+limite_camera_x = Vector2(-7.8, 7.8)
+limite_camera_z = Vector2(-14.8, 4.2)
 
 [node name="Ambiente" type="WorldEnvironment" parent="."]
 environment = SubResource("env_interior")
 
 [node name="LuzGeral" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.86, 0.35, -0.35, 0, 0.71, 0.71, 0.5, -0.61, 0.61, 0, 10, 4)
-light_color = Color(1, 0.88, 0.72, 1)
-light_energy = 0.62
+transform = Transform3D(0.86, 0.35, -0.35, 0, 0.71, 0.71, 0.5, -0.61, 0.61, 0, 14, 6)
+light_color = Color(1, 0.89, 0.74, 1)
+light_energy = 0.68
 shadow_enabled = true
 
 [node name="Sala" type="Node3D" parent="."]
 
-[node name="Chao" type="StaticBody3D" parent="Sala"]
+[node name="ChaoTerreo" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Malha" type="MeshInstance3D" parent="Sala/Chao"]
-mesh = SubResource("mesh_piso")
+[node name="Malha" type="MeshInstance3D" parent="Sala/ChaoTerreo"]
+mesh = SubResource("mesh_piso_terreo")
 
-[node name="Colisao" type="CollisionShape3D" parent="Sala/Chao"]
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ChaoTerreo"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-shape = SubResource("shape_piso")
+shape = SubResource("shape_piso_terreo")
 
-[node name="TapeteCentral" type="MeshInstance3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0.4)
-mesh = SubResource("mesh_tapete")
-
-[node name="ParedeNorte" type="StaticBody3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.5)
+[node name="ChaoAndar2" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.8)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+[node name="TopoMadeira" type="MeshInstance3D" parent="Sala/ChaoAndar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.025, 0)
+mesh = SubResource("mesh_piso_andar2")
+
+[node name="BasePedra" type="MeshInstance3D" parent="Sala/ChaoAndar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.425, 0)
+mesh = SubResource("mesh_base_andar2")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ChaoAndar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("shape_piso_andar2")
+
+[node name="TapeteSalao" type="MeshInstance3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 1.0)
+mesh = SubResource("mesh_tapete_grande")
+
+[node name="TapeteQuartoIrmaos" type="MeshInstance3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 3.22, -15.0)
+mesh = SubResource("mesh_tapete_quarto")
+
+[node name="TapeteQuartoCentro" type="MeshInstance3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 3.22, -15.0)
+mesh = SubResource("mesh_tapete_quarto_v")
+
+[node name="TapeteQuartoLeste" type="MeshInstance3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.0, 3.22, -15.0)
+mesh = SubResource("mesh_tapete_quarto")
+
+[node name="ParedeOesteT1" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0, 0.0, 0.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeOesteT1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
-mesh = SubResource("mesh_parede_norte")
+mesh = SubResource("mesh_parede_ext_lat_t1")
 
-[node name="Rodape" type="MeshInstance3D" parent="Sala/ParedeNorte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.05)
-mesh = SubResource("mesh_rodape_norte")
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeOesteT1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("shape_parede_ext_lat_t1")
 
-[node name="JanelaOeste" type="MeshInstance3D" parent="Sala/ParedeNorte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 2.35, 0.3)
+[node name="ParedeLesteT1" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0, 0.0, 0.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeLesteT1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_parede_ext_lat_t1")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeLesteT1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("shape_parede_ext_lat_t1")
+
+[node name="ParedeNorteT1Esq" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0.0, -6.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeNorteT1Esq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_parede_norte_t1_esq")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeNorteT1Esq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("shape_parede_norte_t1_esq")
+
+[node name="ParedeNorteT1Dir" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.65, 0.0, -6.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeNorteT1Dir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_parede_norte_t1_dir")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeNorteT1Dir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+shape = SubResource("shape_parede_norte_t1_dir")
+
+
+[node name="JanelaTerreo1" type="MeshInstance3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 2.35, -5.68)
 mesh = SubResource("mesh_janela")
 
-[node name="JanelaLeste" type="MeshInstance3D" parent="Sala/ParedeNorte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 2.35, 0.3)
+[node name="JanelaTerreo2" type="MeshInstance3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.35, -5.68)
 mesh = SubResource("mesh_janela")
 
-[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeNorte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
-shape = SubResource("shape_parede_h")
+[node name="JanelaTerreo3" type="MeshInstance3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.35, -5.68)
+mesh = SubResource("mesh_janela")
 
-[node name="ParedeOeste" type="StaticBody3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 0)
+[node name="DivQuartoGasparNorte" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.0, -2.65)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeOeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
-mesh = SubResource("mesh_parede_lat")
+[node name="Malha" type="MeshInstance3D" parent="Sala/DivQuartoGasparNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+mesh = SubResource("mesh_div_gaspar_n")
 
-[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeOeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
-shape = SubResource("shape_parede_v")
+[node name="Colisao" type="CollisionShape3D" parent="Sala/DivQuartoGasparNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+shape = SubResource("shape_div_gaspar_n")
 
-[node name="ParedeLeste" type="StaticBody3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 0)
+[node name="DivQuartoGasparSul" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.0, 4.9)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeLeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
-mesh = SubResource("mesh_parede_lat")
+[node name="Malha" type="MeshInstance3D" parent="Sala/DivQuartoGasparSul"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+mesh = SubResource("mesh_div_gaspar_s")
 
-[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeLeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
-shape = SubResource("shape_parede_v")
+[node name="Colisao" type="CollisionShape3D" parent="Sala/DivQuartoGasparSul"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+shape = SubResource("shape_div_gaspar_s")
+
+[node name="BalcaoCozinha" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.0, 3.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/BalcaoCozinha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+mesh = SubResource("mesh_balcao_cozinha")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/BalcaoCozinha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+shape = SubResource("shape_balcao_cozinha")
+
 
 [node name="LimiteSul" type="StaticBody3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 5.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 7.0)
 collision_layer = 1
 collision_mask = 0
 
 [node name="Colisao" type="CollisionShape3D" parent="Sala/LimiteSul"]
-shape = SubResource("shape_parede_h")
+shape = SubResource("shape_limite_sul")
+
+[node name="EscadaInterna" type="StaticBody3D" parent="Sala"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="RampaColisao" type="CollisionShape3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 0.913812, -0.406138, 0, 0.406138, 0.913812, 7.8, 1.4721, -5.2569)
+shape = SubResource("shape_rampa_escada")
+
+[node name="CorrimaoEsq" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.18, 1.8, -5.2)
+mesh = SubResource("mesh_corrimao_escada")
+
+[node name="CorrimaoEsqCol" type="CollisionShape3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.18, 1.9, -5.2)
+shape = SubResource("shape_corrimao_escada")
+
+[node name="CorrimaoDir" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.42, 1.8, -5.2)
+mesh = SubResource("mesh_corrimao_escada")
+
+[node name="CorrimaoDirCol" type="CollisionShape3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.42, 1.9, -5.2)
+shape = SubResource("shape_corrimao_escada")
+
+[node name="Degrau1" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0.1234, -1.9)
+mesh = SubResource("mesh_degrau_1")
+[node name="Degrau2" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0.2566, -2.5)
+mesh = SubResource("mesh_degrau_2")
+[node name="Degrau3" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0.39, -3.1)
+mesh = SubResource("mesh_degrau_3")
+[node name="Degrau4" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0.5233, -3.7)
+mesh = SubResource("mesh_degrau_4")
+[node name="Degrau5" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0.6566, -4.3)
+mesh = SubResource("mesh_degrau_5")
+[node name="Degrau6" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0.79, -4.9)
+mesh = SubResource("mesh_degrau_6")
+[node name="Degrau7" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0.9234, -5.5)
+mesh = SubResource("mesh_degrau_7")
+[node name="Degrau8" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 1.0567, -6.1)
+mesh = SubResource("mesh_degrau_8")
+[node name="Degrau9" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 1.19, -6.7)
+mesh = SubResource("mesh_degrau_9")
+[node name="Degrau10" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 1.3234, -7.3)
+mesh = SubResource("mesh_degrau_10")
+[node name="Degrau11" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 1.4567, -7.9)
+mesh = SubResource("mesh_degrau_11")
+[node name="Degrau12" type="MeshInstance3D" parent="Sala/EscadaInterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 1.59, -8.5)
+mesh = SubResource("mesh_degrau_12")
+
+
+[node name="ParedeNorteA2" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 3.2, -18.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeNorteA2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+mesh = SubResource("mesh_parede_norte_a2")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeNorteA2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("shape_parede_norte_a2")
+
+[node name="ParedeOesteA2" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0, 3.2, -13.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeOesteA2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+mesh = SubResource("mesh_parede_lat_a2")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeOesteA2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("shape_parede_lat_a2")
+
+[node name="ParedeLesteA2" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0, 3.2, -13.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/ParedeLesteA2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+mesh = SubResource("mesh_parede_lat_a2")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeLesteA2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("shape_parede_lat_a2")
+
+
+[node name="JanelaA2Oeste" type="MeshInstance3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 5.5, -18.48)
+mesh = SubResource("mesh_janela")
+
+[node name="JanelaA2Centro" type="MeshInstance3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 5.5, -18.48)
+mesh = SubResource("mesh_janela")
+
+[node name="JanelaA2Leste" type="MeshInstance3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.0, 5.5, -18.48)
+mesh = SubResource("mesh_janela")
+
+[node name="DivQuartoA2OesteCentro" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 3.2, -15.05)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/DivQuartoA2OesteCentro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("mesh_div_quarto_v")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/DivQuartoA2OesteCentro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("shape_div_quarto_v")
+
+[node name="DivQuartoA2CentroLeste" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 3.2, -15.05)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/DivQuartoA2CentroLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("mesh_div_quarto_v")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/DivQuartoA2CentroLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("shape_div_quarto_v")
+
+
+[node name="FrenteQuartoIrmaosEsq" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.55, 3.2, -11.55)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/FrenteQuartoIrmaosEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("mesh_div_quarto_h_curta")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/FrenteQuartoIrmaosEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("shape_div_quarto_h_curta")
+
+[node name="FrenteQuartoIrmaosDir" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 3.2, -11.55)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/FrenteQuartoIrmaosDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("mesh_div_quarto_h_curta")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/FrenteQuartoIrmaosDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("shape_div_quarto_h_curta")
+
+[node name="FrenteQuartoCentroEsq" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 3.2, -11.55)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/FrenteQuartoCentroEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("mesh_div_quarto_h_curta")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/FrenteQuartoCentroEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("shape_div_quarto_h_curta")
+
+[node name="FrenteQuartoCentroDir" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 3.2, -11.55)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/FrenteQuartoCentroDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("mesh_div_quarto_h_curta")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/FrenteQuartoCentroDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("shape_div_quarto_h_curta")
+
+[node name="FrenteQuartoLesteEsq" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 3.2, -11.55)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/FrenteQuartoLesteEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("mesh_div_quarto_h_curta")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/FrenteQuartoLesteEsq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("shape_div_quarto_h_curta")
+
+[node name="FrenteQuartoLesteDir" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.55, 3.2, -11.55)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/FrenteQuartoLesteDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("mesh_div_quarto_h_curta")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/FrenteQuartoLesteDir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("shape_div_quarto_h_curta")
+
+
+[node name="GuardaCorpoA2Esq" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 3.2, -8.92)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/GuardaCorpoA2Esq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("mesh_guarda_corpo_esq")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/GuardaCorpoA2Esq"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_guarda_corpo_esq")
+
+[node name="GuardaCorpoA2Dir" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.65, 3.2, -8.92)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/GuardaCorpoA2Dir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("mesh_guarda_corpo_dir")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/GuardaCorpoA2Dir"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_guarda_corpo_dir")
+
 
 [node name="Lareira" type="StaticBody3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.2)
 collision_layer = 1
 collision_mask = 0
 
 [node name="Corpo" type="MeshInstance3D" parent="Sala/Lareira"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
 mesh = SubResource("mesh_lareira_corpo")
 
 [node name="Fogo" type="MeshInstance3D" parent="Sala/Lareira"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.54)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0.58)
 mesh = SubResource("mesh_fogo")
 
 [node name="Colisao" type="CollisionShape3D" parent="Sala/Lareira"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
 shape = SubResource("shape_lareira")
 
 [node name="LuzLareira" type="OmniLight3D" parent="Sala/Lareira" groups=["luz_fogo"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 1.4)
 light_color = Color(1, 0.66, 0.3, 1)
-light_energy = 2.8
-omni_range = 10.5
+light_energy = 3.2
+omni_range = 14.0
+
+[node name="LuzQuartoGaspar" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 2.8, -1.5)
+light_color = Color(1, 0.74, 0.4, 1)
+light_energy = 2.1
+omni_range = 10.0
+
+[node name="LuzCozinha" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 2.8, 2.5)
+light_color = Color(1, 0.72, 0.36, 1)
+light_energy = 2.0
+omni_range = 10.0
+
+[node name="LuzAndar2Oeste" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0, 5.8, -14.2)
+light_color = Color(1, 0.74, 0.42, 1)
+light_energy = 2.3
+omni_range = 11.5
+
+[node name="LuzAndar2Centro" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 5.8, -14.2)
+light_color = Color(1, 0.74, 0.42, 1)
+light_energy = 2.3
+omni_range = 11.5
+
+[node name="LuzAndar2Leste" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.0, 5.8, -14.2)
+light_color = Color(1, 0.74, 0.42, 1)
+light_energy = 2.3
+omni_range = 11.5
 
 [node name="Moveis" type="Node3D" parent="."]
 
-[node name="MesaComum" type="StaticBody3D" parent="Moveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 0.2)
+[node name="MesaRefeitorio" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Tampo" type="MeshInstance3D" parent="Moveis/MesaComum"]
+[node name="Tampo" type="MeshInstance3D" parent="Moveis/MesaRefeitorio"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
-mesh = SubResource("mesh_mesa_tampo")
+mesh = SubResource("mesh_mesa_longa_tampo")
 
-[node name="Base" type="MeshInstance3D" parent="Moveis/MesaComum"]
+[node name="Base" type="MeshInstance3D" parent="Moveis/MesaRefeitorio"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
-mesh = SubResource("mesh_mesa_base")
+mesh = SubResource("mesh_mesa_longa_base")
 
-[node name="Colisao" type="CollisionShape3D" parent="Moveis/MesaComum"]
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/MesaRefeitorio"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("shape_mesa")
+shape = SubResource("shape_mesa_longa")
+
+[node name="CamaGaspar" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0.0, -3.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Base" type="MeshInstance3D" parent="Moveis/CamaGaspar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+mesh = SubResource("mesh_cama_base")
+
+[node name="Cobertor" type="MeshInstance3D" parent="Moveis/CamaGaspar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50, 0)
+mesh = SubResource("mesh_cobertor_ocre")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/CamaGaspar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("shape_cama")
+
+
+[node name="EscrivaninhaGaspar" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 0, -4.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Moveis/EscrivaninhaGaspar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+mesh = SubResource("mesh_escrivaninha")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/EscrivaninhaGaspar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+shape = SubResource("shape_escrivaninha")
+
+[node name="EstanteGaspar" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0, 4.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Moveis/EstanteGaspar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("mesh_estante")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/EstanteGaspar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("shape_estante")
+
+[node name="EstanteSalao" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, -5.1)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Moveis/EstanteSalao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("mesh_estante")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/EstanteSalao"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("shape_estante")
+
+[node name="BarrisCozinha1" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.0, 1.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Moveis/BarrisCozinha1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+pixel_size = 0.0065
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("16")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/BarrisCozinha1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_prop")
+
+[node name="CaixasCozinha1" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.0, 4.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Moveis/CaixasCozinha1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+pixel_size = 0.0065
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/CaixasCozinha1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_prop")
+
+[node name="BancoMesaSul" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, 2.55)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Moveis/BancoMesaSul"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("18")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/BancoMesaSul"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_prop")
+
+[node name="BancoMesaNorte" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, -0.55)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Moveis/BancoMesaNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("18")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/BancoMesaNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_prop")
+
 
 [node name="CamaDante" type="StaticBody3D" parent="Moveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0, -2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3, 3.2, -16.8)
 collision_layer = 1
 collision_mask = 0
 
@@ -356,15 +1019,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
 mesh = SubResource("mesh_cama_base")
 
 [node name="Cobertor" type="MeshInstance3D" parent="Moveis/CamaDante"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50, 0)
 mesh = SubResource("mesh_cobertor_azul")
 
 [node name="Colisao" type="CollisionShape3D" parent="Moveis/CamaDante"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
 shape = SubResource("shape_cama")
 
 [node name="CamaKael" type="StaticBody3D" parent="Moveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3, 3.2, -14.0)
 collision_layer = 1
 collision_mask = 0
 
@@ -373,86 +1036,188 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
 mesh = SubResource("mesh_cama_base")
 
 [node name="Cobertor" type="MeshInstance3D" parent="Moveis/CamaKael"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50, 0)
 mesh = SubResource("mesh_cobertor_verde")
 
 [node name="Colisao" type="CollisionShape3D" parent="Moveis/CamaKael"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
 shape = SubResource("shape_cama")
 
-[node name="EstanteLivros" type="StaticBody3D" parent="Moveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -4.8)
+
+[node name="EscrivaninhaIrmaos" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 3.2, -17.5)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Malha" type="MeshInstance3D" parent="Moveis/EstanteLivros"]
+[node name="Malha" type="MeshInstance3D" parent="Moveis/EscrivaninhaIrmaos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+mesh = SubResource("mesh_escrivaninha")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/EscrivaninhaIrmaos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+shape = SubResource("shape_escrivaninha")
+
+[node name="CamaCrianca1" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 3.2, -17.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Base" type="MeshInstance3D" parent="Moveis/CamaCrianca1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+mesh = SubResource("mesh_cama_base")
+
+[node name="Cobertor" type="MeshInstance3D" parent="Moveis/CamaCrianca1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50, 0)
+mesh = SubResource("mesh_cobertor_verm")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/CamaCrianca1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("shape_cama")
+
+[node name="CamaCrianca2" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 3.2, -17.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Base" type="MeshInstance3D" parent="Moveis/CamaCrianca2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+mesh = SubResource("mesh_cama_base")
+
+[node name="Cobertor" type="MeshInstance3D" parent="Moveis/CamaCrianca2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50, 0)
+mesh = SubResource("mesh_cobertor_azul")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/CamaCrianca2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("shape_cama")
+
+[node name="CamaCrianca3" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 3.2, -14.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Base" type="MeshInstance3D" parent="Moveis/CamaCrianca3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+mesh = SubResource("mesh_cama_base")
+
+[node name="Cobertor" type="MeshInstance3D" parent="Moveis/CamaCrianca3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50, 0)
+mesh = SubResource("mesh_cobertor_ocre")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/CamaCrianca3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("shape_cama")
+
+
+[node name="CamaMaior1" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 3.2, -17.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Base" type="MeshInstance3D" parent="Moveis/CamaMaior1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+mesh = SubResource("mesh_cama_base")
+
+[node name="Cobertor" type="MeshInstance3D" parent="Moveis/CamaMaior1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50, 0)
+mesh = SubResource("mesh_cobertor_verde")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/CamaMaior1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("shape_cama")
+
+[node name="CamaMaior2" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 3.2, -17.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Base" type="MeshInstance3D" parent="Moveis/CamaMaior2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+mesh = SubResource("mesh_cama_base")
+
+[node name="Cobertor" type="MeshInstance3D" parent="Moveis/CamaMaior2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50, 0)
+mesh = SubResource("mesh_cobertor_verm")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/CamaMaior2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("shape_cama")
+
+[node name="CamaMaior3" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 3.2, -14.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Base" type="MeshInstance3D" parent="Moveis/CamaMaior3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+mesh = SubResource("mesh_cama_base")
+
+[node name="Cobertor" type="MeshInstance3D" parent="Moveis/CamaMaior3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50, 0)
+mesh = SubResource("mesh_cobertor_azul")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/CamaMaior3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("shape_cama")
+
+
+[node name="EstanteQuartoLeste" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 3.2, -13.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Moveis/EstanteQuartoLeste"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 mesh = SubResource("mesh_estante")
 
-[node name="Colisao" type="CollisionShape3D" parent="Moveis/EstanteLivros"]
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/EstanteQuartoLeste"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("shape_estante")
 
-[node name="BarrisCanto" type="StaticBody3D" parent="Moveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -3.6)
+[node name="CaixasIrmaos" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 3.2, -14.4)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Sprite" type="Sprite3D" parent="Moveis/BarrisCanto"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
-pixel_size = 0.0065
-shaded = true
-alpha_cut = 1
-texture_filter = 0
-texture = ExtResource("16")
-
-[node name="Colisao" type="CollisionShape3D" parent="Moveis/BarrisCanto"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-shape = SubResource("shape_prop")
-
-[node name="CaixasCanto" type="StaticBody3D" parent="Moveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 0, 3.2)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Sprite" type="Sprite3D" parent="Moveis/CaixasCanto"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
-pixel_size = 0.0065
+[node name="Sprite" type="Sprite3D" parent="Moveis/CaixasIrmaos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17")
 
-[node name="Colisao" type="CollisionShape3D" parent="Moveis/CaixasCanto"]
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/CaixasIrmaos"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("shape_prop")
 
-[node name="BancoSala" type="StaticBody3D" parent="Moveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 1.9)
+[node name="CaixasQuartoCentro" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 3.2, -14.2)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Sprite" type="Sprite3D" parent="Moveis/BancoSala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
-pixel_size = 0.0062
+[node name="Sprite" type="Sprite3D" parent="Moveis/CaixasQuartoCentro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("18")
+texture = ExtResource("17")
 
-[node name="Colisao" type="CollisionShape3D" parent="Moveis/BancoSala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/CaixasQuartoCentro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("shape_prop")
+
 
 [node name="NPCs" type="Node3D" parent="."]
 
 [node name="MartaCuidadora" type="StaticBody3D" parent="NPCs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.0, -3.2)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
 nome_npc = "Marta"
-falas_padrao = PackedStringArray("Marta: Que bom que vocês voltaram para dentro, meninos. A lareira está acesa se precisarem descansar.", "Marta: O vovô Gaspar saiu cedo para a praça. Disse que o Ancião Orsino anda muito tenso com os boatos da prisão.", "Dante: Nós ouvimos os guardas comentando sobre monstros na Trilha Sul também.", "Marta: Se forem para fora do portão, fiquem juntos. Um protege o outro, sempre.")
+falas_padrao = PackedStringArray("Marta: Que bom que vocês voltaram para dentro, meninos. A lareira está acesa e os quartos lá em cima estão arrumados.", "Marta: O quarto do vovô Gaspar fica aqui à esquerda, mas ele saiu cedo para a praça a mando do Ancião Orsino.", "Dante: As crianças parecem bem agitadas no segundo andar hoje.", "Marta: Desde que viram vocês voltando da Academia com espada e arco, ninguém mais quer dormir cedo!")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/MartaCuidadora"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
@@ -466,13 +1231,36 @@ texture = ExtResource("19")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
+
+[node name="CriancaTico" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.0, 1.6)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Tico"
+falas_padrao = PackedStringArray("Tico: Dante! Kael! Estou ajudando a Dona Marta a arrumar a mesa do jantar!", "Kael: Capricha aí, Tico. Treinar o dia inteiro dá uma fome gigante.", "Tico: Se subirem a escada, o Leo e a Bia estão esperando vocês no quarto do meio!")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/CriancaTico"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+flip_h = true
+pixel_size = 0.0033
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/CriancaTico"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("shape_npc")
+
+
 [node name="CriancaLeo" type="StaticBody3D" parent="NPCs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -1.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.2, -15.2)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
 nome_npc = "Leo"
-falas_padrao = PackedStringArray("Leo: Dante! Kael! Vocês já enfrentaram algum lobo de verdade na Academia?", "Kael: Pode apostar que sim! Com meu arco e a espada do Dante, nenhum monstro chega perto.", "Leo: Quando eu crescer quero treinar lá também!")
+falas_padrao = PackedStringArray("Leo: Dante! Kael! Vocês já enfrentaram algum lobo de verdade fora dos muros?", "Kael: Pode apostar! Com meu arco e a espada do Dante, nenhum monstro chega perto.", "Leo: Quando eu crescer quero treinar na Academia e entrar na Guilda de Mercenários também!")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/CriancaLeo"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
@@ -487,15 +1275,80 @@ texture = ExtResource("20")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
+
+[node name="CriancaBia" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 3.2, -15.5)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Bia"
+falas_padrao = PackedStringArray("Bia: O quarto de vocês aqui do lado oeste está com cheiro de madeira de arco e óleo de espada!", "Dante: Foi o Kael lixando flechas em cima da cama de novo...", "Bia: Haha! Ainda bem que agora temos quartos separados no segundo andar!")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/CriancaBia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+pixel_size = 0.0033
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/CriancaBia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("shape_npc")
+
+
+[node name="CriancaNina" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 3.2, -15.6)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Nina"
+falas_padrao = PackedStringArray("Nina: Vovô Gaspar contou uma história antiga ontem sobre como o sol voltou a brilhar sobre Umbralis.", "Dante: Ele sempre evita falar sobre os detalhes dessa guerra...", "Nina: Ele disse que vocês dois têm os olhos mais corajosos de todo o Lar do Amanhecer.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/CriancaNina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+pixel_size = 0.0033
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/CriancaNina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("shape_npc")
+
+
+[node name="CriancaTomi" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 3.2, -12.6)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Tomi"
+falas_padrao = PackedStringArray("Tomi: Ei, Kael! Me ensina a mirar com o arco um dia?", "Kael: Primeiro cresce mais um palmo, Tomi! Depois eu te levo nos alvos da Academia.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/CriancaTomi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+flip_h = true
+pixel_size = 0.0033
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/CriancaTomi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("shape_npc")
+
+
 [node name="Portais" type="Node3D" parent="."]
 
 [node name="PortalSairValbrasa" type="Node3D" parent="Portais"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 4.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 5.9)
 script = ExtResource("4")
 texto_acao = "Sair para Valbrasa"
 cena_destino = "res://cenas/cidades/valbrasa_3d.tscn"
 spawn_destino = "porta_lar"
-raio_interacao = 2.3
+raio_interacao = 2.4
 
 [node name="Anel" type="MeshInstance3D" parent="Portais/PortalSairValbrasa"]
 mesh = SubResource("mesh_portal_anel")
@@ -503,48 +1356,48 @@ mesh = SubResource("mesh_portal_anel")
 [node name="MarcadoresSpawn" type="Node3D" parent="."]
 
 [node name="entrada_porta" type="Marker3D" parent="MarcadoresSpawn"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 3.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 4.4)
 
 [node name="Dante" parent="." instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.05, 2.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.05, 4.2)
 modo_exploracao = true
 
 [node name="Kael" parent="." instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.05, 3.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.05, 4.4)
 modo_exploracao = true
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.90, 0.44, 0, -0.44, 0.90, 0, 6.2, 13.5)
+transform = Transform3D(1, 0, 0, 0, 0.90, 0.44, 0, -0.44, 0.90, 0, 6.8, 15.0)
 attributes = SubResource("cam_attr_int")
 current = true
 fov = 34.0
-far = 80.0
+far = 90.0
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="TituloArea" type="Label" parent="HUD"]
 offset_left = 20.0
 offset_top = 16.0
-offset_right = 760.0
+offset_right = 820.0
 offset_bottom = 52.0
 theme_override_colors/font_color = Color(0.96, 0.91, 0.78, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 26
-text = "Lar do Amanhecer — Salão Principal"
+text = "Lar do Amanhecer — Térreo e Dormitórios"
 
 [node name="DicaControles" type="Label" parent="HUD"]
 offset_left = 20.0
 offset_top = 52.0
-offset_right = 900.0
+offset_right = 920.0
 offset_bottom = 82.0
 theme_override_colors/font_color = Color(0.88, 0.85, 0.78, 0.9)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 17
-text = "WASD/Setas: andar   Shift: correr   Tab: trocar irmão   E: conversar / sair"
+text = "WASD/Setas: andar   Shift: correr   Tab: trocar irmão   E: conversar / sair   (Suba a escada à direita para o 2º andar)"
 
 [node name="AvisoInteracao" type="Label" parent="HUD"]
 visible = false
@@ -553,9 +1406,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -240.0
+offset_left = -260.0
 offset_top = -132.0
-offset_right = 240.0
+offset_right = 260.0
 offset_bottom = -96.0
 grow_horizontal = 2
 grow_vertical = 0

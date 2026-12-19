@@ -87,7 +87,7 @@ radial_segments = 6
 
 [sub_resource type="BoxMesh" id="mesh_grade_portao_h"]
 material = SubResource("mat_ferro_grade")
-size = Vector3(3.6, 0.09, 0.09)
+size = Vector3(3.52, 0.09, 0.09)
 
 [sub_resource type="BoxMesh" id="mesh_cela_escuro"]
 material = SubResource("mat_abismo")
@@ -102,11 +102,11 @@ radial_segments = 6
 
 [sub_resource type="BoxMesh" id="mesh_fosso_borda_h"]
 material = SubResource("mat_pedra_borda")
-size = Vector3(4.4, 0.52, 0.48)
+size = Vector3(3.44, 0.52, 0.48)
 
 [sub_resource type="BoxMesh" id="mesh_fosso_borda_v"]
 material = SubResource("mat_pedra_borda")
-size = Vector3(0.48, 0.52, 2.8)
+size = Vector3(0.48, 0.52, 3.28)
 
 [sub_resource type="BoxMesh" id="mesh_fosso_fundo"]
 material = SubResource("mat_abismo")

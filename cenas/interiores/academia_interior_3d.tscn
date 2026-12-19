@@ -18,40 +18,49 @@
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/praca/banco.png" id="16"]
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/guarda-alabarda.png" id="17"]
 [ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/recruta.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/viajante.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/props_sprite3d/recortados/npcs/morador-casaco.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/academia_orfanato/academia_escudos_parede.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/blocos_3d/texturas/valbrasa/academia_orfanato/academia_suporte_armas.png" id="22"]
 
 [sub_resource type="Environment" id="env_academia"]
 background_mode = 1
 background_color = Color(0.07, 0.07, 0.08, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.84, 0.80, 0.72, 1)
-ambient_light_energy = 0.58
+ambient_light_color = Color(0.86, 0.81, 0.72, 1)
+ambient_light_energy = 0.62
 tonemap_mode = 3
 glow_enabled = true
-glow_intensity = 0.45
+glow_intensity = 0.44
 glow_bloom = 0.12
 
 [sub_resource type="CameraAttributesPractical" id="cam_attr_acad"]
 dof_blur_far_enabled = true
-dof_blur_far_distance = 26.0
-dof_blur_far_transition = 8.0
-dof_blur_amount = 0.05
+dof_blur_far_distance = 34.0
+dof_blur_far_transition = 10.0
+dof_blur_amount = 0.045
 
 [sub_resource type="StandardMaterial3D" id="mat_piso_pedra"]
 albedo_texture = ExtResource("7")
 roughness = 0.92
-uv1_scale = Vector3(5, 4, 1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.32, 0.32, 0.32)
 texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="mat_tatame"]
 albedo_texture = ExtResource("8")
 roughness = 0.90
-uv1_scale = Vector3(2.5, 2.5, 1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.42, 0.42, 0.42)
 texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="mat_parede"]
 albedo_texture = ExtResource("9")
 roughness = 0.94
 uv1_triplanar = true
+uv1_world_triplanar = true
 uv1_scale = Vector3(0.42, 0.42, 0.42)
 texture_filter = 0
 
@@ -59,91 +68,175 @@ texture_filter = 0
 albedo_texture = ExtResource("10")
 roughness = 0.94
 uv1_triplanar = true
-uv1_scale = Vector3(0.48, 0.48, 0.48)
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.45, 0.45, 0.45)
 texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="mat_viga"]
 albedo_texture = ExtResource("11")
 roughness = 0.88
 uv1_triplanar = true
-uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.55, 0.55, 0.55)
 texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="mat_janela"]
 albedo_texture = ExtResource("12")
 emission_enabled = true
 emission = Color(1, 0.88, 0.6, 1)
-emission_energy_multiplier = 1.15
+emission_energy_multiplier = 1.1
+uv1_scale = Vector3(3, 2, 1)
 texture_filter = 0
 
+[sub_resource type="StandardMaterial3D" id="mat_escudos"]
+albedo_texture = ExtResource("21")
+roughness = 0.88
 uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_armas"]
+albedo_texture = ExtResource("22")
+roughness = 0.88
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="mat_palha"]
+albedo_color = Color(0.78, 0.65, 0.42, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="mat_alvo_vermelho"]
+albedo_color = Color(0.72, 0.16, 0.14, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="mat_alvo_ouro"]
+albedo_color = Color(0.95, 0.78, 0.24, 1)
+roughness = 0.6
+
 [sub_resource type="StandardMaterial3D" id="mat_portal_anel"]
 transparency = 1
 shading_mode = 0
-albedo_color = Color(1.0, 0.82, 0.32, 0.3)
+albedo_color = Color(1.0, 0.82, 0.32, 0.32)
 
 [sub_resource type="StandardMaterial3D" id="mat_portal_combate"]
 transparency = 1
 shading_mode = 0
-albedo_color = Color(0.95, 0.36, 0.25, 0.36)
+albedo_color = Color(0.95, 0.36, 0.25, 0.38)
 
 [sub_resource type="PlaneMesh" id="mesh_piso"]
 material = SubResource("mat_piso_pedra")
-size = Vector2(16, 12)
+size = Vector2(26.0, 18.0)
 
 [sub_resource type="PlaneMesh" id="mesh_tatame"]
 material = SubResource("mat_tatame")
-size = Vector2(5.6, 4.4)
+size = Vector2(10.0, 6.8)
 
 [sub_resource type="BoxShape3D" id="shape_piso"]
-size = Vector3(17, 1, 13)
+size = Vector3(27.0, 1.0, 19.0)
 
 [sub_resource type="BoxMesh" id="mesh_parede_norte"]
 material = SubResource("mat_parede")
-size = Vector3(16.6, 4.6, 0.55)
+size = Vector3(25.4, 5.2, 0.55)
 
 [sub_resource type="BoxMesh" id="mesh_parede_lat"]
 material = SubResource("mat_parede")
-size = Vector3(0.55, 4.6, 12.4)
+size = Vector3(0.55, 5.2, 18.6)
 
 [sub_resource type="BoxShape3D" id="shape_parede_h"]
-size = Vector3(16.6, 4.6, 0.6)
+size = Vector3(26.6, 5.2, 0.65)
 
 [sub_resource type="BoxShape3D" id="shape_parede_v"]
-size = Vector3(0.6, 4.6, 12.4)
+size = Vector3(0.65, 5.2, 18.6)
 
 [sub_resource type="BoxMesh" id="mesh_pilar"]
 material = SubResource("mat_pilar")
-size = Vector3(0.9, 4.5, 0.9)
+size = Vector3(1.0, 5.0, 1.0)
 
 [sub_resource type="BoxShape3D" id="shape_pilar"]
-size = Vector3(0.9, 4.5, 0.9)
+size = Vector3(1.0, 5.0, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_poste_ringue"]
+material = SubResource("mat_viga")
+size = Vector3(0.24, 1.2, 0.24)
+
+[sub_resource type="BoxShape3D" id="shape_poste_ringue"]
+size = Vector3(0.32, 1.2, 0.32)
 
 [sub_resource type="BoxMesh" id="mesh_mesa_tatica"]
 material = SubResource("mat_viga")
-size = Vector3(3.6, 0.85, 1.4)
+size = Vector3(4.2, 0.85, 1.5)
 
 [sub_resource type="BoxShape3D" id="shape_mesa_tatica"]
-size = Vector3(3.6, 0.85, 1.4)
+size = Vector3(4.2, 0.85, 1.5)
 
-[sub_resource type="BoxMesh" id="mesh_quadro"]
-material = SubResource("mat_viga")
-size = Vector3(2.8, 1.8, 0.2)
+[sub_resource type="BoxMesh" id="mesh_mural_escudos"]
+material = SubResource("mat_escudos")
+size = Vector3(3.4, 1.8, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_mural_armas"]
+material = SubResource("mat_armas")
+size = Vector3(3.2, 2.0, 0.14)
 
 [sub_resource type="BoxMesh" id="mesh_janela"]
 material = SubResource("mat_janela")
-size = Vector3(1.3, 1.6, 0.14)
+size = Vector3(1.5, 1.8, 0.14)
+
+[sub_resource type="CylinderMesh" id="mesh_boneco_poste"]
+material = SubResource("mat_viga")
+top_radius = 0.09
+bottom_radius = 0.12
+height = 1.65
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="mesh_boneco_torso"]
+material = SubResource("mat_palha")
+top_radius = 0.28
+bottom_radius = 0.23
+height = 0.82
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="mesh_boneco_cabeca"]
+material = SubResource("mat_palha")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="BoxMesh" id="mesh_boneco_bracos"]
+material = SubResource("mat_viga")
+size = Vector3(1.05, 0.11, 0.11)
+
+[sub_resource type="CylinderMesh" id="mesh_alvo_disco"]
+material = SubResource("mat_palha")
+top_radius = 0.62
+bottom_radius = 0.62
+height = 0.18
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="mesh_alvo_anel"]
+material = SubResource("mat_alvo_vermelho")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.04
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="mesh_alvo_centro"]
+material = SubResource("mat_alvo_ouro")
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.04
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="shape_boneco"]
+size = Vector3(0.85, 1.7, 0.85)
 
 [sub_resource type="CylinderMesh" id="mesh_portal_anel"]
 material = SubResource("mat_portal_anel")
-top_radius = 0.85
-bottom_radius = 0.85
+top_radius = 0.95
+bottom_radius = 0.95
 height = 0.03
 
 [sub_resource type="CylinderMesh" id="mesh_portal_combate"]
 material = SubResource("mat_portal_combate")
-top_radius = 0.85
-bottom_radius = 0.85
+top_radius = 1.05
+bottom_radius = 1.05
 height = 0.03
 
 [sub_resource type="CapsuleShape3D" id="shape_npc"]
@@ -167,18 +260,18 @@ corner_radius_bottom_left = 6
 
 [node name="AcademiaInterior3D" type="Node3D"]
 script = ExtResource("1")
-nome_area = "Academia de Mercenários — Salão Interno"
+nome_area = "Academia de Mercenários — Grande Salão de Treino"
 usar_distritos_valbrasa = false
-deslocamento_camera = Vector3(0, 6.4, 11.6)
+deslocamento_camera = Vector3(0, 7.0, 12.6)
 altura_foco = 1.05
-limite_camera_x = Vector2(-2.5, 2.5)
-limite_camera_z = Vector2(-1.2, 2.6)
+limite_camera_x = Vector2(-8.2, 8.2)
+limite_camera_z = Vector2(-5.2, 5.2)
 
 [node name="Ambiente" type="WorldEnvironment" parent="."]
 environment = SubResource("env_academia")
 
 [node name="LuzGeral" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.86, 0.35, -0.35, 0, 0.71, 0.71, 0.5, -0.61, 0.61, 0, 10, 4)
+transform = Transform3D(0.86, 0.35, -0.35, 0, 0.71, 0.71, 0.5, -0.61, 0.61, 0, 14, 6)
 light_color = Color(0.98, 0.9, 0.78, 1)
 light_energy = 0.72
 shadow_enabled = true
@@ -197,126 +290,174 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("shape_piso")
 
 [node name="ArenaMadeira" type="MeshInstance3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.015, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0.4)
 mesh = SubResource("mesh_tatame")
 
 [node name="ParedeNorte" type="StaticBody3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.0)
 collision_layer = 1
 collision_mask = 0
 
 [node name="Malha" type="MeshInstance3D" parent="Sala/ParedeNorte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 mesh = SubResource("mesh_parede_norte")
 
 [node name="Janela1" type="MeshInstance3D" parent="Sala/ParedeNorte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 2.55, 0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 2.9, 0.32)
 mesh = SubResource("mesh_janela")
 
 [node name="Janela2" type="MeshInstance3D" parent="Sala/ParedeNorte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 2.55, 0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.9, 0.32)
 mesh = SubResource("mesh_janela")
 
+[node name="Janela3" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.9, 0.32)
+mesh = SubResource("mesh_janela")
+
+[node name="Janela4" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 2.9, 0.32)
+mesh = SubResource("mesh_janela")
+
+[node name="MuralEscudos" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 0.34)
+mesh = SubResource("mesh_mural_escudos")
+
+[node name="MuralArmasOeste" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0, 1.35, 0.34)
+mesh = SubResource("mesh_mural_armas")
+
+[node name="MuralArmasLeste" type="MeshInstance3D" parent="Sala/ParedeNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 1.35, 0.34)
+mesh = SubResource("mesh_mural_armas")
+
 [node name="EstandarteEsq" type="Sprite3D" parent="Sala/ParedeNorte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2.5, 0.36)
-pixel_size = 0.0078
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 2.75, 0.42)
+pixel_size = 0.0085
 shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("13")
 
 [node name="EstandarteDir" type="Sprite3D" parent="Sala/ParedeNorte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 2.5, 0.36)
-pixel_size = 0.0078
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 2.75, 0.42)
+pixel_size = 0.0085
 shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("13")
 
-[node name="QuadroContratos" type="MeshInstance3D" parent="Sala/ParedeNorte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0.34)
-mesh = SubResource("mesh_quadro")
-
 [node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeNorte"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 shape = SubResource("shape_parede_h")
 
 [node name="ParedeOeste" type="StaticBody3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.0, 0, 0)
 collision_layer = 1
 collision_mask = 0
 
 [node name="Malha" type="MeshInstance3D" parent="Sala/ParedeOeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 mesh = SubResource("mesh_parede_lat")
 
 [node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeOeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 shape = SubResource("shape_parede_v")
 
 [node name="ParedeLeste" type="StaticBody3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.0, 0, 0)
 collision_layer = 1
 collision_mask = 0
 
 [node name="Malha" type="MeshInstance3D" parent="Sala/ParedeLeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 mesh = SubResource("mesh_parede_lat")
 
 [node name="Colisao" type="CollisionShape3D" parent="Sala/ParedeLeste"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 shape = SubResource("shape_parede_v")
 
 [node name="LimiteSul" type="StaticBody3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 5.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 9.0)
 collision_layer = 1
 collision_mask = 0
 
 [node name="Colisao" type="CollisionShape3D" parent="Sala/LimiteSul"]
 shape = SubResource("shape_parede_h")
 
-[node name="PilarEsq" type="StaticBody3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -4.4)
+[node name="PilarNO" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -5.2)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Malha" type="MeshInstance3D" parent="Sala/PilarEsq"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+[node name="Malha" type="MeshInstance3D" parent="Sala/PilarNO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 mesh = SubResource("mesh_pilar")
 
-[node name="Colisao" type="CollisionShape3D" parent="Sala/PilarEsq"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+[node name="Colisao" type="CollisionShape3D" parent="Sala/PilarNO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("shape_pilar")
 
-[node name="PilarDir" type="StaticBody3D" parent="Sala"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -4.4)
+[node name="PilarNE" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -5.2)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Malha" type="MeshInstance3D" parent="Sala/PilarDir"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+[node name="Malha" type="MeshInstance3D" parent="Sala/PilarNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 mesh = SubResource("mesh_pilar")
 
-[node name="Colisao" type="CollisionShape3D" parent="Sala/PilarDir"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+[node name="Colisao" type="CollisionShape3D" parent="Sala/PilarNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("shape_pilar")
 
-[node name="TochaEsq" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.5, -4.8)
-light_color = Color(1, 0.7, 0.34, 1)
-light_energy = 2.3
-omni_range = 10.0
+[node name="PilarSO" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, 5.2)
+collision_layer = 1
+collision_mask = 0
 
-[node name="TochaDir" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.5, -4.8)
+[node name="Malha" type="MeshInstance3D" parent="Sala/PilarSO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("mesh_pilar")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/PilarSO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("shape_pilar")
+
+[node name="PilarSE" type="StaticBody3D" parent="Sala"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 5.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Sala/PilarSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("mesh_pilar")
+
+[node name="Colisao" type="CollisionShape3D" parent="Sala/PilarSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("shape_pilar")
+
+[node name="TochaNO" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3.0, -7.2)
 light_color = Color(1, 0.7, 0.34, 1)
-light_energy = 2.3
-omni_range = 10.0
+light_energy = 2.6
+omni_range = 14.0
+
+[node name="TochaNE" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.0, -7.2)
+light_color = Color(1, 0.7, 0.34, 1)
+light_energy = 2.6
+omni_range = 14.0
+
+[node name="TochaCentro" type="OmniLight3D" parent="Sala" groups=["luz_fogo"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0.5)
+light_color = Color(1, 0.78, 0.48, 1)
+light_energy = 2.4
+omni_range = 16.0
 
 [node name="Moveis" type="Node3D" parent="."]
 
 [node name="MesaTatica" type="StaticBody3D" parent="Moveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -1.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.2)
 collision_layer = 1
 collision_mask = 0
 
@@ -328,12 +469,216 @@ mesh = SubResource("mesh_mesa_tatica")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
 shape = SubResource("shape_mesa_tatica")
 
-[node name="BarrisArmas" type="StaticBody3D" parent="Moveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 2.6)
+[node name="PosteRingueNO" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, -2.9)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Sprite" type="Sprite3D" parent="Moveis/BarrisArmas"]
+[node name="Malha" type="MeshInstance3D" parent="Moveis/PosteRingueNO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("mesh_poste_ringue")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/PosteRingueNO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("shape_poste_ringue")
+
+[node name="PosteRingueNE" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, -2.9)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Moveis/PosteRingueNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("mesh_poste_ringue")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/PosteRingueNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("shape_poste_ringue")
+
+[node name="PosteRingueSO" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, 3.7)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Moveis/PosteRingueSO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("mesh_poste_ringue")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/PosteRingueSO"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("shape_poste_ringue")
+
+[node name="PosteRingueSE" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, 3.7)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Malha" type="MeshInstance3D" parent="Moveis/PosteRingueSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("mesh_poste_ringue")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/PosteRingueSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("shape_poste_ringue")
+
+[node name="BonecoInterno1" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 0, -2.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Poste" type="MeshInstance3D" parent="Moveis/BonecoInterno1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+mesh = SubResource("mesh_boneco_poste")
+
+[node name="Torso" type="MeshInstance3D" parent="Moveis/BonecoInterno1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("mesh_boneco_torso")
+
+[node name="Cabeca" type="MeshInstance3D" parent="Moveis/BonecoInterno1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+mesh = SubResource("mesh_boneco_cabeca")
+
+[node name="Bracos" type="MeshInstance3D" parent="Moveis/BonecoInterno1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
+mesh = SubResource("mesh_boneco_bracos")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/BonecoInterno1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("shape_boneco")
+
+[node name="BonecoInterno2" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 0, 0.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Poste" type="MeshInstance3D" parent="Moveis/BonecoInterno2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+mesh = SubResource("mesh_boneco_poste")
+
+[node name="Torso" type="MeshInstance3D" parent="Moveis/BonecoInterno2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("mesh_boneco_torso")
+
+[node name="Cabeca" type="MeshInstance3D" parent="Moveis/BonecoInterno2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+mesh = SubResource("mesh_boneco_cabeca")
+
+[node name="Bracos" type="MeshInstance3D" parent="Moveis/BonecoInterno2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
+mesh = SubResource("mesh_boneco_bracos")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/BonecoInterno2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("shape_boneco")
+
+[node name="BonecoInterno3" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 0, 4.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Poste" type="MeshInstance3D" parent="Moveis/BonecoInterno3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+mesh = SubResource("mesh_boneco_poste")
+
+[node name="Torso" type="MeshInstance3D" parent="Moveis/BonecoInterno3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("mesh_boneco_torso")
+
+[node name="Cabeca" type="MeshInstance3D" parent="Moveis/BonecoInterno3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+mesh = SubResource("mesh_boneco_cabeca")
+
+[node name="Bracos" type="MeshInstance3D" parent="Moveis/BonecoInterno3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
+mesh = SubResource("mesh_boneco_bracos")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/BonecoInterno3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("shape_boneco")
+
+
+[node name="AlvoInterno1" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, -2.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Poste" type="MeshInstance3D" parent="Moveis/AlvoInterno1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.72, 0)
+mesh = SubResource("mesh_boneco_poste")
+
+[node name="Disco" type="MeshInstance3D" parent="Moveis/AlvoInterno1"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("mesh_alvo_disco")
+
+[node name="AnelVermelho" type="MeshInstance3D" parent="Moveis/AlvoInterno1"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.095, 1.15, 0)
+mesh = SubResource("mesh_alvo_anel")
+
+[node name="CentroOuro" type="MeshInstance3D" parent="Moveis/AlvoInterno1"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.12, 1.15, 0)
+mesh = SubResource("mesh_alvo_centro")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/AlvoInterno1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("shape_boneco")
+
+[node name="AlvoInterno2" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, 1.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Poste" type="MeshInstance3D" parent="Moveis/AlvoInterno2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.72, 0)
+mesh = SubResource("mesh_boneco_poste")
+
+[node name="Disco" type="MeshInstance3D" parent="Moveis/AlvoInterno2"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("mesh_alvo_disco")
+
+[node name="AnelVermelho" type="MeshInstance3D" parent="Moveis/AlvoInterno2"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.095, 1.15, 0)
+mesh = SubResource("mesh_alvo_anel")
+
+[node name="CentroOuro" type="MeshInstance3D" parent="Moveis/AlvoInterno2"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.12, 1.15, 0)
+mesh = SubResource("mesh_alvo_centro")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/AlvoInterno2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("shape_boneco")
+
+[node name="AlvoInterno3" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0, 4.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Poste" type="MeshInstance3D" parent="Moveis/AlvoInterno3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.72, 0)
+mesh = SubResource("mesh_boneco_poste")
+
+[node name="Disco" type="MeshInstance3D" parent="Moveis/AlvoInterno3"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("mesh_alvo_disco")
+
+[node name="AnelVermelho" type="MeshInstance3D" parent="Moveis/AlvoInterno3"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.095, 1.15, 0)
+mesh = SubResource("mesh_alvo_anel")
+
+[node name="CentroOuro" type="MeshInstance3D" parent="Moveis/AlvoInterno3"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.12, 1.15, 0)
+mesh = SubResource("mesh_alvo_centro")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/AlvoInterno3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("shape_boneco")
+
+
+[node name="BarrisArmasOeste" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0, -6.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Moveis/BarrisArmasOeste"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
 pixel_size = 0.0065
 shaded = true
@@ -341,16 +686,16 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("14")
 
-[node name="Colisao" type="CollisionShape3D" parent="Moveis/BarrisArmas"]
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/BarrisArmasOeste"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("shape_prop")
 
-[node name="CaixasSuprimentos" type="StaticBody3D" parent="Moveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 2.4)
+[node name="CaixasArmasOeste" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 0, 6.8)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Sprite" type="Sprite3D" parent="Moveis/CaixasSuprimentos"]
+[node name="Sprite" type="Sprite3D" parent="Moveis/CaixasArmasOeste"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
 pixel_size = 0.0065
 shaded = true
@@ -358,16 +703,50 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("15")
 
-[node name="Colisao" type="CollisionShape3D" parent="Moveis/CaixasSuprimentos"]
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/CaixasArmasOeste"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("shape_prop")
 
-[node name="BancoTreino" type="StaticBody3D" parent="Moveis"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 0, 2.8)
+[node name="CaixasFlechasLeste" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, -6.5)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Sprite" type="Sprite3D" parent="Moveis/BancoTreino"]
+[node name="Sprite" type="Sprite3D" parent="Moveis/CaixasFlechasLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+pixel_size = 0.0065
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/CaixasFlechasLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_prop")
+
+[node name="BarrisLeste" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 6.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Moveis/BarrisLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+pixel_size = 0.0065
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/BarrisLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_prop")
+
+[node name="BancoDescansoOeste" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, 6.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Moveis/BancoDescansoOeste"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
 pixel_size = 0.0062
 shaded = true
@@ -375,19 +754,37 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("16")
 
-[node name="Colisao" type="CollisionShape3D" parent="Moveis/BancoTreino"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/BancoDescansoOeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("shape_prop")
+
+[node name="BancoDescansoLeste" type="StaticBody3D" parent="Moveis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, 6.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite3D" parent="Moveis/BancoDescansoLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61, 0)
+pixel_size = 0.0062
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("16")
+
+[node name="Colisao" type="CollisionShape3D" parent="Moveis/BancoDescansoLeste"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_prop")
+
 
 [node name="NPCs" type="Node3D" parent="."]
 
 [node name="MestreVarek" type="StaticBody3D" parent="NPCs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -3.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, -7.6)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
 nome_npc = "Mestre Varek"
-falas_padrao = PackedStringArray("Mestre Varek: Dante, Kael. Chegaram na hora. As patrulhas reportaram lobos, aranhas e até um cogumelo bruto na Trilha Sul.", "Mestre Varek: Lembre-se da regra da Academia: recrutas lidam apenas com feras e monstros das redondezas. Assuntos da prisão de Pálidos pertencem à guarda do Ancião Orsino.", "Kael: Pode deixar com a gente, mestre! Vamos limpar a Trilha Sul.", "Mestre Varek: Se quiserem aquecer antes de sair, usem o círculo vermelho no tatame ao lado para entrar na arena de treino.")
+falas_padrao = PackedStringArray("Mestre Varek: Bem-vindos ao Grande Salão de Treino, Dante e Kael. Aqui formamos mercenários de verdade.", "Mestre Varek: Lembrem-se: a Academia é lugar de disciplina, lâmina e arco. Quando a sede da Guilda dos Mercenários abrir no Largo Leste, será lá que vocês pegarão contratos e missões.", "Kael: Enquanto a Guilda não abre, a gente afia a pontaria aqui mesmo!", "Mestre Varek: Ótima atitude. Pise no círculo vermelho do ringue central se quiser entrar na arena prática de combate contra monstros.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/MestreVarek"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
@@ -401,13 +798,36 @@ texture = ExtResource("17")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
+
+[node name="InstrutoraHelena" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0.0, -0.4)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Instrutora Helena"
+falas_padrao = PackedStringArray("Helena: Bom ver você praticando, Kael. Um arqueiro confiável nunca desperdiça uma flecha.", "Kael: Pode deixar, instrutora. Hoje ninguém bate meu recorde nos alvos do pátio!", "Helena: E você, Dante — não esqueça de erguer a espada com o botão direito quando os monstros avançarem.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/InstrutoraHelena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+flip_h = true
+pixel_size = 0.0041
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("19")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/InstrutoraHelena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("shape_npc")
+
+
 [node name="RecrutaTadeu" type="StaticBody3D" parent="NPCs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, -2.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0.0, -1.8)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("3")
 nome_npc = "Recruta Tadeu"
-falas_padrao = PackedStringArray("Tadeu: Vocês ouviram? Dizem que dois Pálidos conseguiram fugir da escolta ontem à noite.", "Dante: Sério? E ninguém sabe para onde eles foram?", "Tadeu: A guarda fechou as estradas do norte. Só deixam a gente treinar aqui e limpar os monstros da Trilha Sul.")
+falas_padrao = PackedStringArray("Tadeu: Ufa... três séries seguidas nos bonecos de palha e meus braços já estão queimando.", "Tadeu: Ouvi dizer que quando a Guilda abrir ali no setor leste, vai chover contrato para limpar estradas.")
 
 [node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaTadeu"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
@@ -421,26 +841,135 @@ texture = ExtResource("18")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("shape_npc")
 
+
+[node name="RecrutaBruno" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0.0, 2.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Recruta Bruno"
+falas_padrao = PackedStringArray("Bruno: Mestre Varek ampliou os treinos desde os boatos sobre os Pálidos fugitivos.", "Dante: Você acha que a Academia vai ser chamada pela guarda?", "Bruno: Não, o Mestre disse que assuntos da prisão são da guarda do Ancião. Nós lidamos com monstros das trilhas.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaBruno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+flip_h = true
+pixel_size = 0.0041
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("18")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/RecrutaBruno"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("shape_npc")
+
+
+[node name="MercenarioGalo" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.0, -1.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Mercenário Galo"
+falas_padrao = PackedStringArray("Galo: Voltei de escolta ontem e vim usar o ringue para não enferrujar.", "Galo: Vocês dois lutam sempre juntos? Boa ideia — dupla sincronizada dura o dobro fora das muralhas.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/MercenarioGalo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+pixel_size = 0.0041
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/MercenarioGalo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("shape_npc")
+
+
+[node name="RecrutaLara" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.0, -1.4)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Recruta Lara"
+falas_padrao = PackedStringArray("Lara: O ringue central ficou bem mais largo! Dá até para treinar esquiva sem trombar nos pilares.", "Kael: Quando quiser um duelo amistoso, só chamar!")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaLara"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+flip_h = true
+pixel_size = 0.0041
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("18")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/RecrutaLara"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("shape_npc")
+
+
+[node name="RecrutaCaio" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.0, 3.6)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Recruta Caio"
+falas_padrao = PackedStringArray("Caio: Estou tentando acertar o centro dourado três vezes seguidas... ainda erro a terceira!", "Kael: Respira fundo antes de soltar a corda. Faz toda a diferença.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/RecrutaCaio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+flip_h = true
+pixel_size = 0.0041
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("18")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/RecrutaCaio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("shape_npc")
+
+
+[node name="MercenariaMira" type="StaticBody3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.0, 5.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3")
+nome_npc = "Mercenária Mira"
+falas_padrao = PackedStringArray("Mira: Enquanto constroem a nova Guilda no Largo Leste, quase todos os mercenários da cidade estão treinando aqui.", "Mira: Assim que a sede da Guilda abrir, a fila de contratos vai dobrar o quarteirão.")
+
+[node name="Sprite" type="Sprite3D" parent="NPCs/MercenariaMira"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+pixel_size = 0.0041
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("19")
+
+[node name="Colisao" type="CollisionShape3D" parent="NPCs/MercenariaMira"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("shape_npc")
+
+
 [node name="Portais" type="Node3D" parent="."]
 
 [node name="PortalSairValbrasa" type="Node3D" parent="Portais"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 4.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 7.8)
 script = ExtResource("4")
 texto_acao = "Sair para Valbrasa"
 cena_destino = "res://cenas/cidades/valbrasa_3d.tscn"
 spawn_destino = "porta_academia"
-raio_interacao = 2.3
+raio_interacao = 2.4
 
 [node name="Anel" type="MeshInstance3D" parent="Portais/PortalSairValbrasa"]
 mesh = SubResource("mesh_portal_anel")
 
 [node name="PortalArenaTreino" type="Node3D" parent="Portais"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.04, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.4)
 script = ExtResource("4")
 texto_acao = "Iniciar Arena de Treino (5 Monstros)"
 cena_destino = "res://cenas/cidades/combate_treino_3d.tscn"
 spawn_destino = ""
-raio_interacao = 2.0
+raio_interacao = 2.2
 
 [node name="Anel" type="MeshInstance3D" parent="Portais/PortalArenaTreino"]
 mesh = SubResource("mesh_portal_combate")
@@ -448,48 +977,48 @@ mesh = SubResource("mesh_portal_combate")
 [node name="MarcadoresSpawn" type="Node3D" parent="."]
 
 [node name="entrada_porta" type="Marker3D" parent="MarcadoresSpawn"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 3.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 6.2)
 
 [node name="Dante" parent="." instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.05, 3.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.05, 6.0)
 modo_exploracao = true
 
 [node name="Kael" parent="." instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.05, 3.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.05, 6.2)
 modo_exploracao = true
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.90, 0.44, 0, -0.44, 0.90, 0, 6.4, 14.2)
+transform = Transform3D(1, 0, 0, 0, 0.90, 0.44, 0, -0.44, 0.90, 0, 7.0, 16.5)
 attributes = SubResource("cam_attr_acad")
 current = true
 fov = 34.0
-far = 80.0
+far = 90.0
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="TituloArea" type="Label" parent="HUD"]
 offset_left = 20.0
 offset_top = 16.0
-offset_right = 760.0
+offset_right = 820.0
 offset_bottom = 52.0
 theme_override_colors/font_color = Color(0.96, 0.91, 0.78, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 26
-text = "Academia de Mercenários — Salão Interno"
+text = "Academia de Mercenários — Grande Salão de Treino"
 
 [node name="DicaControles" type="Label" parent="HUD"]
 offset_left = 20.0
 offset_top = 52.0
-offset_right = 900.0
+offset_right = 920.0
 offset_bottom = 82.0
 theme_override_colors/font_color = Color(0.88, 0.85, 0.78, 0.9)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 17
-text = "WASD/Setas: andar   Shift: correr   Tab: trocar irmão   E: conversar / entrar / sair"
+text = "WASD/Setas: andar   Shift: correr   Tab: trocar irmão   E: conversar / treinar / sair"
 
 [node name="AvisoInteracao" type="Label" parent="HUD"]
 visible = false
@@ -498,9 +1027,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -240.0
+offset_left = -260.0
 offset_top = -132.0
-offset_right = 240.0
+offset_right = 260.0
 offset_bottom = -96.0
 grow_horizontal = 2
 grow_vertical = 0

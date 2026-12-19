@@ -43,7 +43,7 @@ size = Vector3(0.14, 2.0, 0.14)
 
 [sub_resource type="BoxMesh" id="mesh_balcao_base"]
 material = SubResource("mat_balcao")
-size = Vector3(2.5, 0.82, 1.05)
+size = Vector3(2.38, 0.82, 0.96)
 
 [sub_resource type="BoxMesh" id="mesh_balcao_tampo"]
 material = SubResource("mat_viga")

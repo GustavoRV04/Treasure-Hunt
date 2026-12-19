@@ -239,7 +239,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 14)
 mesh = SubResource("mesh_estrada_norte")
 
 [node name="ClareiraSul" type="MeshInstance3D" parent="Terreno"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 38)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.036, 38)
 mesh = SubResource("mesh_clareira")
 
 [node name="PortaoNorteValbrasa" type="Node3D" parent="."]
